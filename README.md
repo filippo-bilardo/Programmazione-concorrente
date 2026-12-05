@@ -4,38 +4,28 @@
 
 ### Modulo 1: Introduzione alla Programmazione Concorrente
 
-📚 **Guide del Modulo:**
-- [01 - Concetti Fondamentali](01-concetti-fondamentali.md)
-- [02 - Architetture Hardware](02-architetture-hardware.md)
-- [03 - Problematiche della Programmazione Concorrente](03-problematiche.md)
+📂 **Cartella del modulo:** [01-Introduzione](01-Introduzione/README.md)
 
-**Contenuti:**
+📘 **Guida: programmazione concorrente sui microcontrollori** ([indice](01-Introduzione/README.md))
+1. [Concorrenza e parallelismo](01-Introduzione/01-concorrenza-e-parallelismo.md)
+2. [Multitasking nella vita quotidiana](01-Introduzione/02-multitasking-vita-quotidiana.md)
+3. [Super-loop e polling](01-Introduzione/03-polling-e-super-loop.md)
+4. [Interrupt](01-Introduzione/04-interrupt.md)
+5. [Multitasking cooperativo e macchine a stati](01-Introduzione/05-multitasking-cooperativo-fsm.md)
+6. [Introduzione agli RTOS (FreeRTOS)](01-Introduzione/06-rtos-freertos.md)
+7. [Comunicazione e sincronizzazione tra task](01-Introduzione/07-comunicazione-sincronizzazione.md)
+8. [I problemi classici](01-Introduzione/08-problemi-classici.md)
+9. [Parallelismo reale: multicore e DMA](01-Introduzione/09-parallelismo-reale.md)
+10. [Progettare, testare e fare debug](01-Introduzione/10-progettazione-test-debug.md)
+11. [Progetto finale](01-Introduzione/11-progetto-finale.md)
+12. [Soluzioni dei quiz](01-Introduzione/12-soluzioni-quiz.md)
 
-1. **Concetti fondamentali**
-   - Programmi sequenziali vs programmi concorrenti
-   - Vantaggi e sfide della concorrenza
-   - Parallelismo vs Concorrenza
-   - Modelli di esecuzione: multitasking, multiprocessing, multithreading
-   - Multitasking nella Vita Quotidiana
-   - Polling e interrupt
-   - Multitasking nei Microcontrollori
+📗 **Teoria generale (PC e sistemi operativi):**
+- [01 - Concetti Fondamentali](01-Introduzione/T01-concetti-fondamentali.md)
+- [02 - Architetture Hardware](01-Introduzione/T02-architetture-hardware.md)
+- [03 - Problematiche della Programmazione Concorrente](01-Introduzione/T03-problematiche.md)
 
-2. **Architetture hardware per la concorrenza**
-   - Processori single-core e multi-core
-   - Hyperthreading e SMT (Simultaneous Multithreading)
-   - Memoria condivisa vs memoria distribuita
-   - Cache e false sharing
-   - NUMA (Non-Uniform Memory Access)
-   - GPU e acceleratori
-
-3. **Problematiche della programmazione concorrente**
-   - Race condition
-   - Deadlock
-   - Starvation
-   - Livelock
-   - Atomicità delle operazioni
-   - Priority inversion
-   - Problemi classici (Produttore-Consumatore, Lettori-Scrittori, Filosofi a Cena, Barbiere Addormentato)
+💻 **Esempi pratici:** [esempi/](01-Introduzione/esempi/README.md) · **Esercitazioni:** [ES01 - Sistema Controllo LED](01-Introduzione/esercizi/ES01-SistemaControlloLED/README.md)
 
 ---
 

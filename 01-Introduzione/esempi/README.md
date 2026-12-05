@@ -2,6 +2,15 @@
 
 Questa cartella contiene quattro esempi progressivi che dimostrano diversi paradigmi di programmazione per il lampeggio simultaneo di 3 LED.
 
+> 📖 La teoria di ogni esempio è spiegata nella [guida del corso](../README.md):
+>
+> | Esempio | Capitolo |
+> | --- | --- |
+> | `01_led_sequenziale.ino` | [1 – Concorrenza e parallelismo](../01-concorrenza-e-parallelismo.md) |
+> | `02_led_polling.ino` | [3 – Super-loop e polling](../03-polling-e-super-loop.md) |
+> | `03_led_interrupt.ino`, `03_led_interrupt_essenziale.ino`, `03_interrupt_task_separati.ino` | [4 – Interrupt](../04-interrupt.md) |
+> | `04_led_rtos.ino` | [6 – Introduzione agli RTOS](../06-rtos-freertos.md) |
+
 ## 📁 Esempi
 
 Quattro esempi progressivi che mostrano l'evoluzione da codice bloccante a sistema operativo real-time:
@@ -91,6 +100,11 @@ LED2 toggle: 40
 LED3 toggle: 100
 Loop: CPU LIBERA per altri task!
 ```
+
+#### Varianti
+
+- **`03_led_interrupt_essenziale.ino`**: la versione minima. Un solo interrupt del Timer1 ogni 100 ms e un contatore di tick decidono quali LED commutare; il `loop()` è vuoto.
+- **`03_interrupt_task_separati.ino`**: due ISR (timer e pulsante su D2) che alzano soltanto un flag. Il `loop()` copia e azzera i flag con gli interrupt disabilitati, poi esegue i task; il pulsante ha un debounce non bloccante con `millis()`. È il pattern *ISR breve + elaborazione differita*.
 
 ---
 
@@ -439,10 +453,9 @@ Modifica nel codice la sezione `PLATFORM_ESP32` o decommentala.
 
 Questi esempi dimostrano concetti fondamentali del **Corso Programmazione Concorrente**:
 
-- **Modulo 1:** Processi sequenziali vs concorrenti (Esempio 1 vs 2-3-4)
-- **Modulo 2:** Multi-processing (Esempio 2 = multi-tasking cooperativo)
-- **Modulo 3:** Thread e sincronizzazione (Esempio 4 = RTOS con task/semafori)
-- **Interrupt:** Programmazione event-driven (Esempio 3 = ISR)
+- **Modulo 1** ([guida](../README.md)): sequenziale vs concorrente (Esempio 1 vs 2-3-4), polling, interrupt, RTOS
+- **Modulo 2** (processi): l’Esempio 2 è l’equivalente del multitasking cooperativo
+- **Modulo 3** (thread): l’Esempio 4 usa task, l’equivalente embedded dei thread
 
 **Analogie con Sistemi Operativi:**
 

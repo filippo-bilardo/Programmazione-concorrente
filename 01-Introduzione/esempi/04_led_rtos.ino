@@ -7,15 +7,17 @@
  * Lo scheduler RTOS gestisce automaticamente il context switching.
  *  
  * Hardware:
- * - LED1 connesso al pin 8 (lampeggia ogni 1000ms) - Priorità 1
- * - LED2 connesso al pin 9 (lampeggia ogni 500ms)  - Priorità 1
- * - LED3 connesso al pin 10 (lampeggia ogni 200ms) - Priorità 2
+ * - LED1 connesso al pin 8  (200 ms acceso / 200 ms spento)   - Priorità 1
+ * - LED2 connesso al pin 9  (500 ms acceso / 500 ms spento)   - Priorità 1
+ * - LED3 connesso al pin 10 (1000 ms acceso / 1000 ms spento) - Priorità 2
+ * - Un quarto task stampa un contatore sulla seriale ogni secondo
  * - Resistenze da 220Ω in serie ad ogni LED
  */
  #include <Arduino_FreeRTOS.h>
 
 void TaskBlink1(void *pvParameters);
 void TaskBlink2(void *pvParameters);
+void TaskBlink3(void *pvParameters);
 void Taskprint(void *pvParameters);
 
 void setup() {

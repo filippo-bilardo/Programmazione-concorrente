@@ -627,5 +627,5 @@ Scrivere un programma che alloca memoria e thread sullo stesso NUMA node e confr
 
 ---
 
-**Precedente:** [01 - Concetti Fondamentali](01-concetti-fondamentali.md)  
-**Prossimo:** [03 - Problematiche](03-problematiche.md)
+**Precedente:** [01 - Concetti Fondamentali](T01-concetti-fondamentali.md)  
+**Prossimo:** [03 - Problematiche](T03-problematiche.md)

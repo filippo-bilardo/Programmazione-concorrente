@@ -7,9 +7,7 @@
 - [Sfide della Concorrenza](#sfide-della-concorrenza)
 - [Parallelismo vs Concorrenza](#parallelismo-vs-concorrenza)
 - [Modelli di Esecuzione](#modelli-di-esecuzione)
-- [Multitasking nella Vita Quotidiana](#multitasking-nella-vita-quotidiana)
-- [Polling e Interrupt](#polling-e-interrupt)
-- [Multitasking nei Microcontrollori](#multitasking-nei-microcontrollori)
+- [Concorrenza sui microcontrollori](#concorrenza-sui-microcontrollori)
 - [Esempi Pratici](#esempi-pratici)
 
 ---
@@ -321,203 +319,17 @@ Nessuna memoria condivisa, solo scambio di messaggi.
 
 ---
 
-## Multitasking nella Vita Quotidiana
+## Concorrenza sui microcontrollori
 
-### Esempio: Preparare la Colazione
+Concorrenza *bare metal* (senza sistema operativo) e multitasking con RTOS (Real-Time Operating System) sono i due approcci usati nei sistemi embedded. Questi argomenti, insieme alle analogie con la vita quotidiana, sono trattati in dettaglio nella **[guida sui microcontrollori](README.md)**:
 
-**Approccio Sequenziale:**
-```
-1. Bollire acqua (5 min)        │█████│
-2. Preparare caffè (2 min)            │██│
-3. Tostare pane (3 min)                  │███│
-4. Friggere uova (4 min)                     │████│
-                                ─────────────────────
-Tempo totale: 14 minuti
-```
-
-**Approccio Concorrente:**
-```
-1. Bollire acqua (5 min)        │█████│
-   └─ Mentre bolle:
-      - Tostare pane (3 min)    │███│
-      - Preparare tavola (2 min) │██│
-2. Preparare caffè (2 min)            │██│
-3. Friggere uova (4 min)        │████│
-                                ────────
-Tempo totale: 7 minuti (quasi la metà!)
-```
-
-**Concetti applicati:**
-- Overlapping di task indipendenti
-- Utilizzo del tempo di attesa
-- Cambio di contesto tra attività
-
----
-
-## Polling e Interrupt
-
-### Polling
-
-Controllo ripetuto dello stato:
-
-```c
-// Polling - inefficiente
-while (1) {
-    if (data_ready()) {  // Check continuo
-        process_data();
-    }
-    // CPU sempre occupata!
-}
-```
-
-**Caratteristiche:**
-- ❌ Spreco di CPU
-- ❌ Latenza variabile
-- ✅ Semplice da implementare
-- ✅ Comportamento deterministico
-
-### Interrupt
-
-Notifica asincrona dall'hardware:
-
-```c
-// Interrupt - efficiente
-void interrupt_handler() {
-    process_data();
-}
-
-void main() {
-    setup_interrupt(interrupt_handler);
-    while (1) {
-        // CPU può fare altro o sleep
-        do_other_work();
-    }
-}
-```
-
-**Caratteristiche:**
-- ✅ CPU disponibile per altro
-- ✅ Risposta immediata
-- ❌ Più complesso
-- ❌ Possibili race condition
-
-### Confronto
-
-```
-Polling:
-CPU: ████████████████████████ (100% busy checking)
-Event: ────────────█──────────── (evento raro)
-
-Interrupt:
-CPU: █──█──█────█──█──█─█────── (idle quando possibile)
-Event: ────────────█──────────── (risposta immediata)
-```
-
----
-
-## Multitasking nei Microcontrollori
-
-### Sfide nei Sistemi Embedded
-
-1. **Risorse limitate**
-   - RAM ridotta (KB, non MB)
-   - CPU più lente
-   - Nessun SO completo
-
-2. **Real-time constraints**
-   - Tempi di risposta garantiti
-   - Priorità dei task critiche
-
-### Approcci Comuni
-
-#### 1. Super Loop con State Machine
-
-```c
-void main() {
-    init_hardware();
-    while (1) {
-        task1_state_machine();
-        task2_state_machine();
-        task3_state_machine();
-        // Non bloccanti!
-    }
-}
-```
-
-#### 2. RTOS (Real-Time Operating System)
-
-```c
-// FreeRTOS example
-void task1(void *params) {
-    while (1) {
-        do_work();
-        vTaskDelay(100);  // Yield
-    }
-}
-
-void task2(void *params) {
-    while (1) {
-        do_other_work();
-        vTaskDelay(50);
-    }
-}
-
-int main() {
-    xTaskCreate(task1, "Task1", 128, NULL, 1, NULL);
-    xTaskCreate(task2, "Task2", 128, NULL, 2, NULL);
-    vTaskStartScheduler();
-}
-```
-
-#### 3. Interrupt-Driven Programming
-
-```c
-volatile bool sensor_data_ready = false;
-
-// ISR (Interrupt Service Routine)
-void SENSOR_IRQHandler(void) {
-    read_sensor_data();
-    sensor_data_ready = true;
-}
-
-void main() {
-    setup_sensor_interrupt();
-    while (1) {
-        if (sensor_data_ready) {
-            process_sensor_data();
-            sensor_data_ready = false;
-        }
-        // Altre attività
-    }
-}
-```
-
-### Best Practices per Microcontrollori
-
-1. **ISR corti e veloci**
-   ```c
-   // GOOD: ISR veloce
-   void ISR() {
-       flag = true;  // Solo segnala
-   }
-   
-   // BAD: ISR lento
-   void ISR() {
-       complex_processing();  // NO!
-   }
-   ```
-
-2. **Variabili volatili**
-   ```c
-   volatile uint8_t shared_var;  // Previene ottimizzazioni pericolose
-   ```
-
-3. **Disabilitare interrupt per sezioni critiche**
-   ```c
-   disable_interrupts();
-   critical_section();
-   enable_interrupts();
-   ```
+| Argomento | Capitolo della guida |
+| --- | --- |
+| Multitasking nella vita quotidiana | [Capitolo 2](02-multitasking-vita-quotidiana.md) |
+| Polling e super-loop | [Capitolo 3](03-polling-e-super-loop.md) |
+| Interrupt | [Capitolo 4](04-interrupt.md) |
+| Multitasking cooperativo e macchine a stati | [Capitolo 5](05-multitasking-cooperativo-fsm.md) |
+| RTOS (FreeRTOS) | [Capitolo 6](06-rtos-freertos.md) |
 
 ---
 
@@ -661,4 +473,5 @@ Creare un server di chat multi-client usando socket e thread.
 
 ---
 
-**Prossimo:** [02 - Architetture Hardware](02-architetture-hardware.md)
+**Indice:** [Modulo 1](README.md)  
+**Prossimo:** [02 - Architetture Hardware](T02-architetture-hardware.md)

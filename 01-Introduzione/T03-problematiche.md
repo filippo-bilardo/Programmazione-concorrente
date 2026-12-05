@@ -1569,5 +1569,5 @@ sys.settrace(threading._trace_hook)
 
 ---
 
-**Precedente:** [02 - Architetture Hardware](02-architetture-hardware.md)  
-**Prossimo:** [Modulo 2 - Processi in Linux](../Modulo2/README.md)
+**Precedente:** [02 - Architetture Hardware](T02-architetture-hardware.md)  
+**Prossimo:** [Modulo 2 - Processi in Linux](../02-Processi-Linux/README.md)
