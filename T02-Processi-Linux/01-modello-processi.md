@@ -858,5 +858,5 @@ Misurare il tempo di context switch del sistema creando molti processi che si al
 
 ---
 
-**Precedente:** [03 - Problematiche](03-problematiche.md)  
-**Prossimo:** [05 - System Call](05-system-call.md)
+**Precedente:** [Modulo 1 – Introduzione alla programmazione concorrente](../01-introduzione_alla_programmazione_concorrente/README.md)  
+**Prossimo:** [02 - System Call](02-system-call.md)

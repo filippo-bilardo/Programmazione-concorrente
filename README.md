@@ -4,42 +4,81 @@
 
 ### Modulo 1: Introduzione alla Programmazione Concorrente
 
-📂 **Cartella del modulo:** [01-Introduzione](01-Introduzione/README.md)
+📂 **Cartella del modulo:** [01-introduzione_alla_programmazione_concorrente](01-introduzione_alla_programmazione_concorrente/README.md)
 
-📘 **Guida: programmazione concorrente sui microcontrollori** ([indice](01-Introduzione/README.md))
-1. [Concorrenza e parallelismo](01-Introduzione/01-concorrenza-e-parallelismo.md)
-2. [Multitasking nella vita quotidiana](01-Introduzione/02-multitasking-vita-quotidiana.md)
-3. [Super-loop e polling](01-Introduzione/03-polling-e-super-loop.md)
-4. [Interrupt](01-Introduzione/04-interrupt.md)
-5. [Multitasking cooperativo e macchine a stati](01-Introduzione/05-multitasking-cooperativo-fsm.md)
-6. [Introduzione agli RTOS (FreeRTOS)](01-Introduzione/06-rtos-freertos.md)
-7. [Comunicazione e sincronizzazione tra task](01-Introduzione/07-comunicazione-sincronizzazione.md)
-8. [I problemi classici](01-Introduzione/08-problemi-classici.md)
-9. [Parallelismo reale: multicore e DMA](01-Introduzione/09-parallelismo-reale.md)
-10. [Progettare, testare e fare debug](01-Introduzione/10-progettazione-test-debug.md)
-11. [Progetto finale](01-Introduzione/11-progetto-finale.md)
-12. [Soluzioni dei quiz](01-Introduzione/12-soluzioni-quiz.md)
+📘 **Guida del modulo** ([indice](01-introduzione_alla_programmazione_concorrente/README.md))
 
-📗 **Teoria generale (PC e sistemi operativi):**
-- [01 - Concetti Fondamentali](01-Introduzione/T01-concetti-fondamentali.md)
-- [02 - Architetture Hardware](01-Introduzione/T02-architetture-hardware.md)
-- [03 - Problematiche della Programmazione Concorrente](01-Introduzione/T03-problematiche.md)
+*Introduzione generale*
 
-💻 **Esempi pratici:** [esempi/](01-Introduzione/esempi/README.md) · **Esercitazioni:** [ES01 - Sistema Controllo LED](01-Introduzione/esercizi/ES01-SistemaControlloLED/README.md)
+1. [Introduzione alla programmazione concorrente](01-introduzione_alla_programmazione_concorrente/01-introduzione-alla-concorrenza.md)
+2. [Multitasking nella vita quotidiana](01-introduzione_alla_programmazione_concorrente/02-multitasking-vita-quotidiana.md)
+
+*Sistemi embedded: bare metal e RTOS*
+
+3. [La concorrenza nei sistemi embedded](01-introduzione_alla_programmazione_concorrente/03-concorrenza-nei-sistemi-embedded.md)
+4. [Super-loop e polling](01-introduzione_alla_programmazione_concorrente/04-polling-e-super-loop.md)
+5. [Interrupt](01-introduzione_alla_programmazione_concorrente/05-interrupt.md)
+6. [Multitasking cooperativo e macchine a stati](01-introduzione_alla_programmazione_concorrente/06-multitasking-cooperativo-fsm.md)
+7. [Introduzione agli RTOS (FreeRTOS)](01-introduzione_alla_programmazione_concorrente/07-rtos-freertos.md)
+8. [Comunicazione e sincronizzazione tra task](01-introduzione_alla_programmazione_concorrente/08-comunicazione-sincronizzazione.md)
+9. [I problemi della concorrenza](01-introduzione_alla_programmazione_concorrente/09-problemi-della-concorrenza.md)
+10. [Parallelismo reale: multicore e DMA](01-introduzione_alla_programmazione_concorrente/10-parallelismo-reale.md)
+11. [Progettare, testare e fare debug](01-introduzione_alla_programmazione_concorrente/11-progettazione-test-debug.md)
+12. [Progetto finale](01-introduzione_alla_programmazione_concorrente/12-progetto-finale.md)
+13. [Soluzioni dei quiz](01-introduzione_alla_programmazione_concorrente/13-soluzioni-quiz.md)
+
+💻 **Esempi pratici:** [esempi/](01-introduzione_alla_programmazione_concorrente/esempi/README.md) · **Esercitazioni:** [ES01 - Sistema Controllo LED](01-introduzione_alla_programmazione_concorrente/esercizi/ES01-SistemaControlloLED/README.md)
 
 ---
 
-### Modulo 2: Processi nei sistemi Linux con Python
+### Modulo 2: Dal programma al processo
 
-📚 **Guide del Modulo:**
-- [01 - Modello Processi](02-Processi-Linux/01-modello-processi.md)
-- [02 - System Call](02-Processi-Linux/02-system-call.md)
-- [03 - Processi Python os](02-Processi-Linux/03-processi-python-os.md)
-- [04 - Modulo multiprocessing](02-Processi-Linux/04-multiprocessing.md)
-- [05 - Comunicazione IPC](02-Processi-Linux/05-ipc.md)
-- [06 - Sincronizzazione](02-Processi-Linux/06-sincronizzazione.md)
+📂 **Cartella del modulo:** [02-dal_programma_al_processo](02-dal_programma_al_processo/)
 
-💻 **Esempi pratici:** [esempi/](02-Processi-Linux/esempi/)
+📚 **Guide del modulo:**
+- [Concetti fondamentali sui processi](02-dal_programma_al_processo/01-concetti_fondamentali_sui_processi.md)
+- [Il ruolo del kernel nella gestione dei processi](02-dal_programma_al_processo/03-il_ruolo_del_kernel_nella_gestione_dei_processi.md)
+- [Panoramica sulle system call](02-dal_programma_al_processo/04-panoramica_sulle_system_call.md)
+- [Ciclo di vita e stati dei processi](02-dal_programma_al_processo/05-ciclo_di_vita_e_stati_dei_processi.md)
+- [Differenze tra processo e thread](02-dal_programma_al_processo/06-differenze_tra_processo_e_thread.md)
+- [Multitasking e schedulazione](02-dal_programma_al_processo/07-multitasking_e_schedulazione.md)
+
+🛠 **Esercitazioni:** [Installazione di Git sul PC di casa](02-dal_programma_al_processo/esercizi/01-installazione-di-git.md) · [Git senza privilegi amministrativi](02-dal_programma_al_processo/esercizi/02-installazione-git-no-admin.md) · [Git e GitHub](02-dal_programma_al_processo/esercizi/03-Git_e_GitHub.md)
+
+---
+
+### Moduli 3–7: processi nei sistemi Linux (in preparazione)
+
+| Modulo | Cartella | Stato |
+| --- | --- | --- |
+| 3 – System call per la gestione dei processi | `03-system_call_per_la_gestione_dei_processi/` | 🚧 In preparazione |
+| 4 – Le system call exit, wait ed exec | `04-le_system_call_exit,_wait_ed_exec/` | 🚧 In preparazione |
+| 5 – Le system call exec | `05-le_system_call_exec/` | 🚧 In preparazione |
+| 6 – Sincronizzazione dei processi tramite segnali | `06-sincronizzazione_dei_processi_tramite_segnali/` | 🚧 In preparazione |
+| 7 – La comunicazione tra processi | `07-la_comunicazione_tra_processi/` | 🚧 In preparazione |
+
+---
+
+## Materiale da riorganizzare
+
+Le cartelle `T02-…` e `T03-…` contengono il materiale delle versioni precedenti del corso, in attesa di essere distribuito nei nuovi moduli.
+
+### T02 – Processi nei sistemi Linux con Python
+
+📂 **Cartella:** [T02-Processi-Linux](T02-Processi-Linux/README.md)
+
+📚 **Guide:**
+- [01 - Modello Processi](T02-Processi-Linux/01-modello-processi.md)
+- [02 - System Call](T02-Processi-Linux/02-system-call.md)
+- [02b - Differenze nei linguaggi C e Java](<T02-Processi-Linux/02b-differenze nei linguaggi C e Java.md>)
+- [03 - Processi Python os](T02-Processi-Linux/03-processi-python-os.md)
+- [04 - Modulo multiprocessing](T02-Processi-Linux/04-multiprocessing.md)
+- [05 - Comunicazione IPC](T02-Processi-Linux/05-ipc.md)
+- [06 - Sincronizzazione](T02-Processi-Linux/06-sincronizzazione.md)
+- [Creazione e gestione dei processi (slide)](<T02-Processi-Linux/Slide2-Creazione e Gestione dei Processi/>)
+- [Sincronizzazione dei processi tramite segnali (slide)](<T02-Processi-Linux/Slide3-Sincronizzazione dei processi tramite Segnali/03-Sincronizzazione_processi_tramite_Segnali.md>)
+
+💻 **Esempi pratici:** [esempi/](T02-Processi-Linux/esempi/)
 
 **Contenuti:**
 
@@ -91,23 +130,25 @@
    - `multiprocessing.Condition`
    - `multiprocessing.Barrier`
 
+
 ---
 
-### Modulo 3: Thread in Java
+### T03 – Thread in C e in Java
 
-Programmazione concorrente in Java utilizzando Thread.
+📂 **Cartella:** [T03-Thread](T03-Thread/)
 
-**Status:** ✅ Completo
+📚 **Guide:**
+- [Introduzione ai thread (C)](<T03-Thread/Slide4-C Thread/01 Introduzione ai thread.md>)
+- [Thread in Java – indice](T03-Thread/Thread-Java/README.md)
+- [01 - Introduzione Thread](T03-Thread/Thread-Java/01-introduzione-thread.md) - Creazione, stati, API base, daemon, priorità
+- [02 - Sincronizzazione](T03-Thread/Thread-Java/02-sincronizzazione.md) - `synchronized`, wait/notify, deadlock, volatile, immutabilità
+- [02b - Problemi classici della concorrenza](T03-Thread/Thread-Java/02-problemi_classici_concorrenza.md) - Produttore-consumatore, lettori-scrittori, filosofi, barbiere
+- [03 - Memory Model](T03-Thread/Thread-Java/03-memory-model.md) - JMM, volatile, happens-before, atomicità, safe publication
+- [04 - Executor Framework](T03-Thread/Thread-Java/04-executor-framework.md) - Pool, Callable, Future, CompletableFuture, schedulazione
+- [05 - Concurrent Collections](T03-Thread/Thread-Java/05-concurrent-collections.md) - ConcurrentHashMap, BlockingQueue, CopyOnWriteArrayList
+- [06 - Lock e Atomic](T03-Thread/Thread-Java/06-lock-atomic.md) - ReentrantLock, ReadWriteLock, StampedLock, AtomicInteger, CAS
 
-📚 **Guide del Modulo:**
-- [01-Introduzione Thread](03-Thread-Java/01-introduzione-thread.md) - Creazione, stati, API base, daemon, priorità
-- [02-Sincronizzazione](03-Thread-Java/02-sincronizzazione.md) - `synchronized`, wait/notify, deadlock, volatile, immutabilità
-- [03-Memory Model](03-Thread-Java/03-memory-model.md) - JMM, volatile, happens-before, atomicità, safe publication
-- [04-Executor Framework](03-Thread-Java/04-executor-framework.md) - Pool, Callable, Future, CompletableFuture, schedulazione
-- [05-Concurrent Collections](03-Thread-Java/05-concurrent-collections.md) - ConcurrentHashMap, BlockingQueue, CopyOnWriteArrayList
-- [06-Lock e Atomic](03-Thread-Java/06-lock-atomic.md) - ReentrantLock, ReadWriteLock, StampedLock, AtomicInteger, CAS
-
-💻 **Esempi pratici:** [esempi/](03-Thread-Java/esempi/)
+💻 **Esempi pratici:** [esempi/](T03-Thread/Thread-Java/esempi/)
 
 **Contenuti:**
 
@@ -207,7 +248,9 @@ Programmazione concorrente in Java utilizzando Thread.
 
 ---
 
-### Modulo 4: Pattern e Tecniche Avanzate
+## Argomenti in programma
+
+### Pattern e Tecniche Avanzate
 1. **Pattern di programmazione concorrente**
    - Thread Pool Pattern
    - Future Pattern
@@ -236,7 +279,7 @@ Programmazione concorrente in Java utilizzando Thread.
 
 ---
 
-### Modulo 5: Comunicazione e Sincronizzazione Avanzate
+### Comunicazione e Sincronizzazione Avanzate
 1. **Semafori**
    - Semafori binari e counting
    - Implementazione in Python (`multiprocessing.Semaphore`)
@@ -266,7 +309,7 @@ Programmazione concorrente in Java utilizzando Thread.
 
 ---
 
-### Modulo 6: Programmazione Distribuita
+### Programmazione Distribuita
 1. **Introduzione ai sistemi distribuiti**
    - Caratteristiche dei sistemi distribuiti
    - Modelli di comunicazione
@@ -289,7 +332,7 @@ Programmazione concorrente in Java utilizzando Thread.
 
 ---
 
-### Modulo 7: Testing e Debugging
+### Testing e Debugging
 1. **Debugging di programmi concorrenti**
    - Race condition detection
    - Deadlock detection
@@ -309,7 +352,7 @@ Programmazione concorrente in Java utilizzando Thread.
 
 ---
 
-### Modulo 8: Best Practices e Anti-pattern
+### Best Practices e Anti-pattern
 1. **Best practices**
    - Immutabilità
    - Thread-local storage
@@ -331,7 +374,7 @@ Programmazione concorrente in Java utilizzando Thread.
 
 ---
 
-### Modulo 9: Progetti Pratici
+### Progetti Pratici
 1. **Progetto 1: Web Server Concorrente**
    - Server HTTP multi-threaded in Java
    - Gestione delle richieste con thread pool
