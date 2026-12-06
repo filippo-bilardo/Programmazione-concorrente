@@ -1,0 +1,6 @@
+# Eseguibili compilati e file creati dagli esempi: si pubblicano solo i sorgenti
+*
+!*.c
+!*.py
+!README.md
+!.gitignore

@@ -7,3 +7,5 @@ prompt.md
 *.out
 
 tmp/
+# Soluzioni degli esercizi: riservate al docente, non pubblicate
+/*/esercizi/soluzioni/

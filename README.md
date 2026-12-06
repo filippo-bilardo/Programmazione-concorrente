@@ -47,7 +47,7 @@
 
 ---
 
-### Moduli 3–7: processi nei sistemi Linux (in preparazione)
+### Moduli 3–6: processi nei sistemi Linux (in preparazione)
 
 | Modulo | Cartella | Stato |
 | --- | --- | --- |
@@ -55,30 +55,91 @@
 | 4 – Le system call exit, wait ed exec | `04-le_system_call_exit,_wait_ed_exec/` | 🚧 In preparazione |
 | 5 – Le system call exec | `05-le_system_call_exec/` | 🚧 In preparazione |
 | 6 – Sincronizzazione dei processi tramite segnali | `06-sincronizzazione_dei_processi_tramite_segnali/` | 🚧 In preparazione |
-| 7 – La comunicazione tra processi | `07-la_comunicazione_tra_processi/` | 🚧 In preparazione |
+
+---
+
+### Modulo 7: La comunicazione tra processi
+
+📂 **Cartella del modulo:** [07-la_comunicazione_tra_processi](07-la_comunicazione_tra_processi/README.md)
+
+📘 **Guida del modulo** ([indice](07-la_comunicazione_tra_processi/README.md))
+
+1. [Introduzione alla comunicazione tra processi](07-la_comunicazione_tra_processi/01-introduzione_ipc.md)
+2. [Le pipe](07-la_comunicazione_tra_processi/02-pipe.md)
+3. [Le FIFO (named pipe)](07-la_comunicazione_tra_processi/03-fifo.md)
+4. [Memoria condivisa e semafori](07-la_comunicazione_tra_processi/04-memoria_condivisa_e_semafori.md)
+5. [Code di messaggi e socket locali](07-la_comunicazione_tra_processi/05-code_di_messaggi_e_socket.md)
+
+💻 **Esempi:** [26 programmi in C e in Python](07-la_comunicazione_tra_processi/esempi/README.md) · 🛠 **Esercizi:** [13 esercizi su tre livelli](07-la_comunicazione_tra_processi/esercizi/README.md) · 🐚 **Progetto:** [la mini shell](07-la_comunicazione_tra_processi/esercizi/03-avanzato.md#progetto-di-fine-modulo-la-mini-shell)
+
+---
+
+### Modulo 8: I thread in Java – le basi
+
+📂 **Cartella del modulo:** [08-i_thread_java](08-i_thread_java/README.md)
+
+📘 **Guida del modulo** ([indice](08-i_thread_java/README.md))
+
+1. [Dai processi ai thread](08-i_thread_java/01-dai_processi_ai_thread.md)
+2. [Creare e gestire i thread](08-i_thread_java/02-creare_e_gestire_i_thread.md)
+
+💻 **Esempi:** [13 programmi Java](08-i_thread_java/esempi/README.md) · 🛠 **Esercizi:** [15 esercizi su tre livelli](08-i_thread_java/esercizi/README.md)
+
+---
+
+### Modulo 9: Comunicazione e sincronizzazione di base nei thread
+
+📂 **Cartella del modulo:** [09-comunicazione_e_sincronizzazione_base_nei_thread](09-comunicazione_e_sincronizzazione_base_nei_thread/README.md)
+
+📘 **Guida del modulo** ([indice](09-comunicazione_e_sincronizzazione_base_nei_thread/README.md))
+
+1. [Race condition e `synchronized`](09-comunicazione_e_sincronizzazione_base_nei_thread/01-race_condition_e_synchronized.md)
+2. [Comunicazione tra thread: `wait()` e `notify()`](09-comunicazione_e_sincronizzazione_base_nei_thread/02-comunicazione_tra_thread.md)
+
+💻 **Esempi:** [14 programmi Java](09-comunicazione_e_sincronizzazione_base_nei_thread/esempi/README.md) · 🛠 **Esercizi:** [16 esercizi su tre livelli](09-comunicazione_e_sincronizzazione_base_nei_thread/esercizi/README.md) · 🍕 **Progetto:** [la pizzeria](09-comunicazione_e_sincronizzazione_base_nei_thread/esercizi/03-avanzato.md#progetto-di-fine-modulo-la-pizzeria)
+
+---
+
+### Modulo 10: Sincronizzazione avanzata in Java
+
+📂 **Cartella del modulo:** [10-sincronizzazione_avanzata_in_java](10-sincronizzazione_avanzata_in_java/README.md)
+
+📘 **Guida del modulo** ([indice](10-sincronizzazione_avanzata_in_java/README.md))
+
+1. [Visibilità e Java Memory Model](10-sincronizzazione_avanzata_in_java/01-java_memory_model.md)
+2. [I problemi classici della concorrenza](10-sincronizzazione_avanzata_in_java/02-problemi_classici.md)
+3. [Lock espliciti e variabili atomiche](10-sincronizzazione_avanzata_in_java/03-lock_e_variabili_atomiche.md)
+
+💻 **Esempi:** [25 programmi Java](10-sincronizzazione_avanzata_in_java/esempi/README.md) · 🛠 **Esercizi:** [17 esercizi su tre livelli](10-sincronizzazione_avanzata_in_java/esercizi/README.md) · 🏭 **Progetto:** [il magazzino automatizzato](10-sincronizzazione_avanzata_in_java/esercizi/03-avanzato.md#progetto-di-fine-modulo-il-magazzino-automatizzato)
+
+---
+
+### Modulo 11: La libreria `java.util.concurrent`
+
+📂 **Cartella del modulo:** [11-java_util_concurrent](11-java_util_concurrent/README.md) – 🚧 in preparazione (indice pronto): thread pool ed Executor, collezioni concorrenti, sincronizzatori.
 
 ---
 
 ## Materiale da riorganizzare
 
-Le cartelle `T02-…` e `T03-…` contengono il materiale delle versioni precedenti del corso, in attesa di essere distribuito nei nuovi moduli.
+La cartella `02-Processi-Linux/` contiene il materiale della versione precedente del corso sui processi in Linux con Python, in attesa di essere distribuito nei moduli 3–6.
 
-### T02 – Processi nei sistemi Linux con Python
+### Processi nei sistemi Linux con Python (versione precedente)
 
-📂 **Cartella:** [T02-Processi-Linux](T02-Processi-Linux/README.md)
+📂 **Cartella:** [02-Processi-Linux](02-Processi-Linux/README.md)
 
 📚 **Guide:**
-- [01 - Modello Processi](T02-Processi-Linux/01-modello-processi.md)
-- [02 - System Call](T02-Processi-Linux/02-system-call.md)
-- [02b - Differenze nei linguaggi C e Java](<T02-Processi-Linux/02b-differenze nei linguaggi C e Java.md>)
-- [03 - Processi Python os](T02-Processi-Linux/03-processi-python-os.md)
-- [04 - Modulo multiprocessing](T02-Processi-Linux/04-multiprocessing.md)
-- [05 - Comunicazione IPC](T02-Processi-Linux/05-ipc.md)
-- [06 - Sincronizzazione](T02-Processi-Linux/06-sincronizzazione.md)
-- [Creazione e gestione dei processi (slide)](<T02-Processi-Linux/Slide2-Creazione e Gestione dei Processi/>)
-- [Sincronizzazione dei processi tramite segnali (slide)](<T02-Processi-Linux/Slide3-Sincronizzazione dei processi tramite Segnali/03-Sincronizzazione_processi_tramite_Segnali.md>)
+- [01 - Modello Processi](02-Processi-Linux/01-modello-processi.md)
+- [02 - System Call](02-Processi-Linux/02-system-call.md)
+- [02b - Differenze nei linguaggi C e Java](<02-Processi-Linux/02b-differenze nei linguaggi C e Java.md>)
+- [03 - Processi Python os](02-Processi-Linux/03-processi-python-os.md)
+- [04 - Modulo multiprocessing](02-Processi-Linux/04-multiprocessing.md)
+- [05 - Comunicazione IPC](02-Processi-Linux/05-ipc.md)
+- [06 - Sincronizzazione](02-Processi-Linux/06-sincronizzazione.md)
+- [Creazione e gestione dei processi (slide)](<02-Processi-Linux/Slide2-Creazione e Gestione dei Processi/>)
+- [Sincronizzazione dei processi tramite segnali (slide)](<02-Processi-Linux/Slide3-Sincronizzazione dei processi tramite Segnali/03-Sincronizzazione_processi_tramite_Segnali.md>)
 
-💻 **Esempi pratici:** [esempi/](T02-Processi-Linux/esempi/)
+💻 **Esempi pratici:** [esempi/](02-Processi-Linux/esempi/)
 
 **Contenuti:**
 
@@ -130,121 +191,6 @@ Le cartelle `T02-…` e `T03-…` contengono il materiale delle versioni precede
    - `multiprocessing.Condition`
    - `multiprocessing.Barrier`
 
-
----
-
-### T03 – Thread in C e in Java
-
-📂 **Cartella:** [T03-Thread](T03-Thread/)
-
-📚 **Guide:**
-- [Introduzione ai thread (C)](<T03-Thread/Slide4-C Thread/01 Introduzione ai thread.md>)
-- [Thread in Java – indice](T03-Thread/Thread-Java/README.md)
-- [01 - Introduzione Thread](T03-Thread/Thread-Java/01-introduzione-thread.md) - Creazione, stati, API base, daemon, priorità
-- [02 - Sincronizzazione](T03-Thread/Thread-Java/02-sincronizzazione.md) - `synchronized`, wait/notify, deadlock, volatile, immutabilità
-- [02b - Problemi classici della concorrenza](T03-Thread/Thread-Java/02-problemi_classici_concorrenza.md) - Produttore-consumatore, lettori-scrittori, filosofi, barbiere
-- [03 - Memory Model](T03-Thread/Thread-Java/03-memory-model.md) - JMM, volatile, happens-before, atomicità, safe publication
-- [04 - Executor Framework](T03-Thread/Thread-Java/04-executor-framework.md) - Pool, Callable, Future, CompletableFuture, schedulazione
-- [05 - Concurrent Collections](T03-Thread/Thread-Java/05-concurrent-collections.md) - ConcurrentHashMap, BlockingQueue, CopyOnWriteArrayList
-- [06 - Lock e Atomic](T03-Thread/Thread-Java/06-lock-atomic.md) - ReentrantLock, ReadWriteLock, StampedLock, AtomicInteger, CAS
-
-💻 **Esempi pratici:** [esempi/](T03-Thread/Thread-Java/esempi/)
-
-**Contenuti:**
-
-1. **Introduzione ai thread**
-   - Thread vs Processi (spazio memoria condiviso, context switch veloce)
-   - Stati thread: NEW, RUNNABLE, RUNNING, WAITING, BLOCKED, TERMINATED
-   - Creazione: estendere `Thread`, implementare `Runnable`, lambda expressions
-   - API base: start(), run(), join(), sleep(), interrupt()
-   - Thread daemon e priorità
-   - Thread groups
-
-2. **Sincronizzazione dei thread**
-   - Race condition e problemi di concorrenza
-   - **Synchronized**
-     - Metodi sincronizzati (su istanza o classe)
-     - Blocchi sincronizzati (lock esplicito su oggetti)
-     - Monitor object (intrinsic lock)
-     - Rientranza (reentrant lock)
-   - **Comunicazione tra thread**
-     - wait() - rilascia lock e attende
-     - notify() - sveglia un thread
-     - notifyAll() - sveglia tutti i thread
-     - Pattern Producer-Consumer
-   - **Deadlock**
-     - Cause: ordine lock non deterministico
-     - Prevenzione: ordine fisso, tryLock(), timeout
-   - **Volatile keyword**
-     - Garanzie: visibilità, ordering (no reordering)
-     - Limitazioni: NON garantisce atomicità per operazioni composite
-   - **Atomic variables**
-     - AtomicInteger, AtomicLong, AtomicBoolean, AtomicReference
-     - Operazioni atomiche: incrementAndGet(), compareAndSet()
-     - Compare-And-Swap (CAS) - operazione hardware lock-free
-     - Performance superiori rispetto a synchronized
-
-3. **Java Memory Model (JMM)**
-   - Architettura memoria: CPU cache, main memory
-   - Happens-Before relationship
-   - Regole JMM: program order, monitor lock, volatile variable, thread start/join
-   - Reordering e ottimizzazioni compiler/CPU
-   - Atomicità operazioni (32-bit atomico, 64-bit NO senza volatile)
-   - Safe publication patterns
-
-4. **Executor Framework**
-   - Interfacce: Executor, ExecutorService, ScheduledExecutorService
-   - Factory methods:
-     - newFixedThreadPool(n) - pool fisso
-     - newCachedThreadPool() - pool dinamico
-     - newSingleThreadExecutor() - esecuzione seriale
-     - newScheduledThreadPool(n) - task periodici
-     - newWorkStealingPool() - ForkJoinPool con work-stealing
-   - Callable e Future - task con ritorno valore
-   - invokeAll() e invokeAny() - esecuzione batch
-   - ThreadPoolExecutor - configurazione avanzata pool
-   - CompletableFuture (Java 8+) - API fluent per composizione asincrona
-
-5. **Concurrent Collections**
-   - **ConcurrentHashMap**
-     - Lock segmentati (alta concorrenza)
-     - Operazioni atomiche: putIfAbsent(), compute(), merge()
-     - Bulk operations: forEach(), search(), reduce()
-   - **CopyOnWriteArrayList/Set**
-     - Copy-on-Write: ogni modifica copia array
-     - Ottimizzate per read-heavy workload
-     - Iterator snapshot (no ConcurrentModificationException)
-   - **BlockingQueue**
-     - ArrayBlockingQueue - bounded con array
-     - LinkedBlockingQueue - optionally bounded
-     - PriorityBlockingQueue - coda con priorità
-     - DelayQueue - elementi disponibili dopo delay
-     - SynchronousQueue - handoff diretto (no capacità)
-   - **ConcurrentSkipListMap/Set** - collezioni ordinate thread-safe
-
-6. **Lock espliciti**
-   - **ReentrantLock**
-     - tryLock() - acquisizione non bloccante
-     - tryLock(timeout) - acquisizione con timeout
-     - lockInterruptibly() - lock interrompibile
-     - Fair vs unfair lock
-   - **ReadWriteLock**
-     - Lock separati: readLock() e writeLock()
-     - Multipli reader O singolo writer
-     - Ottimo per read-heavy workload
-   - **StampedLock** (Java 8+)
-     - Optimistic read - nessun lock per letture
-     - Validation - controllo consistenza
-     - Performance massime
-   - **Condition variables**
-     - Alternative a wait/notify più flessibili
-     - Condition multiple per lock singolo
-
-8. **Problemi classici di sincronizzazione**
-   - Produttore-Consumatore
-   - Lettori-Scrittori
-   - Filosofi a cena
-   - Barbiere addormentato
 
 ---
 
