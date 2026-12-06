@@ -1,6 +1,6 @@
-# Capitolo 5 – Programmazione cooperativa: attività non bloccanti e macchine a stati
+# Capitolo 6 – Multitasking cooperativo e macchine a stati
 
-> [← Interrupt](04-interrupt.md) · [Indice](README.md) · [Introduzione agli RTOS (FreeRTOS) →](06-rtos-freertos.md)
+> [← Interrupt](05-interrupt.md) · [Indice](README.md) · [Introduzione agli RTOS (FreeRTOS) →](07-rtos-freertos.md)
 
 ## Obiettivi
 
@@ -8,7 +8,7 @@
 - Costruire un piccolo **scheduler cooperativo** a tabella.
 - Capire limiti e vantaggi del multitasking cooperativo rispetto a quello preemptive.
 
-## 5.1 Il problema delle sequenze
+## 6.1 Il problema delle sequenze
 
 Molte attività hanno più *passi* separati da attese: un semaforo (verde → giallo → rosso), l’apertura di una porta, l’invio di un comando a un modulo radio. Scritte in modo naturale usano `delay()`:
 
@@ -22,7 +22,7 @@ void semaforo() {
 
 Per 10 secondi il microcontrollore è sordo a tutto. La soluzione è **spezzare l’attività in stati** e ricordare in quale stato ci si trova.
 
-## 5.2 Macchina a stati finiti (FSM)
+## 6.2 Macchina a stati finiti (FSM)
 
 Una FSM è definita da:
 
@@ -60,7 +60,7 @@ La funzione non attende mai: controlla, eventualmente cambia stato e **ritorna s
 
 **Consiglio di progetto**: prima di scrivere il codice disegna il diagramma degli stati con le frecce e le condizioni; ogni freccia diventa un `if`.
 
-## 5.3 Uno scheduler cooperativo a tabella
+## 6.3 Uno scheduler cooperativo a tabella
 
 Quando le attività sono molte, conviene organizzarle in una tabella con funzione e periodo, e lasciare a un ciclo il compito di richiamarle:
 
@@ -95,7 +95,7 @@ void loop() {
 
 Aggiungere un’attività significa aggiungere una riga alla tabella. Librerie come *TaskScheduler* per Arduino offrono la stessa idea con funzionalità in più (priorità, callback di avvio e fine, attivazione su evento).
 
-## 5.4 Task come oggetti
+## 6.4 Task come oggetti
 
 Quando lo stesso tipo di attività compare più volte (tre LED, due pulsanti), conviene raccogliere **dati e comportamento** in una classe. Ogni oggetto ricorda il proprio stato e offre un metodo `aggiorna()` non bloccante, da chiamare a ogni giro del `loop()`.
 
@@ -130,7 +130,7 @@ void loop() {
 
 Lo stesso schema vale per un pulsante con debounce (una classe con il metodo `premuto()`) o per un’intera FSM: lo stato diventa un attributo e la funzione di aggiornamento un metodo. Il programma principale resta un elenco leggibile di oggetti da aggiornare.
 
-## 5.5 Librerie pronte: TaskScheduler
+## 6.5 Librerie pronte: TaskScheduler
 
 La libreria **TaskScheduler** (installabile dal Library Manager di Arduino) offre uno scheduler cooperativo completo: periodo, numero di ripetizioni, attivazione e disattivazione a runtime, callback di avvio e di fine.
 
@@ -160,7 +160,7 @@ void loop() {
 
 Vantaggi: meno codice da scrivere e strumenti già pronti. Svantaggi: più memoria occupata e dipendenza da una libreria esterna. Le regole non cambiano: le callback devono essere **brevi e non bloccanti**, perché lo scheduler resta cooperativo.
 
-## 5.6 Cooperativo e preemptive a confronto
+## 6.6 Cooperativo e preemptive a confronto
 
 | Aspetto | Cooperativo | Preemptive (RTOS) |
 | --- | --- | --- |
@@ -186,36 +186,36 @@ Vantaggi: meno codice da scrivere e strumenti già pronti. Svantaggi: più memor
 
 ## Esercizi
 
-1. ★ Implementa il semaforo dell’esempio 5.2 con tre LED e fai in modo che un pulsante pedonale lo porti subito al giallo.
+1. ★ Implementa il semaforo dell’esempio 6.2 con tre LED e fai in modo che un pulsante pedonale lo porti subito al giallo.
 2. ★★ Disegna e codifica la FSM di una porta automatica (chiusa, in apertura, aperta, in chiusura, bloccata), con sensore di presenza e fine corsa.
-3. ★★ Aggiungi allo scheduler del paragrafo 5.3 un campo `abilitato` per attivare e disattivare i task a runtime.
-4. ★★ Riscrivi il caso di studio dell’irrigazione (paragrafo 3.8) con lo scheduler a tabella oppure con TaskScheduler, e trasforma la gestione del pulsante in una classe.
+3. ★★ Aggiungi allo scheduler del paragrafo 6.3 un campo `abilitato` per attivare e disattivare i task a runtime.
+4. ★★ Riscrivi il caso di studio dell’irrigazione (paragrafo 4.8) con lo scheduler a tabella oppure con TaskScheduler, e trasforma la gestione del pulsante in una classe.
 5. ★★★ Estendi lo scheduler con una priorità: se più task sono scaduti nello stesso giro, esegui prima quello a priorità maggiore.
 
-## Quiz di autovalutazione 5
+## Quiz di autovalutazione 6
 
-**5.1** In una macchina a stati finiti, che cosa determina una transizione?
+**6.1** In una macchina a stati finiti, che cosa determina una transizione?
 
 - A) Solo il tempo trascorso dall’accensione
 - B) Lo stato corrente e un evento (o una condizione)
 - C) Il valore di `loop()`
 - D) Il numero di task in esecuzione
 
-**5.2** Che cosa significa multitasking cooperativo?
+**6.2** Che cosa significa multitasking cooperativo?
 
 - A) Il kernel toglie la CPU ai task a intervalli regolari
 - B) Ogni task ha il proprio stack e le proprie priorità
 - C) Ogni task cede volontariamente il controllo terminando o tornando allo scheduler
 - D) I task si eseguono su core diversi
 
-**5.3** Qual è il rischio principale di uno scheduler cooperativo?
+**6.3** Qual è il rischio principale di uno scheduler cooperativo?
 
 - A) Un task che non restituisce il controllo blocca tutti gli altri
 - B) Richiede molta RAM per gli stack
 - C) Non permette di usare i timer
 - D) Impedisce l’uso degli interrupt
 
-**5.4** Perché una FSM è preferibile a una sequenza con `delay()`?
+**6.4** Perché una FSM è preferibile a una sequenza con `delay()`?
 
 - A) Perché usa meno righe di codice
 - B) Perché non richiede variabili
@@ -224,4 +224,4 @@ Vantaggi: meno codice da scrivere e strumenti già pronti. Svantaggi: più memor
 
 ---
 
-[← Interrupt](04-interrupt.md) · [Indice](README.md) · [Introduzione agli RTOS (FreeRTOS) →](06-rtos-freertos.md)
+[← Interrupt](05-interrupt.md) · [Indice](README.md) · [Introduzione agli RTOS (FreeRTOS) →](07-rtos-freertos.md)

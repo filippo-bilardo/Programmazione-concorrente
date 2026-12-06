@@ -1,6 +1,6 @@
-# Capitolo 10 – Progettare, testare e fare debug di sistemi concorrenti
+# Capitolo 11 – Progettare, testare e fare debug di sistemi concorrenti
 
-> [← Parallelismo reale: sistemi multicore, DMA e periferiche hardware](09-parallelismo-reale.md) · [Indice](README.md) · [Progetto finale: centralina di monitoraggio ambientale con allarme →](11-progetto-finale.md)
+> [← Parallelismo reale: sistemi multicore, DMA e periferiche hardware](10-parallelismo-reale.md) · [Indice](README.md) · [Progetto finale: centralina di monitoraggio ambientale con allarme →](12-progetto-finale.md)
 
 ## Obiettivi
 
@@ -8,7 +8,7 @@
 - Verificare la schedulabilità con un calcolo semplice.
 - Usare watchdog, strumenti di tracing e tecniche di test adatte al tempo reale.
 
-## 10.1 Dal requisito ai task: un metodo in sei passi
+## 11.1 Dal requisito ai task: un metodo in sei passi
 
 1. **Elenca le attività** (cosa deve fare il sistema).
 2. Per ciascuna individua il **trigger**: periodico (ogni *T* ms) o guidato da evento (ISR, messaggio).
@@ -25,9 +25,9 @@ Il risultato è una tabella di progetto da tenere nel repository insieme al codi
 | Elaborazione | Coda | – | 2 ms | 20 ms | 2 | coda → Comunicazione |
 | Comunicazione | Coda | – | 5 ms | 100 ms | 1 | – |
 
-## 10.2 Una verifica di schedulabilità: Rate Monotonic Analysis
+## 11.2 Una verifica di schedulabilità: Rate Monotonic Analysis
 
-Per *n* task periodici indipendenti con priorità assegnate secondo la regola Rate Monotonic (più breve il periodo, più alta la priorità), il sistema rispetta le scadenze se l’**utilizzazione** della CPU è inferiore a un limite:
+Per *n* task periodici indipendenti con priorità assegnate secondo la regola Rate Monotonic (più breve il periodo, più alta la priorità), il sistema rispetta le scadenze se l’**utilizzazione** della CPU è inferiore a un limite (criterio di **Liu e Layland**, 1973):
 
 > U = Σ (Cᵢ / Tᵢ) ≤ n · (2^(1/n) − 1)
 
@@ -37,7 +37,7 @@ U = 0,20 + 0,15 + 0,20 = **0,55** ≤ 0,78 → schedulabile con ampio margine.
 
 Il criterio è *sufficiente ma non necessario*: oltre il limite non è detto che il sistema fallisca, ma servirà un’analisi più accurata. Non dimenticare di aggiungere il tempo delle **ISR**, del **tick** e dei **blocchi** su risorse condivise.
 
-## 10.3 Watchdog: l’ultima rete di sicurezza
+## 11.3 Watchdog: l’ultima rete di sicurezza
 
 Il **watchdog timer** è un contatore hardware che resetta il microcontrollore se il software non lo “accarezza” entro un tempo prefissato. Protegge da deadlock, loop infiniti e task bloccati.
 
@@ -67,7 +67,7 @@ void taskSupervisore(void *p) {
 
 Dopo il reset registra nel sistema (memoria non volatile) la **causa del riavvio**: è la prima informazione utile per capire cosa è successo.
 
-## 10.4 Strumenti di osservazione
+## 11.4 Strumenti di osservazione
 
 - **Pin di debug + oscilloscopio o logic analyzer**: all’ingresso di un task o di un’ISR alza un pin, all’uscita abbassalo. Misuri durate, periodi, jitter e latenze **senza alterare** il sistema.
 - **Tracing**: strumenti come SEGGER SystemView o le macro di trace di FreeRTOS registrano context switch ed eventi con timestamp.
@@ -76,7 +76,9 @@ Dopo il reset registra nel sistema (memoria non volatile) la **causa del riavvio
 - **Asserzioni** (`configASSERT`) e controllo dello stack overflow attivi in fase di sviluppo.
 - Un `Serial.print()` nel posto sbagliato può “nascondere” il bug alterando la temporizzazione.
 
-## 10.5 Strategie di test
+Sui PC esistono anche strumenti che cercano in automatico race condition e deadlock nei programmi multithread (ThreadSanitizer, Helgrind): li incontrerai nei moduli su processi e thread.
+
+## 11.5 Strategie di test
 
 - **Separa la logica dall’hardware** (HAL: *Hardware Abstraction Layer*): FSM, filtri e protocolli si possono provare sul PC con test automatici.
 - **Stress test**: riduci i periodi, riempi le code, aumenta il carico per far emergere i problemi.
@@ -84,7 +86,7 @@ Dopo il reset registra nel sistema (memoria non volatile) la **causa del riavvio
 - **Test di lunga durata** (*soak test*): molti bug (leak, overflow del tick a 49 giorni) emergono solo dopo ore o giorni.
 - **Simulatori** (Wokwi, QEMU) per provare scenari ripetibili.
 
-## 10.6 Consumi: dormire bene
+## 11.6 Consumi: dormire bene
 
 Un sistema ben progettato passa quasi tutto il tempo in *Blocked*. In un RTOS questo significa che l’**idle task** può mettere la CPU in sleep.
 
@@ -92,7 +94,7 @@ Un sistema ben progettato passa quasi tutto il tempo in *Blocked*. In un RTOS qu
 - Scegli sorgenti di risveglio mirate (timer, pin, UART) e spegni le periferiche non usate.
 - Evita polling e `delay()`: tengono la CPU accesa per niente.
 
-## 10.7 Checklist di revisione di un firmware concorrente
+## 11.7 Checklist di revisione di un firmware concorrente
 
 - ☐ Ogni task ha un compito chiaro, un nome e una priorità documentata.
 - ☐ Nessun task ad alta priorità gira senza mai bloccarsi.
@@ -119,35 +121,35 @@ Un sistema ben progettato passa quasi tutto il tempo in *Blocked*. In un RTOS qu
 
 ## Esercizi
 
-1. ★ Compila la tabella del paragrafo 10.1 per il sistema di irrigazione del [paragrafo 3.8](03-polling-e-super-loop.md#38-caso-di-studio-un-sistema-di-irrigazione-intelligente) (sensore di umidità, elettrovalvola, pulsante manuale, display, comunicazione Wi-Fi).
+1. ★ Compila la tabella del paragrafo 11.1 per il sistema di irrigazione del [paragrafo 4.8](04-polling-e-super-loop.md#48-caso-di-studio-un-sistema-di-irrigazione-intelligente) (sensore di umidità, pompa, buzzer, pulsante manuale, display), aggiungendo un task di comunicazione Wi-Fi.
 2. ★★ Calcola l’utilizzazione per un insieme di quattro task a tua scelta e verifica il criterio di Liu-Layland. Cosa cambia se aggiungi un task da 5 ms ogni 20 ms?
-3. ★★ Implementa il supervisore del paragrafo 10.3 e prova a simulare un deadlock in un task, osservando la reazione.
+3. ★★ Implementa il supervisore del paragrafo 11.3 e prova a simulare un deadlock in un task, osservando la reazione.
 4. ★★★ Misura con un logic analyzer il periodo e il jitter di un task a 10 ms con e senza un task di disturbo ad alta priorità, e rappresenta i risultati con un istogramma.
 
-## Quiz di autovalutazione 10
+## Quiz di autovalutazione 11
 
-**10.1** Qual è la funzione di un watchdog timer?
+**11.1** Qual è la funzione di un watchdog timer?
 
 - A) Aumentare la frequenza del clock
 - B) Resettare il sistema se il software non lo “accarezza” entro un tempo prefissato
 - C) Sincronizzare due core
 - D) Proteggere un mutex
 
-**10.2** Perché per misurare le temporizzazioni si preferisce un pin di debug con logic analyzer a un `Serial.print()`?
+**11.2** Perché per misurare le temporizzazioni si preferisce un pin di debug con logic analyzer a un `Serial.print()`?
 
 - A) Perché è poco invasivo e non altera i tempi del sistema
 - B) Perché `Serial.print()` non funziona nei task
 - C) Perché il logic analyzer sostituisce il compilatore
 - D) Perché i pin di debug non consumano energia
 
-**10.3** Come si riduce il consumo energetico in un sistema basato su RTOS?
+**11.3** Come si riduce il consumo energetico in un sistema basato su RTOS?
 
 - A) Aumentando le priorità di tutti i task
 - B) Usando `delay()` al posto di `vTaskDelay()`
 - C) Facendo passare i task il più possibile in stato Blocked, così l’idle task può mettere la CPU in sleep
 - D) Disattivando il watchdog
 
-**10.4** A che cosa serve la Rate Monotonic Analysis?
+**11.4** A che cosa serve la Rate Monotonic Analysis?
 
 - A) A scegliere il colore dei LED
 - B) A calcolare la velocità del bus I²C
@@ -156,4 +158,4 @@ Un sistema ben progettato passa quasi tutto il tempo in *Blocked*. In un RTOS qu
 
 ---
 
-[← Parallelismo reale: sistemi multicore, DMA e periferiche hardware](09-parallelismo-reale.md) · [Indice](README.md) · [Progetto finale: centralina di monitoraggio ambientale con allarme →](11-progetto-finale.md)
+[← Parallelismo reale: sistemi multicore, DMA e periferiche hardware](10-parallelismo-reale.md) · [Indice](README.md) · [Progetto finale: centralina di monitoraggio ambientale con allarme →](12-progetto-finale.md)

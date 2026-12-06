@@ -1,6 +1,6 @@
-# Capitolo 4 – Interrupt
+# Capitolo 5 – Interrupt
 
-> [← Super-loop e polling](03-polling-e-super-loop.md) · [Indice](README.md) · [Programmazione cooperativa: attività non bloccanti e macchine a stati →](05-multitasking-cooperativo-fsm.md)
+> [← Super-loop e polling](04-polling-e-super-loop.md) · [Indice](README.md) · [Multitasking cooperativo e macchine a stati →](06-multitasking-cooperativo-fsm.md)
 
 ## Obiettivi
 
@@ -8,7 +8,7 @@
 - Scrivere ISR corrette e brevi.
 - Condividere dati tra ISR e programma principale senza errori.
 
-## 4.1 Il meccanismo
+## 5.1 Il meccanismo
 
 Un **interrupt** è un segnale hardware che chiede alla CPU di sospendere ciò che sta facendo per eseguire subito una routine di servizio (ISR). Al termine la CPU riprende dal punto in cui era stata interrotta.
 
@@ -53,7 +53,7 @@ Con `attachInterrupt(digitalPinToInterrupt(pin), isr, modo)` si sceglie **quando
 | `RISING` | passa da LOW a HIGH |
 | `FALLING` | passa da HIGH a LOW (pressione di un pulsante con `INPUT_PULLUP`) |
 
-## 4.2 Primo esempio: pulsante con interrupt
+## 5.2 Primo esempio: pulsante con interrupt
 
 ```cpp
 const uint8_t LED = 13;
@@ -87,7 +87,7 @@ void loop() {
 
 Nota il pattern **ISR breve + elaborazione differita**: l’ISR si limita a segnalare l’evento, il lavoro vero si fa fuori.
 
-## 4.3 Regole d’oro per scrivere ISR
+## 5.3 Regole d’oro per scrivere ISR
 
 1. **Breve e veloce**: pochi microsecondi, niente cicli lunghi.
 2. **Niente `delay()`**, niente `Serial.print()` lunghi, niente allocazione dinamica, niente funzioni bloccanti.
@@ -95,7 +95,7 @@ Nota il pattern **ISR breve + elaborazione differita**: l’ISR si limita a segn
 4. **Atomicità**: le variabili più larghe del dato nativo della CPU (es. 16 o 32 bit su AVR a 8 bit) vengono lette in più istruzioni e un’ISR potrebbe intervenire a metà.
 5. Su ESP32 le ISR vanno marcate `IRAM_ATTR` e non devono usare funzioni non presenti in IRAM.
 
-## 4.4 Sezioni critiche e dati condivisi
+## 5.4 Sezioni critiche e dati condivisi
 
 ```cpp
 volatile uint32_t impulsi = 0;
@@ -110,9 +110,9 @@ uint32_t leggiImpulsi() {
 }
 ```
 
-Senza `noInterrupts()`, su un AVR a 8 bit l’ISR potrebbe incrementare il contatore *tra* la lettura del primo e dell’ultimo byte, producendo un valore completamente sbagliato (ad esempio un salto da 255 a 0 o 65535).
+Senza `noInterrupts()`, su un AVR a 8 bit l’ISR potrebbe incrementare il contatore *tra* la lettura di un byte e quella del successivo, producendo un valore mai esistito. Se il contatore passa da 255 (`0x00FF`) a 256 (`0x0100`) proprio durante la lettura, il programma può leggere **511** (`0x01FF`, byte basso vecchio e byte alto nuovo) oppure **0** (`0x0000`, il contrario). Il problema dell’atomicità è approfondito nel [capitolo 9](09-problemi-della-concorrenza.md#92-atomicità).
 
-## 4.5 Interrupt da timer: attività periodiche precise
+## 5.5 Interrupt da timer: attività periodiche precise
 
 Per ottenere periodi esatti si usa un **timer hardware** che genera un interrupt a intervalli regolari (ad esempio 1 ms). L’ISR incrementa un contatore o segnala al loop che è scaduto un “tick”; il programma principale esegue l’attività.
 
@@ -129,7 +129,7 @@ void loop() {
 }
 ```
 
-Il tick periodico è anche la base di funzionamento dello scheduler di un RTOS (capitolo 6).
+Il tick periodico è anche la base di funzionamento dello scheduler di un RTOS (capitolo 7).
 
 > 💻 Prova:
 > - [`esempi/03_led_interrupt_essenziale.ino`](esempi/03_led_interrupt_essenziale.ino): un solo interrupt da timer ogni 100 ms, un contatore di tick decide quali LED commutare (200, 500 e 1000 ms). Il `loop()` è vuoto.
@@ -138,7 +138,7 @@ Il tick periodico è anche la base di funzionamento dello scheduler di un RTOS (
 
 Nell’esempio essenziale il lavoro (commutare i LED) è fatto direttamente nell’ISR: va bene perché è brevissimo. Appena il lavoro cresce, si passa al modello del terzo esempio.
 
-## 4.6 Polling o interrupt?
+## 5.6 Polling o interrupt?
 
 | Criterio | Polling | Interrupt |
 | --- | --- | --- |
@@ -167,35 +167,35 @@ Spesso la soluzione migliore è **ibrida**: interrupt per catturare l’evento, 
 
 ## Esercizi
 
-1. ★ Cambia l’esempio 4.2 in modo che ogni pressione commuti un LED e incrementi un contatore stampato sulla seriale dal `loop()`.
+1. ★ Cambia l’esempio 5.2 in modo che ogni pressione commuti un LED e incrementi un contatore stampato sulla seriale dal `loop()`.
 2. ★★ Misura con un pin di debug la durata dell’ISR del contatore e confrontala con quella di un’ISR che chiama `Serial.println()`. Commenta il risultato.
 3. ★★ Usa l’interrupt per contare gli impulsi di un sensore a effetto Hall e calcola i giri al minuto nel `loop()` ogni secondo.
 4. ★★★ Implementa un buffer circolare riempito da un’ISR (ad esempio dati seriali) e svuotato dal `loop()`. Dove servono le sezioni critiche?
 
-## Quiz di autovalutazione 4
+## Quiz di autovalutazione 5
 
-**4.1** Come va dichiarata una variabile condivisa tra ISR e programma principale?
+**5.1** Come va dichiarata una variabile condivisa tra ISR e programma principale?
 
 - A) `static`
 - B) `volatile`
 - C) `const`
 - D) `register`
 
-**4.2** Quale operazione va evitata dentro un’ISR?
+**5.2** Quale operazione va evitata dentro un’ISR?
 
 - A) Chiamare `delay()` o stampare lunghe stringhe sulla seriale
 - B) Impostare un flag
 - C) Incrementare un contatore
 - D) Registrare l’istante dell’evento
 
-**4.3** Perché la lettura di un contatore a 32 bit su un AVR a 8 bit richiede una sezione critica?
+**5.3** Perché la lettura di un contatore a 32 bit su un AVR a 8 bit richiede una sezione critica?
 
 - A) Perché `volatile` non funziona su AVR
 - B) Perché il contatore potrebbe superare 32 bit
 - C) Perché la lettura richiede più istruzioni e l’ISR potrebbe interromperla a metà
 - D) Perché gli interrupt non possono modificare variabili globali
 
-**4.4** Che cosa significa “elaborazione differita” (*deferred processing*)?
+**5.4** Che cosa significa “elaborazione differita” (*deferred processing*)?
 
 - A) Ritardare l’avvio del programma
 - B) Eseguire l’ISR dopo un `delay()`
@@ -204,4 +204,4 @@ Spesso la soluzione migliore è **ibrida**: interrupt per catturare l’evento, 
 
 ---
 
-[← Super-loop e polling](03-polling-e-super-loop.md) · [Indice](README.md) · [Programmazione cooperativa: attività non bloccanti e macchine a stati →](05-multitasking-cooperativo-fsm.md)
+[← Super-loop e polling](04-polling-e-super-loop.md) · [Indice](README.md) · [Multitasking cooperativo e macchine a stati →](06-multitasking-cooperativo-fsm.md)

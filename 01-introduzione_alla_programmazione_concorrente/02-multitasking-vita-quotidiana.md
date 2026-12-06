@@ -1,11 +1,11 @@
 # Capitolo 2 – Multitasking nella vita quotidiana
 
-> [← Concorrenza e parallelismo: concetti di base](01-concorrenza-e-parallelismo.md) · [Indice](README.md) · [Super-loop e polling →](03-polling-e-super-loop.md)
+> [← Introduzione alla programmazione concorrente](01-introduzione-alla-concorrenza.md) · [Indice](README.md) · [La concorrenza nei sistemi embedded: bare metal e RTOS →](03-concorrenza-nei-sistemi-embedded.md)
 
 ## Obiettivi
 
 - Costruire un’intuizione solida dei meccanismi concorrenti partendo da situazioni note.
-- Associare ogni analogia alla tecnica corrispondente nei microcontrollori.
+- Associare ogni situazione quotidiana al concetto informatico corrispondente.
 
 ## 2.1 Il cuoco sequenziale e il cuoco concorrente
 
@@ -33,7 +33,7 @@ Preparare il tè       ██      ← quando l'acqua bolle
                  |-------| circa 7 minuti
 ```
 
-Il cuoco è sempre **uno solo**: non lavora più in fretta, ma non resta mai fermo ad aspettare. È esattamente ciò che fa un microcontrollore a core singolo quando esegue un programma concorrente.
+Il cuoco è sempre **uno solo**: non lavora più in fretta, ma non resta mai fermo ad aspettare. È esattamente ciò che fa un processore con un solo core quando esegue un programma concorrente.
 
 ## 2.2 In cucina: preparare una cena
 
@@ -47,17 +47,19 @@ Immagina di preparare pasta, sugo e una torta in forno, con una sola persona (te
 
 Ogni passaggio ha un corrispondente tecnico:
 
-| Vita quotidiana | Concetto informatico | Su microcontrollore |
-| --- | --- | --- |
-| Fissare la pentola senza fare altro | Attesa attiva / blocco | `delay()`, cicli di attesa |
-| Guardare la pentola ogni tanto | **Polling** | Lettura periodica di un pin o di un flag nel `loop()` |
-| Timer del forno che suona | **Interrupt** | ISR agganciata a timer o pin |
-| Lasciare un lavoro a metà per rispondere al telefono | Preemption e context switch | Scheduler di un RTOS |
-| Decidere cosa è più urgente | **Priorità** | Priorità dei task o degli interrupt |
-| Un solo fornello per due cuochi | Risorsa condivisa | **Mutex** su una periferica (I²C, UART) |
-| Più cuochi con fornelli separati | **Parallelismo** | Due core o periferiche con DMA |
-| Il cuoco che passa il piatto al cameriere | Comunicazione tra task | **Coda** (queue) |
-| “Quando il sugo è pronto, avvisami” | Sincronizzazione | **Semaforo** o notifica |
+| Vita quotidiana | Concetto informatico |
+| --- | --- |
+| Fissare la pentola senza fare altro | **Attesa attiva**: si resta bloccati senza produrre nulla |
+| Guardare la pentola ogni tanto | **Polling**: controllo periodico di una condizione |
+| Timer del forno che suona | **Interrupt**: è l’evento ad avvisare |
+| Lasciare un lavoro a metà per rispondere al telefono | **Preemption** e **context switch** |
+| Decidere cosa è più urgente | **Priorità** |
+| Un solo fornello per due cuochi | **Risorsa condivisa** da usare uno alla volta (**mutua esclusione**) |
+| Più cuochi con fornelli separati | **Parallelismo** |
+| Il cuoco che passa il piatto al cameriere | **Comunicazione** tramite una **coda** |
+| “Quando il sugo è pronto, avvisami” | **Sincronizzazione** con un segnale (**semaforo**) |
+
+Nei capitoli successivi ognuno di questi concetti diventerà una tecnica concreta di programmazione.
 
 ## 2.3 Altri scenari quotidiani
 
@@ -68,10 +70,6 @@ Ogni passaggio ha un corrispondente tecnico:
 **Il semaforo stradale** è un meccanismo di sincronizzazione: regola l’accesso a una risorsa condivisa (l’incrocio). Senza di esso si verifica una collisione, cioè una **race condition**. Se quattro auto arrivano insieme a un incrocio senza precedenza e ciascuna aspetta che le altre passino, nessuna si muove: è un **deadlock**.
 
 **La mensa della scuola**: la fila è una coda FIFO, il cassiere è una risorsa condivisa, se il cassiere ha un solo registratore di cassa il collo di bottiglia determina il throughput di tutto il sistema.
-
-**In palestra**: l’esercizio (per esempio uno squat) è l’attività principale; lo smartwatch misura il battito e il tempo trascorso e vibra quando si supera una soglia. Il dispositivo fa da **sensore con interrupt**: non devi guardarlo di continuo, ti avvisa lui.
-
-**In casa**: mentre prepari la cena aiuti qualcuno con i compiti e rispondi ai messaggi. Imposti un timer per la pasta così non devi ricordartene (**interrupt da timer**) e, se arriva un’emergenza, lasci tutto il resto (**priorità**).
 
 **Al lavoro**: scrivi un documento, ma intanto arrivano email e riunioni. Calendario e promemoria decidono che cosa fare e quando, come lo **scheduler** di un sistema operativo.
 
@@ -86,21 +84,21 @@ Ogni passaggio ha un corrispondente tecnico:
 
 Il polling ha senso quando l’evento è frequente o quando un controllo costa poco. L’interrupt conviene quando l’evento è raro, urgente o breve e rischieresti di non vederlo.
 
-## 2.4 Multitasking umano e multitasking di un microcontrollore
+## 2.4 Multitasking umano e multitasking di un computer
 
 Le analogie aiutano, ma hanno dei limiti. Il cervello non esegue davvero due compiti impegnativi nello stesso momento: **alterna l’attenzione**, proprio come una CPU a core singolo, e ogni cambio ha un costo.
 
-| Caratteristica | Persona | Microcontrollore |
+| Caratteristica | Persona | Computer |
 | --- | --- | --- |
-| Risorsa limitata | Attenzione, energia mentale | Tempo di CPU, RAM |
-| Priorità | Le urgenze (sicurezza) vengono prima | Interrupt e task ad alta priorità |
-| Non bloccarsi | Fare altro mentre si aspetta | `millis()`, interrupt, `vTaskDelay()` |
+| Risorsa limitata | Attenzione, energia mentale | Tempo di CPU, memoria |
+| Priorità | Le urgenze (sicurezza) vengono prima | Attività e interrupt ad alta priorità |
+| Non bloccarsi | Fare altro mentre si aspetta | Attese non bloccanti, interrupt |
 | Costo del cambio | Bisogna “rientrare” nel compito | Context switch: salvataggio e ripristino dei registri |
-| Strumenti di supporto | Timer, calendari, promemoria | Timer hardware, scheduler, librerie |
+| Strumenti di supporto | Timer, calendari, promemoria | Timer hardware, scheduler |
 | Errori tipici | Distrazione, dimenticanze, sovraccarico | Eventi persi, deadline mancate, overhead eccessivo |
 
 **Vantaggi** del multitasking: si sfrutta meglio il tempo, ci si adatta agli imprevisti, si risponde agli eventi urgenti.
-**Rischi**: troppe attività contemporanee causano distrazione, errori e stress. Allo stesso modo troppi task o troppi interrupt su un microcontrollore portano overhead, comportamenti difficili da prevedere e bug.
+**Rischi**: troppe attività contemporanee causano distrazione, errori e stress. Allo stesso modo troppe attività o troppi interrupt in un computer portano overhead, comportamenti difficili da prevedere e bug.
 
 ## 2.5 Cosa insegnano queste analogie
 
@@ -111,12 +109,11 @@ Le analogie aiutano, ma hanno dei limiti. Il cervello non esegue davvero due com
 ## Best practice
 
 - Quando progetti, prova a “recitare” il sistema: assegna a ogni compagno il ruolo di un task e osserva dove si bloccano a vicenda.
-- Per ogni risorsa fisica unica (bus, display, EEPROM, modulo radio) chiediti: *chi può usarla? può essere usata da due attività insieme?*
+- Per ogni risorsa unica (un fornello, una stampante, un bus di comunicazione) chiediti: *chi può usarla? può essere usata da due attività insieme?*
 
 ## Tip & trick
 
 - Disegna uno **schema a corsie** (swimlane) con una riga per attività e il tempo sull’asse orizzontale: è il modo più rapido per vedere sovrapposizioni e conflitti.
-- Usa sempre la domanda guida: *“sto aspettando, o sto lavorando?”*. Il codice che aspetta dovrebbe cedere la CPU.
 
 ## Esercizi
 
@@ -157,4 +154,4 @@ Le analogie aiutano, ma hanno dei limiti. Il cervello non esegue davvero due com
 
 ---
 
-[← Concorrenza e parallelismo: concetti di base](01-concorrenza-e-parallelismo.md) · [Indice](README.md) · [Super-loop e polling →](03-polling-e-super-loop.md)
+[← Introduzione alla programmazione concorrente](01-introduzione-alla-concorrenza.md) · [Indice](README.md) · [La concorrenza nei sistemi embedded: bare metal e RTOS →](03-concorrenza-nei-sistemi-embedded.md)

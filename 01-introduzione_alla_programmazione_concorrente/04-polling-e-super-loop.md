@@ -1,6 +1,6 @@
-# Capitolo 3 – Super-loop e polling
+# Capitolo 4 – Super-loop e polling
 
-> [← Multitasking nella vita quotidiana](02-multitasking-vita-quotidiana.md) · [Indice](README.md) · [Interrupt →](04-interrupt.md)
+> [← La concorrenza nei sistemi embedded: bare metal e RTOS](03-concorrenza-nei-sistemi-embedded.md) · [Indice](README.md) · [Interrupt →](05-interrupt.md)
 
 ## Obiettivi
 
@@ -8,7 +8,7 @@
 - Scrivere attività periodiche non bloccanti con `millis()`.
 - Calcolare la latenza peggiore di un super-loop e riconoscerne i limiti.
 
-## 3.1 L’architettura super-loop
+## 4.1 L’architettura super-loop
 
 È la struttura di base di quasi ogni firmware semplice: dopo l’inizializzazione, un ciclo infinito esegue ripetutamente tutte le attività.
 
@@ -26,7 +26,7 @@ void main() {
 
 Il **polling** consiste nell’interrogare ciclicamente lo stato di una periferica o di un ingresso (“è successo qualcosa?”), invece di essere avvisati dall’hardware.
 
-## 3.2 Polling non bloccante con `millis()`
+## 4.2 Polling non bloccante con `millis()`
 
 Per evitare `delay()` si memorizza *quando* un’attività ha girato l’ultima volta e a ogni giro si verifica se è trascorso il suo periodo.
 
@@ -71,7 +71,7 @@ void loop() {
 
 **Perché `ora - tLed >= 500` e non `ora >= tLed + 500`?** `millis()` è un contatore a 32 bit che dopo circa 49,7 giorni ritorna a zero. La sottrazione tra interi senza segno funziona correttamente anche attraverso l’overflow, il confronto con la somma no.
 
-## 3.3 Il debounce del pulsante
+## 4.3 Il debounce del pulsante
 
 I contatti meccanici rimbalzano per alcuni millisecondi producendo molte transizioni. In polling si risolve richiedendo che il valore sia stabile per un tempo minimo:
 
@@ -91,7 +91,7 @@ bool pulsantePremuto() {            // restituisce true una sola volta per press
 }
 ```
 
-## 3.4 Quanto è reattivo un super-loop?
+## 4.4 Quanto è reattivo un super-loop?
 
 La **latenza peggiore** per un evento è circa la durata di un intero giro del ciclo: nel caso sfortunato l’evento arriva subito dopo che l’attività ha controllato l’ingresso e deve aspettare che tutte le altre finiscano.
 
@@ -99,7 +99,7 @@ La **latenza peggiore** per un evento è circa la durata di un intero giro del c
 
 Si nota che **una sola attività lenta degrada tutte le altre**.
 
-## 3.5 Responsività: ogni attività deve durare poco
+## 4.5 Responsività: ogni attività deve durare poco
 
 In un super-loop tutte le attività condividono la stessa CPU **senza che nessuno possa interromperle**. Il sistema resta reattivo solo se ogni attività termina in fretta e restituisce il controllo al `loop()`. Una durata massima prefissata per ogni attività serve a cinque cose.
 
@@ -120,12 +120,12 @@ In un super-loop tutte le attività condividono la stessa CPU **senza che nessun
 
 **Regole pratiche**
 
-- Niente `delay()` e niente `while` di attesa: usa `millis()` e gli stati (capitolo 5).
+- Niente `delay()` e niente `while` di attesa: usa `millis()` e gli stati (capitolo 6).
 - Spezza le attività lunghe in **passi brevi**, uno per giro (per esempio aggiorna il display una riga alla volta).
 - Metti un **timeout** a tutto ciò che attende qualcosa dall’esterno (risposta di un modulo, fine corsa, byte seriale).
-- Metti all’inizio del `loop()` le attività più urgenti e ricorda che il polling non ha priorità: se serve una risposta garantita, passa agli interrupt (capitolo 4).
+- Metti all’inizio del `loop()` le attività più urgenti e ricorda che il polling non ha priorità: se serve una risposta garantita, passa agli interrupt (capitolo 5).
 
-## 3.6 Aggiungere attività al super-loop
+## 4.6 Aggiungere attività al super-loop
 
 Aggiungere un’attività periodica significa aggiungere **una variabile per l’ultimo istante**, **una costante per il periodo** e **un blocco `if`**. Ecco un sistema con quattro attività indipendenti:
 
@@ -142,7 +142,7 @@ void setup() {
 void loop() {
   unsigned long ora = millis();
 
-  if (pulsantePremuto()) {                // 1: a ogni giro (funzione del par. 3.3)
+  if (pulsantePremuto()) {                // 1: a ogni giro (funzione del par. 4.3)
     Serial.println("Pulsante premuto!");
   }
   if (ora - tTemp >= T_TEMP) {            // 2: temperatura (LM35) ogni 5 s
@@ -162,9 +162,9 @@ void loop() {
 }
 ```
 
-Funziona, ma si vedono già i limiti: ogni attività aggiunge variabili globali e codice ripetuto, e il `loop()` cresce senza struttura. Nel capitolo 5 la stessa idea diventa uno **scheduler a tabella**, dove aggiungere un’attività significa aggiungere una riga.
+Funziona, ma si vedono già i limiti: ogni attività aggiunge variabili globali e codice ripetuto, e il `loop()` cresce senza struttura. Nel capitolo 6 la stessa idea diventa uno **scheduler a tabella**, dove aggiungere un’attività significa aggiungere una riga.
 
-## 3.7 Pro e contro
+## 4.7 Pro e contro
 
 | Vantaggi | Svantaggi |
 | --- | --- |
@@ -173,7 +173,7 @@ Funziona, ma si vedono già i limiti: ogni attività aggiunge variabili globali 
 | Comportamento deterministico | Difficile aggiungere nuove attività senza alterare le altre |
 | Nessun problema di sincronizzazione | Impossibile dormire per risparmiare energia |
 
-## 3.8 Caso di studio: un sistema di irrigazione intelligente
+## 4.8 Caso di studio: un sistema di irrigazione intelligente
 
 Il sistema deve:
 
@@ -206,7 +206,7 @@ void loop() {
 | Errore | Conseguenza | Correzione |
 | --- | --- | --- |
 | Pulsante e `LCD_D7` sullo **stesso pin 2** | Il display scrive sul pin del pulsante e il pulsante disturba il display | Ogni segnale ha il suo pin |
-| Si legge il **livello** del pulsante, non il fronte | Tenendolo premuto la modalità cambia ogni 200 ms | Rilevare la transizione da HIGH a LOW (par. 3.3) |
+| Si legge il **livello** del pulsante, non il fronte | Tenendolo premuto la modalità cambia ogni 200 ms | Rilevare la transizione da HIGH a LOW (par. 4.3) |
 | `delay(200)` come anti-rimbalzo | Per 200 ms tutto il sistema è bloccato | Debounce non bloccante con `millis()` |
 | Ogni attività rilegge il sensore | Display, pompa e buzzer possono vedere valori diversi nello stesso istante | Un’attività legge, le altre usano l’ultimo valore |
 | Una sola soglia (30%) per accendere e spegnere | Vicino alla soglia la pompa si accende e spegne di continuo (*chattering*) | **Isteresi**: accendi sotto 30%, spegni sopra 40% |
@@ -315,35 +315,35 @@ Che cosa osservare:
 
 1. ★ Fai lampeggiare tre LED con periodi 300 ms, 500 ms e 700 ms usando solo `millis()`.
 2. ★ Aggiungi al programma un pulsante che inverte il lampeggio di uno dei LED, con debounce.
-3. ★★ Scrivi una funzione `bool scaduto(unsigned long &ultimo, unsigned long periodo)` che incapsuli il controllo del periodo e riscrivi con essa l’esempio 3.2 e il sistema a quattro attività del paragrafo 3.6.
+3. ★★ Scrivi una funzione `bool scaduto(unsigned long &ultimo, unsigned long periodo)` che incapsuli il controllo del periodo e riscrivi con essa l’esempio 4.2 e il sistema a quattro attività del paragrafo 4.6.
 4. ★★ Calcola il tempo di ciclo massimo per un super-loop che deve garantire una latenza sul pulsante di 20 ms. Quali attività dovresti spezzare?
 5. ★★ Aggiungi al caso di studio 3.8 un LED che lampeggia velocemente quando la pompa è accesa in modalità manuale.
 6. ★★★ Misura il jitter del lampeggio a 500 ms quando nel `loop()` aggiungi un’attività da 30 ms.
 
-## Quiz di autovalutazione 3
+## Quiz di autovalutazione 4
 
-**3.1** Qual è il principale svantaggio del polling?
+**4.1** Qual è il principale svantaggio del polling?
 
 - A) Richiede un RTOS
 - B) Non permette di leggere ingressi digitali
 - C) Spreca CPU e la latenza dipende dalla durata del ciclo
 - D) Funziona solo con i timer hardware
 
-**3.2** Perché si scrive `ora - ultimo >= periodo` invece di `ora >= ultimo + periodo`?
+**4.2** Perché si scrive `ora - ultimo >= periodo` invece di `ora >= ultimo + periodo`?
 
 - A) Perché gestisce correttamente l’overflow di `millis()`
 - B) Perché è più veloce di un fattore dieci
 - C) Perché evita l’uso di variabili globali
 - D) Perché abilita gli interrupt
 
-**3.3** In un super-loop, la latenza peggiore con cui si risponde a un evento è circa:
+**4.3** In un super-loop, la latenza peggiore con cui si risponde a un evento è circa:
 
 - A) zero, perché il loop è velocissimo
 - B) la durata di un intero ciclo, cioè la somma dei tempi di tutte le attività
 - C) la durata della sola attività che legge l’ingresso
 - D) il periodo del clock della CPU
 
-**3.4** In quale caso il polling è una scelta adeguata?
+**4.4** In quale caso il polling è una scelta adeguata?
 
 - A) Rilevare un impulso di 5 µs
 - B) Gestire un freno di emergenza con scadenza di 100 µs
@@ -352,4 +352,4 @@ Che cosa osservare:
 
 ---
 
-[← Multitasking nella vita quotidiana](02-multitasking-vita-quotidiana.md) · [Indice](README.md) · [Interrupt →](04-interrupt.md)
+[← La concorrenza nei sistemi embedded: bare metal e RTOS](03-concorrenza-nei-sistemi-embedded.md) · [Indice](README.md) · [Interrupt →](05-interrupt.md)

@@ -6,10 +6,10 @@ Questa cartella contiene quattro esempi progressivi che dimostrano diversi parad
 >
 > | Esempio | Capitolo |
 > | --- | --- |
-> | `01_led_sequenziale.ino` | [1 – Concorrenza e parallelismo](../01-concorrenza-e-parallelismo.md) |
-> | `02_led_polling.ino` | [3 – Super-loop e polling](../03-polling-e-super-loop.md) |
-> | `03_led_interrupt.ino`, `03_led_interrupt_essenziale.ino`, `03_interrupt_task_separati.ino` | [4 – Interrupt](../04-interrupt.md) |
-> | `04_led_rtos.ino` | [6 – Introduzione agli RTOS](../06-rtos-freertos.md) |
+> | `01_led_sequenziale.ino` | [3 – La concorrenza nei sistemi embedded](../03-concorrenza-nei-sistemi-embedded.md) |
+> | `02_led_polling.ino` | [4 – Super-loop e polling](../04-polling-e-super-loop.md) |
+> | `03_led_interrupt.ino`, `03_led_interrupt_essenziale.ino`, `03_interrupt_task_separati.ino` | [5 – Interrupt](../05-interrupt.md) |
+> | `04_led_rtos.ino` | [7 – Introduzione agli RTOS](../07-rtos-freertos.md) |
 
 ## 📁 Esempi
 
