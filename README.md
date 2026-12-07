@@ -4,46 +4,46 @@
 
 ### Modulo 1: Introduzione alla Programmazione Concorrente
 
-📂 **Cartella del modulo:** [01-introduzione_alla_programmazione_concorrente](01-introduzione_alla_programmazione_concorrente/README.md)
+📂 **Cartella del modulo:** [101-introduzione_alla_programmazione_concorrente](101-introduzione_alla_programmazione_concorrente/README.md)
 
-📘 **Guida del modulo** ([indice](01-introduzione_alla_programmazione_concorrente/README.md))
+📘 **Guida del modulo** ([indice](101-introduzione_alla_programmazione_concorrente/README.md))
 
 *Introduzione generale*
 
-1. [Introduzione alla programmazione concorrente](01-introduzione_alla_programmazione_concorrente/01-introduzione-alla-concorrenza.md)
-2. [Multitasking nella vita quotidiana](01-introduzione_alla_programmazione_concorrente/02-multitasking-vita-quotidiana.md)
+1. [Introduzione alla programmazione concorrente](101-introduzione_alla_programmazione_concorrente/01-introduzione-alla-concorrenza.md)
+2. [Multitasking nella vita quotidiana](101-introduzione_alla_programmazione_concorrente/02-multitasking-vita-quotidiana.md)
 
 *Sistemi embedded: bare metal e RTOS*
 
-3. [La concorrenza nei sistemi embedded](01-introduzione_alla_programmazione_concorrente/03-concorrenza-nei-sistemi-embedded.md)
-4. [Super-loop e polling](01-introduzione_alla_programmazione_concorrente/04-polling-e-super-loop.md)
-5. [Interrupt](01-introduzione_alla_programmazione_concorrente/05-interrupt.md)
-6. [Multitasking cooperativo e macchine a stati](01-introduzione_alla_programmazione_concorrente/06-multitasking-cooperativo-fsm.md)
-7. [Introduzione agli RTOS (FreeRTOS)](01-introduzione_alla_programmazione_concorrente/07-rtos-freertos.md)
-8. [Comunicazione e sincronizzazione tra task](01-introduzione_alla_programmazione_concorrente/08-comunicazione-sincronizzazione.md)
-9. [I problemi della concorrenza](01-introduzione_alla_programmazione_concorrente/09-problemi-della-concorrenza.md)
-10. [Parallelismo reale: multicore e DMA](01-introduzione_alla_programmazione_concorrente/10-parallelismo-reale.md)
-11. [Progettare, testare e fare debug](01-introduzione_alla_programmazione_concorrente/11-progettazione-test-debug.md)
-12. [Progetto finale](01-introduzione_alla_programmazione_concorrente/12-progetto-finale.md)
-13. [Soluzioni dei quiz](01-introduzione_alla_programmazione_concorrente/13-soluzioni-quiz.md)
+3. [La concorrenza nei sistemi embedded](101-introduzione_alla_programmazione_concorrente/03-concorrenza-nei-sistemi-embedded.md)
+4. [Super-loop e polling](101-introduzione_alla_programmazione_concorrente/04-polling-e-super-loop.md)
+5. [Interrupt](101-introduzione_alla_programmazione_concorrente/05-interrupt.md)
+6. [Multitasking cooperativo e macchine a stati](101-introduzione_alla_programmazione_concorrente/06-multitasking-cooperativo-fsm.md)
+7. [Introduzione agli RTOS (FreeRTOS)](101-introduzione_alla_programmazione_concorrente/07-rtos-freertos.md)
+8. [Comunicazione e sincronizzazione tra task](101-introduzione_alla_programmazione_concorrente/08-comunicazione-sincronizzazione.md)
+9. [I problemi della concorrenza](101-introduzione_alla_programmazione_concorrente/09-problemi-della-concorrenza.md)
+10. [Parallelismo reale: multicore e DMA](101-introduzione_alla_programmazione_concorrente/10-parallelismo-reale.md)
+11. [Progettare, testare e fare debug](101-introduzione_alla_programmazione_concorrente/11-progettazione-test-debug.md)
+12. [Progetto finale](101-introduzione_alla_programmazione_concorrente/12-progetto-finale.md)
+13. [Soluzioni dei quiz](101-introduzione_alla_programmazione_concorrente/13-soluzioni-quiz.md)
 
-💻 **Esempi pratici:** [esempi/](01-introduzione_alla_programmazione_concorrente/esempi/README.md) · **Esercitazioni:** [ES01 - Sistema Controllo LED](01-introduzione_alla_programmazione_concorrente/esercizi/ES01-SistemaControlloLED/README.md)
+💻 **Esempi pratici:** [esempi/](101-introduzione_alla_programmazione_concorrente/esempi/README.md) · **Esercitazioni:** [ES01 - Sistema Controllo LED](101-introduzione_alla_programmazione_concorrente/esercizi/ES01-SistemaControlloLED/README.md)
 
 ---
 
 ### Modulo 2: Dal programma al processo
 
-📂 **Cartella del modulo:** [02-dal_programma_al_processo](02-dal_programma_al_processo/)
+📂 **Cartella del modulo:** [201-dal_programma_al_processo](201-dal_programma_al_processo/)
 
 📚 **Guide del modulo:**
-- [Concetti fondamentali sui processi](02-dal_programma_al_processo/01-concetti_fondamentali_sui_processi.md)
-- [Il ruolo del kernel nella gestione dei processi](02-dal_programma_al_processo/03-il_ruolo_del_kernel_nella_gestione_dei_processi.md)
-- [Panoramica sulle system call](02-dal_programma_al_processo/04-panoramica_sulle_system_call.md)
-- [Ciclo di vita e stati dei processi](02-dal_programma_al_processo/05-ciclo_di_vita_e_stati_dei_processi.md)
-- [Differenze tra processo e thread](02-dal_programma_al_processo/06-differenze_tra_processo_e_thread.md)
-- [Multitasking e schedulazione](02-dal_programma_al_processo/07-multitasking_e_schedulazione.md)
+- [Concetti fondamentali sui processi](201-dal_programma_al_processo/01-concetti_fondamentali_sui_processi.md)
+- [Il ruolo del kernel nella gestione dei processi](201-dal_programma_al_processo/03-il_ruolo_del_kernel_nella_gestione_dei_processi.md)
+- [Panoramica sulle system call](201-dal_programma_al_processo/04-panoramica_sulle_system_call.md)
+- [Ciclo di vita e stati dei processi](201-dal_programma_al_processo/05-ciclo_di_vita_e_stati_dei_processi.md)
+- [Differenze tra processo e thread](201-dal_programma_al_processo/06-differenze_tra_processo_e_thread.md)
+- [Multitasking e schedulazione](201-dal_programma_al_processo/07-multitasking_e_schedulazione.md)
 
-🛠 **Esercitazioni:** [Installazione di Git sul PC di casa](02-dal_programma_al_processo/esercizi/01-installazione-di-git.md) · [Git senza privilegi amministrativi](02-dal_programma_al_processo/esercizi/02-installazione-git-no-admin.md) · [Git e GitHub](02-dal_programma_al_processo/esercizi/03-Git_e_GitHub.md)
+🛠 **Esercitazioni:** [Installazione di Git sul PC di casa](201-dal_programma_al_processo/esercizi/01-installazione-di-git.md) · [Git senza privilegi amministrativi](201-dal_programma_al_processo/esercizi/02-installazione-git-no-admin.md) · [Git e GitHub](201-dal_programma_al_processo/esercizi/03-Git_e_GitHub.md)
 
 ---
 
@@ -51,95 +51,95 @@
 
 | Modulo | Cartella | Stato |
 | --- | --- | --- |
-| 3 – System call per la gestione dei processi | `03-system_call_per_la_gestione_dei_processi/` | 🚧 In preparazione |
-| 4 – Le system call exit, wait ed exec | `04-le_system_call_exit,_wait_ed_exec/` | 🚧 In preparazione |
-| 5 – Le system call exec | `05-le_system_call_exec/` | 🚧 In preparazione |
-| 6 – Sincronizzazione dei processi tramite segnali | `06-sincronizzazione_dei_processi_tramite_segnali/` | 🚧 In preparazione |
+| 3 – System call per la gestione dei processi | `202-system_call_per_la_gestione_dei_processi/` | 🚧 In preparazione |
+| 4 – Le system call exit, wait ed exec | `203-le_system_call_exit,_wait_ed_exec/` | 🚧 In preparazione |
+| 5 – Le system call exec | `204-le_system_call_exec/` | 🚧 In preparazione |
+| 6 – Sincronizzazione dei processi tramite segnali | `205-sincronizzazione_dei_processi_tramite_segnali/` | 🚧 In preparazione |
 
 ---
 
 ### Modulo 7: La comunicazione tra processi
 
-📂 **Cartella del modulo:** [07-la_comunicazione_tra_processi](07-la_comunicazione_tra_processi/README.md)
+📂 **Cartella del modulo:** [206-la_comunicazione_tra_processi](206-la_comunicazione_tra_processi/README.md)
 
-📘 **Guida del modulo** ([indice](07-la_comunicazione_tra_processi/README.md))
+📘 **Guida del modulo** ([indice](206-la_comunicazione_tra_processi/README.md))
 
-1. [Introduzione alla comunicazione tra processi](07-la_comunicazione_tra_processi/01-introduzione_ipc.md)
-2. [Le pipe](07-la_comunicazione_tra_processi/02-pipe.md)
-3. [Le FIFO (named pipe)](07-la_comunicazione_tra_processi/03-fifo.md)
-4. [Memoria condivisa e semafori](07-la_comunicazione_tra_processi/04-memoria_condivisa_e_semafori.md)
-5. [Code di messaggi e socket locali](07-la_comunicazione_tra_processi/05-code_di_messaggi_e_socket.md)
+1. [Introduzione alla comunicazione tra processi](206-la_comunicazione_tra_processi/01-introduzione_ipc.md)
+2. [Le pipe](206-la_comunicazione_tra_processi/02-pipe.md)
+3. [Le FIFO (named pipe)](206-la_comunicazione_tra_processi/03-fifo.md)
+4. [Memoria condivisa e semafori](206-la_comunicazione_tra_processi/04-memoria_condivisa_e_semafori.md)
+5. [Code di messaggi e socket locali](206-la_comunicazione_tra_processi/05-code_di_messaggi_e_socket.md)
 
-💻 **Esempi:** [26 programmi in C e in Python](07-la_comunicazione_tra_processi/esempi/README.md) · 🛠 **Esercizi:** [13 esercizi su tre livelli](07-la_comunicazione_tra_processi/esercizi/README.md) · 🐚 **Progetto:** [la mini shell](07-la_comunicazione_tra_processi/esercizi/03-avanzato.md#progetto-di-fine-modulo-la-mini-shell)
+💻 **Esempi:** [26 programmi in C e in Python](206-la_comunicazione_tra_processi/esempi/README.md) · 🛠 **Esercizi:** [13 esercizi su tre livelli](206-la_comunicazione_tra_processi/esercizi/README.md) · 🐚 **Progetto:** [la mini shell](206-la_comunicazione_tra_processi/esercizi/03-avanzato.md#progetto-di-fine-modulo-la-mini-shell)
 
 ---
 
 ### Modulo 8: I thread in Java – le basi
 
-📂 **Cartella del modulo:** [08-i_thread_java](08-i_thread_java/README.md)
+📂 **Cartella del modulo:** [301-i_thread_java](301-i_thread_java/README.md)
 
-📘 **Guida del modulo** ([indice](08-i_thread_java/README.md))
+📘 **Guida del modulo** ([indice](301-i_thread_java/README.md))
 
-1. [Dai processi ai thread](08-i_thread_java/01-dai_processi_ai_thread.md)
-2. [Creare e gestire i thread](08-i_thread_java/02-creare_e_gestire_i_thread.md)
+1. [Dai processi ai thread](301-i_thread_java/01-dai_processi_ai_thread.md)
+2. [Creare e gestire i thread](301-i_thread_java/02-creare_e_gestire_i_thread.md)
 
-💻 **Esempi:** [13 programmi Java](08-i_thread_java/esempi/README.md) · 🛠 **Esercizi:** [15 esercizi su tre livelli](08-i_thread_java/esercizi/README.md)
+💻 **Esempi:** [13 programmi Java](301-i_thread_java/esempi/README.md) · 🛠 **Esercizi:** [15 esercizi su tre livelli](301-i_thread_java/esercizi/README.md)
 
 ---
 
 ### Modulo 9: Comunicazione e sincronizzazione di base nei thread
 
-📂 **Cartella del modulo:** [09-comunicazione_e_sincronizzazione_base_nei_thread](09-comunicazione_e_sincronizzazione_base_nei_thread/README.md)
+📂 **Cartella del modulo:** [302-comunicazione_e_sincronizzazione_base_nei_thread](302-comunicazione_e_sincronizzazione_base_nei_thread/README.md)
 
-📘 **Guida del modulo** ([indice](09-comunicazione_e_sincronizzazione_base_nei_thread/README.md))
+📘 **Guida del modulo** ([indice](302-comunicazione_e_sincronizzazione_base_nei_thread/README.md))
 
-1. [Race condition e `synchronized`](09-comunicazione_e_sincronizzazione_base_nei_thread/01-race_condition_e_synchronized.md)
-2. [Comunicazione tra thread: `wait()` e `notify()`](09-comunicazione_e_sincronizzazione_base_nei_thread/02-comunicazione_tra_thread.md)
+1. [Race condition e `synchronized`](302-comunicazione_e_sincronizzazione_base_nei_thread/01-race_condition_e_synchronized.md)
+2. [Comunicazione tra thread: `wait()` e `notify()`](302-comunicazione_e_sincronizzazione_base_nei_thread/02-comunicazione_tra_thread.md)
 
-💻 **Esempi:** [14 programmi Java](09-comunicazione_e_sincronizzazione_base_nei_thread/esempi/README.md) · 🛠 **Esercizi:** [16 esercizi su tre livelli](09-comunicazione_e_sincronizzazione_base_nei_thread/esercizi/README.md) · 🍕 **Progetto:** [la pizzeria](09-comunicazione_e_sincronizzazione_base_nei_thread/esercizi/03-avanzato.md#progetto-di-fine-modulo-la-pizzeria)
+💻 **Esempi:** [14 programmi Java](302-comunicazione_e_sincronizzazione_base_nei_thread/esempi/README.md) · 🛠 **Esercizi:** [16 esercizi su tre livelli](302-comunicazione_e_sincronizzazione_base_nei_thread/esercizi/README.md) · 🍕 **Progetto:** [la pizzeria](302-comunicazione_e_sincronizzazione_base_nei_thread/esercizi/03-avanzato.md#progetto-di-fine-modulo-la-pizzeria)
 
 ---
 
 ### Modulo 10: Sincronizzazione avanzata in Java
 
-📂 **Cartella del modulo:** [10-sincronizzazione_avanzata_in_java](10-sincronizzazione_avanzata_in_java/README.md)
+📂 **Cartella del modulo:** [303-sincronizzazione_avanzata_in_java](303-sincronizzazione_avanzata_in_java/README.md)
 
-📘 **Guida del modulo** ([indice](10-sincronizzazione_avanzata_in_java/README.md))
+📘 **Guida del modulo** ([indice](303-sincronizzazione_avanzata_in_java/README.md))
 
-1. [Visibilità e Java Memory Model](10-sincronizzazione_avanzata_in_java/01-java_memory_model.md)
-2. [I problemi classici della concorrenza](10-sincronizzazione_avanzata_in_java/02-problemi_classici.md)
-3. [Lock espliciti e variabili atomiche](10-sincronizzazione_avanzata_in_java/03-lock_e_variabili_atomiche.md)
+1. [Visibilità e Java Memory Model](303-sincronizzazione_avanzata_in_java/01-java_memory_model.md)
+2. [I problemi classici della concorrenza](303-sincronizzazione_avanzata_in_java/02-problemi_classici.md)
+3. [Lock espliciti e variabili atomiche](303-sincronizzazione_avanzata_in_java/03-lock_e_variabili_atomiche.md)
 
-💻 **Esempi:** [25 programmi Java](10-sincronizzazione_avanzata_in_java/esempi/README.md) · 🛠 **Esercizi:** [17 esercizi su tre livelli](10-sincronizzazione_avanzata_in_java/esercizi/README.md) · 🏭 **Progetto:** [il magazzino automatizzato](10-sincronizzazione_avanzata_in_java/esercizi/03-avanzato.md#progetto-di-fine-modulo-il-magazzino-automatizzato)
+💻 **Esempi:** [25 programmi Java](303-sincronizzazione_avanzata_in_java/esempi/README.md) · 🛠 **Esercizi:** [17 esercizi su tre livelli](303-sincronizzazione_avanzata_in_java/esercizi/README.md) · 🏭 **Progetto:** [il magazzino automatizzato](303-sincronizzazione_avanzata_in_java/esercizi/03-avanzato.md#progetto-di-fine-modulo-il-magazzino-automatizzato)
 
 ---
 
 ### Modulo 11: La libreria `java.util.concurrent`
 
-📂 **Cartella del modulo:** [11-java_util_concurrent](11-java_util_concurrent/README.md) – 🚧 in preparazione (indice pronto): thread pool ed Executor, collezioni concorrenti, sincronizzatori.
+📂 **Cartella del modulo:** [304-java_util_concurrent](304-java_util_concurrent/README.md) – 🚧 in preparazione (indice pronto): thread pool ed Executor, collezioni concorrenti, sincronizzatori.
 
 ---
 
 ## Materiale da riorganizzare
 
-La cartella `02-Processi-Linux/` contiene il materiale della versione precedente del corso sui processi in Linux con Python, in attesa di essere distribuito nei moduli 3–6.
+La cartella `T02-Processi-Linux/` contiene il materiale della versione precedente del corso sui processi in Linux con Python, in attesa di essere distribuito nei moduli 3–6.
 
 ### Processi nei sistemi Linux con Python (versione precedente)
 
-📂 **Cartella:** [02-Processi-Linux](02-Processi-Linux/README.md)
+📂 **Cartella:** [T02-Processi-Linux](T02-Processi-Linux/README.md)
 
 📚 **Guide:**
-- [01 - Modello Processi](02-Processi-Linux/01-modello-processi.md)
-- [02 - System Call](02-Processi-Linux/02-system-call.md)
-- [02b - Differenze nei linguaggi C e Java](<02-Processi-Linux/02b-differenze nei linguaggi C e Java.md>)
-- [03 - Processi Python os](02-Processi-Linux/03-processi-python-os.md)
-- [04 - Modulo multiprocessing](02-Processi-Linux/04-multiprocessing.md)
-- [05 - Comunicazione IPC](02-Processi-Linux/05-ipc.md)
-- [06 - Sincronizzazione](02-Processi-Linux/06-sincronizzazione.md)
-- [Creazione e gestione dei processi (slide)](<02-Processi-Linux/Slide2-Creazione e Gestione dei Processi/>)
-- [Sincronizzazione dei processi tramite segnali (slide)](<02-Processi-Linux/Slide3-Sincronizzazione dei processi tramite Segnali/03-Sincronizzazione_processi_tramite_Segnali.md>)
+- [01 - Modello Processi](T02-Processi-Linux/01-modello-processi.md)
+- [02 - System Call](T02-Processi-Linux/02-system-call.md)
+- [02b - Differenze nei linguaggi C e Java](<T02-Processi-Linux/02b-differenze nei linguaggi C e Java.md>)
+- [03 - Processi Python os](T02-Processi-Linux/03-processi-python-os.md)
+- [04 - Modulo multiprocessing](T02-Processi-Linux/04-multiprocessing.md)
+- [05 - Comunicazione IPC](T02-Processi-Linux/05-ipc.md)
+- [06 - Sincronizzazione](T02-Processi-Linux/06-sincronizzazione.md)
+- [Creazione e gestione dei processi (slide)](<T02-Processi-Linux/Slide2-Creazione e Gestione dei Processi/>)
+- [Sincronizzazione dei processi tramite segnali (slide)](<T02-Processi-Linux/Slide3-Sincronizzazione dei processi tramite Segnali/03-Sincronizzazione_processi_tramite_Segnali.md>)
 
-💻 **Esempi pratici:** [esempi/](02-Processi-Linux/esempi/)
+💻 **Esempi pratici:** [esempi/](T02-Processi-Linux/esempi/)
 
 **Contenuti:**
 
