@@ -33,7 +33,7 @@
 
 ### Modulo 2: Dal programma al processo
 
-📂 **Cartella del modulo:** [B.01-dal_programma_al_processo](B.01-dal_programma_al_processo/)
+📂 **Cartella del modulo:** [B.01-dal_programma_al_processo](B.01-dal_programma_al_processo/README.md)
 
 📚 **Guide del modulo:**
 - [Concetti fondamentali sui processi](B.01-dal_programma_al_processo/01-concetti_fondamentali_sui_processi.md)
@@ -47,14 +47,50 @@
 
 ---
 
-### Moduli 3–6: processi nei sistemi Linux (in preparazione)
+### Modulo 3: System call per la gestione dei processi
 
-| Modulo | Cartella | Stato |
-| --- | --- | --- |
-| 3 – System call per la gestione dei processi | `B.02-system_call_per_la_gestione_dei_processi/` | 🚧 In preparazione |
-| 4 – Le system call exit e wait | `B.03-le_system_call_exit_e_wait/` | 🚧 In preparazione |
-| 5 – Le system call exec | `B.04-le_system_call_exec/` | 🚧 In preparazione |
-| 6 – Sincronizzazione dei processi tramite segnali | `B.05-sincronizzazione_dei_processi_tramite_segnali/` | 🚧 In preparazione |
+📂 **Cartella del modulo:** [B.02-system_call_per_la_gestione_dei_processi](B.02-system_call_per_la_gestione_dei_processi/README.md)
+
+📚 **Capitoli:**
+1. [La system call `fork()`](<B.02-system_call_per_la_gestione_dei_processi/01-La_system_call_fork().md>)
+2. [Differenziare tra processo padre e figlio](B.02-system_call_per_la_gestione_dei_processi/02-Differenziare_tra_processo_padre_e_figlio.md)
+
+💻 **Esempi in C e Python:** [esempi/](B.02-system_call_per_la_gestione_dei_processi/README.md#esempi) · 🛠 **Esercizi:** [esercizi/](B.02-system_call_per_la_gestione_dei_processi/README.md#esercizi)
+
+---
+
+### Modulo 4: Le system call exit e wait
+
+📂 **Cartella del modulo:** [B.03-le_system_call_exit_e_wait](B.03-le_system_call_exit_e_wait/README.md)
+
+📚 **Capitoli:**
+1. [Terminazione dei processi](B.03-le_system_call_exit_e_wait/01-Terminazione_dei_processi.md)
+2. [La chiamata `wait()` e la sincronizzazione tra processi](<B.03-le_system_call_exit_e_wait/02-La_chiamata_wait()_e_la_sincronizzazione_tra_processi.md>)
+3. [Gestione degli errori nelle system call](B.03-le_system_call_exit_e_wait/03-Gestione_degli_errori_nelle_system_call.md)
+
+💻 **Esempi in C e Python:** [esempi/](B.03-le_system_call_exit_e_wait/README.md#esempi)
+
+---
+
+### Modulo 5: Le system call exec
+
+📂 **Cartella del modulo:** [B.04-le_system_call_exec](B.04-le_system_call_exec/README.md)
+
+📚 **Capitoli:**
+1. [`exec()`, sostituzione dell’immagine di processo](<B.04-le_system_call_exec/01-exec(),_sostituzione_dell’immagine_di_processo.md>)
+
+💻 **Esempi in C e Python:** [esempi/](B.04-le_system_call_exec/README.md#esempi)
+
+---
+
+### Modulo 6: Sincronizzazione dei processi tramite segnali
+
+📂 **Cartella del modulo:** [B.05-sincronizzazione_dei_processi_tramite_segnali](B.05-sincronizzazione_dei_processi_tramite_segnali/README.md)
+
+📚 **Capitoli:**
+1. [Sincronizzazione dei processi tramite Segnali Linux](B.05-sincronizzazione_dei_processi_tramite_segnali/01-Sincronizzazione_processi_tramite_Segnali.md)
+
+💻 **Esempi in C e Python:** [esempi/](B.05-sincronizzazione_dei_processi_tramite_segnali/README.md#esempi) · 🛠 **Esercizi:** [esercizi/](B.05-sincronizzazione_dei_processi_tramite_segnali/README.md#esercizi)
 
 ---
 
@@ -117,80 +153,6 @@
 ### Modulo 11: La libreria `java.util.concurrent`
 
 📂 **Cartella del modulo:** [C.04-java_util_concurrent](C.04-java_util_concurrent/README.md) – 🚧 in preparazione (indice pronto): thread pool ed Executor, collezioni concorrenti, sincronizzatori.
-
----
-
-## Materiale da riorganizzare
-
-La cartella `T02-Processi-Linux/` contiene il materiale della versione precedente del corso sui processi in Linux con Python, in attesa di essere distribuito nei moduli 3–6.
-
-### Processi nei sistemi Linux con Python (versione precedente)
-
-📂 **Cartella:** [T02-Processi-Linux](T02-Processi-Linux/README.md)
-
-📚 **Guide:**
-- [01 - Modello Processi](T02-Processi-Linux/01-modello-processi.md)
-- [02 - System Call](T02-Processi-Linux/02-system-call.md)
-- [02b - Differenze nei linguaggi C e Java](<T02-Processi-Linux/02b-differenze nei linguaggi C e Java.md>)
-- [03 - Processi Python os](T02-Processi-Linux/03-processi-python-os.md)
-- [04 - Modulo multiprocessing](T02-Processi-Linux/04-multiprocessing.md)
-- [05 - Comunicazione IPC](T02-Processi-Linux/05-ipc.md)
-- [06 - Sincronizzazione](T02-Processi-Linux/06-sincronizzazione.md)
-- [Creazione e gestione dei processi (slide)](<T02-Processi-Linux/Slide2-Creazione e Gestione dei Processi/>)
-- [Sincronizzazione dei processi tramite segnali (slide)](<T02-Processi-Linux/Slide3-Sincronizzazione dei processi tramite Segnali/03-Sincronizzazione_processi_tramite_Segnali.md>)
-
-💻 **Esempi pratici:** [esempi/](T02-Processi-Linux/esempi/)
-
-**Contenuti:**
-
-1. **Il modello a processi**
-   - Definizione e ciclo di vita di un processo
-   - Process Control Block (PCB)
-   - Stati di un processo
-   - Context switching
-
-2. **System call per la gestione dei processi**
-   - `fork()` - creazione di processi
-   - `exec()` - sostituzione dell'immagine del processo
-   - `wait()` e `waitpid()` - sincronizzazione padre-figlio
-   - `exit()` - terminazione di un processo
-   - `getpid()` e `getppid()` - identificatori di processo
-
-3. **Processi in Python con il modulo `os`**
-   - `os.fork()` - creazione di processi figli
-   - `os.execv()` e varianti - esecuzione di programmi
-   - `os.wait()` - attesa terminazione processi figli
-   - Gestione dei processi zombie e orfani
-   - Esempi pratici di creazione e gestione processi
-
-4. **Il modulo `multiprocessing` in Python**
-   - Classe `Process`
-   - Creazione e avvio di processi
-   - `join()` e `is_alive()`
-   - Pool di processi
-   - Passaggio di parametri ai processi
-
-5. **Comunicazione tra processi (IPC)**
-   - **Pipe**
-     - Pipe anonime con `os.pipe()`
-     - `multiprocessing.Pipe()`
-   - **Code (Queue)**
-     - `multiprocessing.Queue()`
-     - Produttore-Consumatore con code
-   - **Memoria condivisa**
-     - `multiprocessing.Value` e `multiprocessing.Array`
-     - `multiprocessing.shared_memory`
-   - **Segnali**
-     - Modulo `signal` in Python
-     - Gestione dei segnali comuni (SIGTERM, SIGINT, SIGUSR1, SIGUSR2)
-
-6. **Sincronizzazione tra processi**
-   - `multiprocessing.Lock`
-   - `multiprocessing.Semaphore`
-   - `multiprocessing.Event`
-   - `multiprocessing.Condition`
-   - `multiprocessing.Barrier`
-
 
 ---
 

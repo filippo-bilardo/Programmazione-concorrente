@@ -5,7 +5,7 @@
 Installare Git sul PC di casa, aprire il terminale corretto, configurare
 l'identità dell'autore e verificare il funzionamento con un primo commit locale.
 Al termine potrai proseguire con
-[Git e GitHub per la cartella processi](01-Git_e_GitHub.md).
+[Git e GitHub per la cartella processi](03-Git_e_GitHub.md).
 
 La procedura principale riguarda **Windows con Git for Windows e Git Bash**.
 Se usi macOS o Linux, segui il Passo 2 bis e poi le verifiche comuni.
@@ -29,7 +29,7 @@ spieghi il risultato. La sezione finale elenca le prove da consegnare.
 - Connessione Internet e browser per scaricare Git dal sito ufficiale.
 - Possibilità di installare programmi: se il sistema richiede credenziali
   amministrative, deve intervenire il proprietario del PC. Se non sono
-  disponibili su Windows, usa la [procedura per utente corrente o portabile](03-installazione-git-no-admin.md).
+  disponibili su Windows, usa la [procedura per utente corrente o portabile](02-installazione-git-no-admin.md).
 - Account Google per la relazione e strumento di acquisizione screenshot.
 - Account GitHub per la successiva esercitazione; non serve per il commit locale di prova.
 
@@ -195,7 +195,7 @@ account GitHub. Conserva la cartella per mostrare il risultato al docente.
 
 ## Passo 6 — Riprendere l'esercitazione su GitHub
 
-Torna a [Git e GitHub per processi](01-Git_e_GitHub.md). Se il repository
+Torna a [Git e GitHub per processi](03-Git_e_GitHub.md). Se il repository
 remoto è già pronto, completa il Passo 11 per la postazione di casa,
 seguendo il **Passo 4 ter** per riutilizzare la chiave Web4Student, quindi
 il Passo 12 per clonare in `~/processi`.
@@ -238,4 +238,4 @@ Rispondi con parole tue:
 
 ---
 
-[Git e GitHub per processi](01-Git_e_GitHub.md) · [Git senza amministratore a scuola](03-installazione-git-no-admin.md)
+[Git e GitHub per processi](03-Git_e_GitHub.md) · [Git senza amministratore a scuola](02-installazione-git-no-admin.md)

@@ -737,15 +737,15 @@ void handler(int sig) {
 
 ## Risorse Aggiuntive
 
-- [Guida Completa ai Segnali](03-Guida-Completa-Segnali.md)
+- [Guida Completa ai Segnali](../01-Sincronizzazione_processi_tramite_Segnali.md)
 - `man 7 signal` - Documentazione completa
 - `man 2 sigaction` - Gestione avanzata
 - Test online: https://www.tutorialspoint.com/unix/unix-signals-traps.htm
 
 ---
 
-**Nota per gli studenti**: Prima di iniziare gli esercizi, assicurati di aver letto e compreso la [Guida Completa ai Segnali](03-Guida-Completa-Segnali.md). Inizia dagli esercizi base e procedi gradualmente verso quelli più complessi.
+**Nota per gli studenti**: Prima di iniziare gli esercizi, assicurati di aver letto e compreso la [Guida Completa ai Segnali](../01-Sincronizzazione_processi_tramite_Segnali.md). Inizia dagli esercizi base e procedi gradualmente verso quelli più complessi.
 
 ---
 
-[Torna alla Guida Segnali](03-Guida-Completa-Segnali.md) | [Torna all'Indice Principale](../README.md)
+[Torna alla Guida Segnali](../01-Sincronizzazione_processi_tramite_Segnali.md) | [Torna all'indice del modulo](../README.md)

@@ -15,7 +15,7 @@ prevede impostazioni per l'utente corrente quando l'installazione non viene
 eseguita come amministratore.
 
 Questa procedura prepara la postazione scolastica per
-[Git e GitHub per processi](01-Git_e_GitHub.md). Se Git Bash è già disponibile
+[Git e GitHub per processi](03-Git_e_GitHub.md). Se Git Bash è già disponibile
 e funzionante, puoi riutilizzarlo e documentare le verifiche.
 
 ## Prima di iniziare: documenta il lavoro
@@ -275,7 +275,7 @@ Se hai usato un nome diverso, adatta il percorso. **Verifica:** la cronologia
 è ancora presente. Questa prova verifica la riapertura del terminale; per la
 conservazione dei dati dopo logout o riavvio valgono le regole del laboratorio.
 
-Torna a [Git e GitHub per processi](01-Git_e_GitHub.md): al Passo 11 prepara
+Torna a [Git e GitHub per processi](03-Git_e_GitHub.md): al Passo 11 prepara
 la postazione scolastica con la chiave distinta e protetta del **Passo 4 bis**,
 poi segui il Passo 13 per clonare in `~/processi`. Installare Git per l'utente
 o usare PortableGit non richiede di copiare sul PC di scuola la chiave privata
@@ -327,4 +327,4 @@ Rispondi con parole tue:
 
 ---
 
-[Installazione sul PC di casa](02-installazione-di-git.md) · [Git e GitHub per processi](01-Git_e_GitHub.md)
+[Installazione sul PC di casa](01-installazione-di-git.md) · [Git e GitHub per processi](03-Git_e_GitHub.md)
