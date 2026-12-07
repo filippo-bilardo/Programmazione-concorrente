@@ -52,7 +52,7 @@
 | Modulo | Cartella | Stato |
 | --- | --- | --- |
 | 3 – System call per la gestione dei processi | `202-system_call_per_la_gestione_dei_processi/` | 🚧 In preparazione |
-| 4 – Le system call exit, wait ed exec | `203-le_system_call_exit,_wait_ed_exec/` | 🚧 In preparazione |
+| 4 – Le system call exit e wait | `203-le_system_call_exit_e_wait/` | 🚧 In preparazione |
 | 5 – Le system call exec | `204-le_system_call_exec/` | 🚧 In preparazione |
 | 6 – Sincronizzazione dei processi tramite segnali | `205-sincronizzazione_dei_processi_tramite_segnali/` | 🚧 In preparazione |
 
