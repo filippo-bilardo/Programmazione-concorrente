@@ -1,6 +1,6 @@
 # Capitolo 2 – Creare e gestire i thread
 
-> [← Dai processi ai thread](01-dai_processi_ai_thread.md) · [Indice](README.md) · [Modulo 9 – Comunicazione e sincronizzazione di base →](../C.02-comunicazione_e_sincronizzazione_base_nei_thread/README.md)
+> [← Dai processi ai thread](01-dai_processi_ai_thread.md) · [Indice](README.md) · [Modulo 9 – Comunicazione e sincronizzazione di base →](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md)
 
 ## Obiettivi
 
@@ -220,7 +220,7 @@ lavoratore.join();
 | `TIMED_WAITING` | In attesa con limite di tempo: `sleep(ms)`, `wait(ms)`, `join(ms)` |
 | `TERMINATED` | `run()` è finito, normalmente o per un’eccezione |
 
-Confrontali con gli stati dei processi del [modulo 2](../B.01-dal_programma_al_processo/05-ciclo_di_vita_e_stati_dei_processi.md) e dei task di FreeRTOS del [modulo 1](../A.01-introduzione_alla_programmazione_concorrente/07-rtos-freertos.md): *Ready/Running* corrispondono a `RUNNABLE`, *Blocked* ai tre stati di attesa.
+Confrontali con gli stati dei processi del [modulo 2](../B.01-dal_programma_al_processo/05-ciclo_di_vita_e_stati_dei_processi.md) e dei task di FreeRTOS del [modulo A.05](../A.05-rtos/01-rtos-freertos.md): *Ready/Running* corrispondono a `RUNNABLE`, *Blocked* ai tre stati di attesa.
 
 > 💻 **Esempio 09** – [`09-stati_del_thread.java`](esempi/09-stati_del_thread.java): porta un thread in tutti e sei gli stati e li stampa.
 
@@ -273,7 +273,7 @@ Thread.startVirtualThread(compito);          // forma breve
 | Quanti | Migliaia | Milioni |
 | Ideale per | Calcolo intensivo | Compiti che aspettano molto (rete, disco) |
 
-Le regole di sincronizzazione del [modulo 9](../C.02-comunicazione_e_sincronizzazione_base_nei_thread/README.md) valgono identiche per entrambi.
+Le regole di sincronizzazione del [modulo 9](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md) valgono identiche per entrambi.
 
 > 💻 **Esempio 12** – [`12-virtual_thread.java`](esempi/12-virtual_thread.java): 2.000 platform thread e 100.000 virtual thread che dormono un secondo.
 
@@ -372,8 +372,8 @@ Gli esercizi di questo capitolo sono nella cartella [`esercizi/`](esercizi/READM
 
 ## Conclusione del modulo
 
-Ora sai creare, avviare, attendere e interrompere i thread e osservarne gli stati. Hai visto anche che i thread condividono la memoria: nel [modulo 9](../C.02-comunicazione_e_sincronizzazione_base_nei_thread/README.md) impareremo a proteggere i dati condivisi con `synchronized` e a far collaborare i thread con `wait()` e `notify()`.
+Ora sai creare, avviare, attendere e interrompere i thread e osservarne gli stati. Hai visto anche che i thread condividono la memoria: nel [modulo 9](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md) impareremo a proteggere i dati condivisi con `synchronized` e a far collaborare i thread con `wait()` e `notify()`.
 
 ---
 
-[← Dai processi ai thread](01-dai_processi_ai_thread.md) · [Indice](README.md) · [Modulo 9 – Comunicazione e sincronizzazione di base →](../C.02-comunicazione_e_sincronizzazione_base_nei_thread/README.md)
+[← Dai processi ai thread](01-dai_processi_ai_thread.md) · [Indice](README.md) · [Modulo 9 – Comunicazione e sincronizzazione di base →](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md)

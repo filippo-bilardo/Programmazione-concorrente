@@ -2,7 +2,7 @@
 
 *Guida al modulo: che cosa vede un thread della memoria scritta da un altro, quali errori nascono quando più thread si contendono le risorse e quali strumenti offre Java oltre a `synchronized`. Con esempi, best practice, esercizi, domande di verifica e un progetto finale.*
 
-Nei moduli [8](../C.01-i_thread_java/README.md) e [9](../C.02-comunicazione_e_sincronizzazione_base_nei_thread/README.md) abbiamo creato i thread, protetto i dati condivisi con `synchronized` e fatto collaborare i thread con `wait()` e `notify()`. Bastano per molti programmi, ma lasciano aperte tre domande:
+Nei moduli [8](../C.01-i_thread_java/README.md) e [9](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md) abbiamo creato i thread, protetto i dati condivisi con `synchronized` e fatto collaborare i thread con `wait()` e `notify()`. Bastano per molti programmi, ma lasciano aperte tre domande:
 
 - **Visibilità**: perché un thread a volte non “vede” un valore scritto da un altro, anche senza race condition? Risponde il **Java Memory Model**.
 - **Errori di coordinamento**: che cosa succede quando i thread si aspettano a vicenda per sempre (deadlock), si danno precedenza all’infinito (livelock) o non ottengono mai la risorsa (starvation)?
@@ -13,7 +13,7 @@ Lo studio dei thread Java è diviso in quattro moduli:
 | Modulo | Contenuto |
 | --- | --- |
 | [8 – I thread in Java: le basi](../C.01-i_thread_java/README.md) | Processi e thread, creazione e gestione dei thread, stati, interruzione, virtual thread |
-| [9 – Comunicazione e sincronizzazione di base nei thread](../C.02-comunicazione_e_sincronizzazione_base_nei_thread/README.md) | Race condition, `synchronized`, classi thread-safe, `wait()`/`notify()`, produttore-consumatore |
+| [9 – Comunicazione e sincronizzazione di base nei thread](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md) | Race condition, `synchronized`, classi thread-safe, `wait()`/`notify()`, produttore-consumatore |
 | **10 – Sincronizzazione avanzata in Java** (questo modulo) | Java Memory Model e `volatile`, problemi classici (deadlock, starvation…), lock espliciti e variabili atomiche |
 | [11 – La libreria `java.util.concurrent`](../C.04-java_util_concurrent/README.md) | Thread pool ed Executor, collezioni concorrenti, sincronizzatori |
 
@@ -29,7 +29,7 @@ Al termine del modulo saprai:
 - risolvere i problemi classici: filosofi a cena, lettori-scrittori, barbiere addormentato;
 - usare `ReentrantLock`, `Condition`, `ReadWriteLock`, `StampedLock` e le variabili atomiche, scegliendo lo strumento adatto.
 
-**Prerequisiti**: [modulo 8 – I thread in Java: le basi](../C.01-i_thread_java/README.md) e [modulo 9 – Comunicazione e sincronizzazione di base nei thread](../C.02-comunicazione_e_sincronizzazione_base_nei_thread/README.md).
+**Prerequisiti**: [modulo 8 – I thread in Java: le basi](../C.01-i_thread_java/README.md) e [modulo 9 – Comunicazione e sincronizzazione di base nei thread](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md).
 
 ---
 
@@ -106,8 +106,8 @@ Per trovare un deadlock in un programma in esecuzione serve un *thread dump*: us
 - [Java Language Specification, capitolo 17 – Threads and Locks](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html) (il Java Memory Model).
 - Documentazione dei package [`java.util.concurrent.locks`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/package-summary.html) e [`java.util.concurrent.atomic`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/package-summary.html).
 - Brian Goetz, *Java Concurrency in Practice*, capitoli 3, 10, 13, 15 e 16.
-- Gli stessi problemi visti sui microcontrollori: [I problemi della concorrenza](../A.01-introduzione_alla_programmazione_concorrente/09-problemi-della-concorrenza.md) (modulo 1).
+- Gli stessi problemi visti sui microcontrollori: [I problemi della concorrenza](../A.07-problemi_della_concorrenza/01-problemi-della-concorrenza.md) (modulo 1).
 
 ---
 
-[⬅ Modulo 9 – Comunicazione e sincronizzazione di base nei thread](../C.02-comunicazione_e_sincronizzazione_base_nei_thread/README.md) · [Indice del corso](../README.md) · [Modulo 11 – La libreria java.util.concurrent ➡](../C.04-java_util_concurrent/README.md)
+[⬅ Modulo 9 – Comunicazione e sincronizzazione di base nei thread](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md) · [Indice del corso](../README.md) · [Modulo 11 – La libreria java.util.concurrent ➡](../C.04-java_util_concurrent/README.md)

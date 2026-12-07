@@ -57,7 +57,7 @@ In pratica, in Java:
 
 > 💻 **Esempio 03** – [`03-memoria_condivisa.java`](esempi/03-memoria_condivisa.java): tre thread usano una variabile locale (privata) e scrivono il risultato in un array condiviso che il `main` legge alla fine.
 
-La condivisione della memoria è il **punto di forza** dei thread (comunicano semplicemente leggendo e scrivendo gli stessi oggetti) ed è anche la loro **principale fonte di errori**: se due thread modificano lo stesso dato nello stesso momento il risultato può essere sbagliato. È l’argomento del [modulo 9](../C.02-comunicazione_e_sincronizzazione_base_nei_thread/01-race_condition_e_synchronized.md).
+La condivisione della memoria è il **punto di forza** dei thread (comunicano semplicemente leggendo e scrivendo gli stessi oggetti) ed è anche la loro **principale fonte di errori**: se due thread modificano lo stesso dato nello stesso momento il risultato può essere sbagliato. È l’argomento del [modulo 9](../C.02-comunicazione_e_sincronizzazione_tra_thread/01-race_condition_e_synchronized.md).
 
 ## 1.3 Processi e thread a confronto
 
@@ -77,7 +77,7 @@ Su Linux ogni thread Java corrisponde a un thread del kernel: lo scheduler del s
 
 ## 1.4 Perché usare i thread
 
-1. **Reattività.** Un’attività lenta (salvataggio, download, calcolo) va in un thread separato e l’interfaccia continua a rispondere. È la stessa idea dei task del [modulo 1](../A.01-introduzione_alla_programmazione_concorrente/README.md).
+1. **Reattività.** Un’attività lenta (salvataggio, download, calcolo) va in un thread separato e l’interfaccia continua a rispondere. È la stessa idea dei task del [modulo A.01](../A.01-introduzione_alla_programmazione_concorrente/README.md).
 2. **Sfruttare le attese.** Mentre un thread aspetta la rete o il disco, gli altri lavorano. Il tempo totale scende dalla *somma* delle attese alla *più lunga*.
 3. **Sfruttare più core.** Un calcolo diviso in parti indipendenti può girare su più core contemporaneamente (parallelismo vero).
 4. **Struttura del programma.** Un server che dedica un thread a ogni cliente è più semplice da scrivere di uno che gestisce tutti i clienti in un unico ciclo.
@@ -117,7 +117,7 @@ System.out.println(Runtime.getRuntime().availableProcessors());   // core dispon
 
 ## 1.7 Concorrenza e parallelismo con i thread
 
-Ricordiamo la distinzione del [modulo 1](../A.01-introduzione_alla_programmazione_concorrente/01-introduzione-alla-concorrenza.md):
+Ricordiamo la distinzione del [modulo A.01](../A.01-introduzione_alla_programmazione_concorrente/01-introduzione-alla-concorrenza.md):
 
 - con **un solo core** i thread si alternano rapidamente: c’è **concorrenza** ma non parallelismo;
 - con **più core** più thread girano **davvero nello stesso istante**: c’è anche **parallelismo**.

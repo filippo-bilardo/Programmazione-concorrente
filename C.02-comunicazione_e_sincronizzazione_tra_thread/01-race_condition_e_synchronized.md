@@ -76,7 +76,7 @@ Quattro casse vendono contemporaneamente: due casse vedono `posti == 1`, entramb
 
 > **Mutua esclusione**: garanzia che, quando un thread è dentro una sezione critica, nessun altro thread possa entrare in una sezione critica che protegge gli stessi dati.
 
-Nel contatore la sezione critica è `contatore++`; nella biglietteria è l’intero blocco controllo + decremento. È lo stesso concetto del mutex di FreeRTOS visto nel [modulo 1](../A.01-introduzione_alla_programmazione_concorrente/08-comunicazione-sincronizzazione.md): in Java lo strumento di base si chiama `synchronized`.
+Nel contatore la sezione critica è `contatore++`; nella biglietteria è l’intero blocco controllo + decremento. È lo stesso concetto del mutex di FreeRTOS visto nel [modulo A.06](../A.06-comunicazione_tra_task/01-comunicazione-sincronizzazione.md): in Java lo strumento di base si chiama `synchronized`.
 
 ## 1.5 Il lock intrinseco e i metodi `synchronized`
 

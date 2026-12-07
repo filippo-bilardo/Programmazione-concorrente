@@ -1,4 +1,4 @@
-# Modulo 9 – Comunicazione e sincronizzazione di base nei thread
+# Modulo 9 – Comunicazione e sincronizzazione tra thread
 
 *Guida al modulo: perché i thread che condividono dati possono produrre risultati sbagliati, come si proteggono i dati condivisi con `synchronized` e come si fanno collaborare più thread con `wait()` e `notify()`. Con esempi, best practice, esercizi, domande di verifica e un progetto finale.*
 
@@ -7,7 +7,7 @@ Nel [modulo 8](../C.01-i_thread_java/README.md) abbiamo imparato a creare e gest
 - **mutua esclusione**: impedire che due thread modifichino contemporaneamente lo stesso dato (race condition);
 - **sincronizzazione delle condizioni**: far aspettare un thread finché un altro non ha fatto qualcosa (buffer non vuoto, posto libero, turno arrivato), senza sprecare CPU.
 
-Sono gli stessi problemi già visti sui microcontrollori con i mutex e i semafori di FreeRTOS ([modulo 1](../A.01-introduzione_alla_programmazione_concorrente/08-comunicazione-sincronizzazione.md)) e tra processi con segnali e IPC (moduli 6 e 7).
+Sono gli stessi problemi già visti sui microcontrollori con i mutex e i semafori di FreeRTOS ([modulo A.06](../A.06-comunicazione_tra_task/01-comunicazione-sincronizzazione.md)) e tra processi con segnali e IPC (moduli 6 e 7).
 
 Lo studio dei thread Java è diviso in quattro moduli:
 
@@ -37,7 +37,7 @@ Al termine del modulo saprai:
 ## Struttura della cartella
 
 ```
-C.02-comunicazione_e_sincronizzazione_base_nei_thread/
+C.02-comunicazione_e_sincronizzazione_tra_thread/
 ├── README.md        ← sei qui: indice del modulo
 ├── 01-…md, 02-…md   ← GUIDA in 2 capitoli
 ├── esempi/          ← 14 programmi Java commentati, numerati 01-…java … 14-…java
@@ -99,7 +99,7 @@ Molti esempi danno risultati **diversi a ogni esecuzione**: è proprio ciò che 
 
 - [Java Concurrency Tutorial](https://docs.oracle.com/javase/tutorial/essential/concurrency/) (Oracle), sezioni *Synchronization* e *Guarded Blocks*.
 - Brian Goetz, *Java Concurrency in Practice*, capitoli 2, 3 e 14.
-- Gli stessi problemi visti sui microcontrollori: [I problemi della concorrenza](../A.01-introduzione_alla_programmazione_concorrente/09-problemi-della-concorrenza.md) (modulo 1).
+- Gli stessi problemi visti sui microcontrollori: [I problemi della concorrenza](../A.07-problemi_della_concorrenza/01-problemi-della-concorrenza.md) (modulo 1).
 
 ---
 

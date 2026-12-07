@@ -11,7 +11,7 @@ Lo studio dei thread Java è diviso in quattro moduli:
 | Modulo | Contenuto |
 | --- | --- |
 | **8 – I thread in Java: le basi** (questo modulo) | Processi e thread, creazione e gestione dei thread, stati, interruzione, virtual thread |
-| [9 – Comunicazione e sincronizzazione di base nei thread](../C.02-comunicazione_e_sincronizzazione_base_nei_thread/README.md) | Race condition, `synchronized`, classi thread-safe, `wait()`/`notify()`, produttore-consumatore |
+| [9 – Comunicazione e sincronizzazione di base nei thread](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md) | Race condition, `synchronized`, classi thread-safe, `wait()`/`notify()`, produttore-consumatore |
 | [10 – Sincronizzazione avanzata in Java](../C.03-sincronizzazione_avanzata_in_java/README.md) | Java Memory Model e `volatile`, problemi classici (deadlock, starvation…), lock espliciti e variabili atomiche |
 | [11 – La libreria `java.util.concurrent`](../C.04-java_util_concurrent/README.md) | Thread pool ed Executor, collezioni concorrenti, sincronizzatori |
 
@@ -65,7 +65,7 @@ C.01-i_thread_java/
 2. Con il capitolo 2 prova gli esempi 04–07: esegui più volte lo stesso programma e osserva che l’ordine dell’output cambia. Poi risolvi gli esercizi 07, 08 e 10.
 3. Con gli esempi 08 e 09 studia l’interruzione e gli stati di un thread; risolvi gli esercizi 09, 11 e 12.
 4. Esegui l’esempio 12 per vedere i virtual thread all’opera e, se vuoi una sfida, risolvi gli esercizi 14 e 15.
-5. Prosegui con il [modulo 9](../C.02-comunicazione_e_sincronizzazione_base_nei_thread/README.md), dove si impara a proteggere i dati condivisi.
+5. Prosegui con il [modulo 9](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md), dove si impara a proteggere i dati condivisi.
 
 ---
 
@@ -118,4 +118,4 @@ Per osservare i thread di un programma in esecuzione usa `jconsole` o VisualVM, 
 
 ---
 
-[⬅ Modulo 7 – La comunicazione tra processi](../B.06-la_comunicazione_tra_processi/README.md) · [Indice del corso](../README.md) · [Modulo 9 – Comunicazione e sincronizzazione di base nei thread ➡](../C.02-comunicazione_e_sincronizzazione_base_nei_thread/README.md)
+[⬅ Modulo 7 – La comunicazione tra processi](../B.06-la_comunicazione_tra_processi/README.md) · [Indice del corso](../README.md) · [Modulo 9 – Comunicazione e sincronizzazione di base nei thread ➡](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md)

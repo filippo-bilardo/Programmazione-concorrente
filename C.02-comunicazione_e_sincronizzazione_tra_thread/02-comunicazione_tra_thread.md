@@ -33,7 +33,7 @@ while (!pronto) {
 }
 ```
 
-È l’**attesa attiva** (*busy waiting*): funziona, ma il thread occupa un core al 100% senza fare nulla di utile, come un cuoco che fissa la pentola aspettando che l’acqua bolla ([modulo 1](../A.01-introduzione_alla_programmazione_concorrente/02-multitasking-vita-quotidiana.md)). Aggiungere una `sleep` nel ciclo riduce lo spreco ma introduce un ritardo e resta un **polling**. Inoltre, senza le dovute precauzioni (`volatile` o `synchronized`), il thread potrebbe non vedere mai la modifica del flag.
+È l’**attesa attiva** (*busy waiting*): funziona, ma il thread occupa un core al 100% senza fare nulla di utile, come un cuoco che fissa la pentola aspettando che l’acqua bolla ([modulo A.01](../A.01-introduzione_alla_programmazione_concorrente/02-multitasking-vita-quotidiana.md)). Aggiungere una `sleep` nel ciclo riduce lo spreco ma introduce un ritardo e resta un **polling**. Inoltre, senza le dovute precauzioni (`volatile` o `synchronized`), il thread potrebbe non vedere mai la modifica del flag.
 
 > 💻 **Esempio 09** – [`09-attesa_attiva.java`](esempi/09-attesa_attiva.java): in un secondo di attesa il consumatore esegue miliardi di controlli inutili.
 
@@ -65,7 +65,7 @@ synchronized (buf) {
 }                                             
 ```
 
-È lo stesso schema dei semafori e delle notifiche tra task di FreeRTOS ([modulo 1](../A.01-introduzione_alla_programmazione_concorrente/08-comunicazione-sincronizzazione.md)): il task si blocca senza consumare CPU e viene risvegliato da un altro.
+È lo stesso schema dei semafori e delle notifiche tra task di FreeRTOS ([modulo A.06](../A.06-comunicazione_tra_task/01-comunicazione-sincronizzazione.md)): il task si blocca senza consumare CPU e viene risvegliato da un altro.
 
 ## 2.4 Le tre regole d’oro
 

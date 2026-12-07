@@ -29,7 +29,7 @@ Al termine del modulo saprai:
 - scambiare messaggi con le **code di messaggi POSIX** e con i **socket di dominio UNIX**;
 - scegliere il meccanismo adatto a un problema e gestire gli errori delle system call.
 
-**Prerequisiti**: [processo e thread](../B.01-dal_programma_al_processo/06-differenze_tra_processo_e_thread.md) e [system call](../B.01-dal_programma_al_processo/04-panoramica_sulle_system_call.md) (modulo 2); `fork()`, `exit()`, `wait()` ed `exec()` ([moduli 3](../B.02-system_call_per_la_gestione_dei_processi/)–[5](../B.04-le_system_call_exec/)); i segnali ([modulo 6](../B.05-sincronizzazione_dei_processi_tramite_segnali/)); programmazione in C (puntatori, stringhe, `struct`).
+**Prerequisiti**: [processo e thread](../B.01-dal_programma_al_processo/06-differenze_tra_processo_e_thread.md) e [system call](../B.01-dal_programma_al_processo/04-panoramica_sulle_system_call.md) (modulo 2); `fork()`, `exit()`, `wait()` ed `exec()` ([moduli 3](../B.02-system_call_per_la_gestione_dei_processi)–[5](../B.04-le_system_call_exec)); i segnali ([modulo 6](../B.05-sincronizzazione_dei_processi_tramite_segnali)); programmazione in C (puntatori, stringhe, `struct`).
 
 ---
 
@@ -129,7 +129,7 @@ Gli stessi meccanismi si usano da Python con i moduli `os`, `socket`, `mmap` e `
 | `mq_send()`, `mq_receive()` | `multiprocessing.Queue` (code POSIX: `ctypes` o `posix_ipc`) | `BlockingQueue` |
 | Socket `AF_UNIX` | `socket.socket(socket.AF_UNIX)` | Socket di rete (`java.net`) |
 
-Anche il modulo 1 aveva gli stessi strumenti in versione embedded: le **code** di FreeRTOS corrispondono alle code di messaggi e alle pipe, i **semafori** e i **mutex** ai semafori POSIX, le variabili globali condivise tra task alla memoria condivisa ([comunicazione e sincronizzazione tra task](../A.01-introduzione_alla_programmazione_concorrente/08-comunicazione-sincronizzazione.md)).
+Anche il modulo 1 aveva gli stessi strumenti in versione embedded: le **code** di FreeRTOS corrispondono alle code di messaggi e alle pipe, i **semafori** e i **mutex** ai semafori POSIX, le variabili globali condivise tra task alla memoria condivisa ([comunicazione e sincronizzazione tra task](../A.06-comunicazione_tra_task/01-comunicazione-sincronizzazione.md)).
 
 ---
 
@@ -142,4 +142,4 @@ Anche il modulo 1 aveva gli stessi strumenti in versione embedded: le **code** d
 
 ---
 
-[⬅ Modulo 6 – Sincronizzazione dei processi tramite segnali](../B.05-sincronizzazione_dei_processi_tramite_segnali/) · [Indice del corso](../README.md) · [Modulo 8 – I thread in Java: le basi ➡](../C.01-i_thread_java/README.md)
+[⬅ Modulo 6 – Sincronizzazione dei processi tramite segnali](../B.05-sincronizzazione_dei_processi_tramite_segnali) · [Indice del corso](../README.md) · [Modulo 8 – I thread in Java: le basi ➡](../C.01-i_thread_java/README.md)

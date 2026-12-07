@@ -25,4 +25,4 @@
 
 ---
 
-[⬅ Modulo 1 – Introduzione alla programmazione concorrente](../A.01-introduzione_alla_programmazione_concorrente/README.md) · [Indice del corso](../README.md) · [Modulo 3 – System call per la gestione dei processi ➡](../B.02-system_call_per_la_gestione_dei_processi/README.md)
+[⬅ A.11 – Progetto finale](../A.11-progetto_finale/README.md) · [Indice del corso](../README.md) · [Modulo 3 – System call per la gestione dei processi ➡](../B.02-system_call_per_la_gestione_dei_processi/README.md)

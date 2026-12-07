@@ -25,7 +25,7 @@ Ma la sincronizzazione introduce un nuovo rischio, la **vitalità** (*liveness*)
 | **Starvation** | Un thread non ottiene mai (o quasi mai) la risorsa, perché altri la ottengono sempre prima | Gli altri avanzano, lui no |
 | **Inversione di priorità** | Un thread ad alta priorità aspetta un lock tenuto da uno a bassa priorità, che a sua volta non viene eseguito | Il thread importante aspetta un tempo imprevedibile |
 
-Gli stessi problemi si presentano nei sistemi embedded con FreeRTOS ([modulo 1](../A.01-introduzione_alla_programmazione_concorrente/09-problemi-della-concorrenza.md)), nei database e nei sistemi operativi.
+Gli stessi problemi si presentano nei sistemi embedded con FreeRTOS ([modulo A.07](../A.07-problemi_della_concorrenza/01-problemi-della-concorrenza.md)), nei database e nei sistemi operativi.
 
 ## 2.2 Il deadlock
 
@@ -171,7 +171,7 @@ Tre thread con priorità diverse: **Alta**, **Media**, **Bassa**.
 3. Media si sveglia, non ha bisogno del lock e, avendo priorità maggiore di Bassa, le toglie la CPU.
 4. Bassa non avanza, quindi non rilascia il lock, quindi Alta aspetta… per colpa di Media, che ha priorità **minore** di Alta.
 
-È successo davvero, nel 1997, alla sonda **Mars Pathfinder**: un task ad alta priorità restava bloccato e il sistema si riavviava continuamente. La soluzione è l’**ereditarietà della priorità** (*priority inheritance*). Mentre Bassa tiene un lock atteso da Alta, Bassa eredita temporaneamente la priorità di Alta. I mutex di FreeRTOS la applicano automaticamente ([modulo 1](../A.01-introduzione_alla_programmazione_concorrente/09-problemi-della-concorrenza.md)).
+È successo davvero, nel 1997, alla sonda **Mars Pathfinder**: un task ad alta priorità restava bloccato e il sistema si riavviava continuamente. La soluzione è l’**ereditarietà della priorità** (*priority inheritance*). Mentre Bassa tiene un lock atteso da Alta, Bassa eredita temporaneamente la priorità di Alta. I mutex di FreeRTOS la applicano automaticamente ([modulo A.07](../A.07-problemi_della_concorrenza/01-problemi-della-concorrenza.md)).
 
 In Java le priorità dei thread sono solo un suggerimento al sistema operativo (modulo 8), quindi il problema è meno visibile, ma il principio resta. Un thread importante non dovrebbe dipendere da un lock tenuto a lungo da un thread poco importante.
 
