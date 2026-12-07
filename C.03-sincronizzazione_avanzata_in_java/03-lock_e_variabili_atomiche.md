@@ -372,8 +372,8 @@ Gli esercizi di questo capitolo sono nella cartella [`esercizi/`](esercizi/READM
 
 Ora conosci le garanzie del Java Memory Model, i problemi di vitalità e gli strumenti di sincronizzazione di basso livello di Java. Prima di proseguire prova il [progetto di fine modulo](esercizi/03-avanzato.md#progetto-di-fine-modulo-il-magazzino-automatizzato).
 
-Nel [modulo 11](../304-java_util_concurrent/README.md) vedremo la libreria `java.util.concurrent`. Thread pool, collezioni concorrenti e sincronizzatori sono costruiti proprio con questi strumenti, e permettono di scrivere programmi concorrenti senza gestire lock e thread a mano.
+Nel [modulo 11](../C.04-java_util_concurrent/README.md) vedremo la libreria `java.util.concurrent`. Thread pool, collezioni concorrenti e sincronizzatori sono costruiti proprio con questi strumenti, e permettono di scrivere programmi concorrenti senza gestire lock e thread a mano.
 
 ---
 
-[← I problemi classici della concorrenza](02-problemi_classici.md) · [Indice](README.md) · [Modulo 11 →](../304-java_util_concurrent/README.md)
+[← I problemi classici della concorrenza](02-problemi_classici.md) · [Indice](README.md) · [Modulo 11 →](../C.04-java_util_concurrent/README.md)

@@ -33,7 +33,7 @@ while (!pronto) {
 }
 ```
 
-È l’**attesa attiva** (*busy waiting*): funziona, ma il thread occupa un core al 100% senza fare nulla di utile, come un cuoco che fissa la pentola aspettando che l’acqua bolla ([modulo 1](../101-introduzione_alla_programmazione_concorrente/02-multitasking-vita-quotidiana.md)). Aggiungere una `sleep` nel ciclo riduce lo spreco ma introduce un ritardo e resta un **polling**. Inoltre, senza le dovute precauzioni (`volatile` o `synchronized`), il thread potrebbe non vedere mai la modifica del flag.
+È l’**attesa attiva** (*busy waiting*): funziona, ma il thread occupa un core al 100% senza fare nulla di utile, come un cuoco che fissa la pentola aspettando che l’acqua bolla ([modulo 1](../A.01-introduzione_alla_programmazione_concorrente/02-multitasking-vita-quotidiana.md)). Aggiungere una `sleep` nel ciclo riduce lo spreco ma introduce un ritardo e resta un **polling**. Inoltre, senza le dovute precauzioni (`volatile` o `synchronized`), il thread potrebbe non vedere mai la modifica del flag.
 
 > 💻 **Esempio 09** – [`09-attesa_attiva.java`](esempi/09-attesa_attiva.java): in un secondo di attesa il consumatore esegue miliardi di controlli inutili.
 
@@ -65,7 +65,7 @@ synchronized (buf) {
 }                                             
 ```
 
-È lo stesso schema dei semafori e delle notifiche tra task di FreeRTOS ([modulo 1](../101-introduzione_alla_programmazione_concorrente/08-comunicazione-sincronizzazione.md)): il task si blocca senza consumare CPU e viene risvegliato da un altro.
+È lo stesso schema dei semafori e delle notifiche tra task di FreeRTOS ([modulo 1](../A.01-introduzione_alla_programmazione_concorrente/08-comunicazione-sincronizzazione.md)): il task si blocca senza consumare CPU e viene risvegliato da un altro.
 
 ## 2.4 Le tre regole d’oro
 
@@ -208,7 +208,7 @@ class BufferLimitato<T> {
 
 > 💻 **Esempio 11** – [`11-produttore_consumatore.java`](esempi/11-produttore_consumatore.java): due produttori veloci, due consumatori lenti, buffer da 5 e terminazione con pillola avvelenata.
 
-Nel [modulo 11](../304-java_util_concurrent/README.md) vedremo che Java offre già un buffer limitato pronto: `ArrayBlockingQueue`, con i metodi `put()` e `take()`. Scriverlo a mano serve a capire come funziona.
+Nel [modulo 11](../C.04-java_util_concurrent/README.md) vedremo che Java offre già un buffer limitato pronto: `ArrayBlockingQueue`, con i metodi `put()` e `take()`. Scriverlo a mano serve a capire come funziona.
 
 ## 2.7 Turni e alternanza
 
@@ -231,9 +231,9 @@ class Tavolo {
 
 ## 2.8 Limiti di `wait()`/`notify()`
 
-- Ogni oggetto ha **un solo** insieme di thread in attesa: produttori e consumatori aspettano sullo stesso oggetto e `notifyAll()` li sveglia tutti, anche quelli che non possono procedere. Le `Condition` di `ReentrantLock` ([modulo 10](../303-sincronizzazione_avanzata_in_java/README.md)) permettono code di attesa separate.
+- Ogni oggetto ha **un solo** insieme di thread in attesa: produttori e consumatori aspettano sullo stesso oggetto e `notifyAll()` li sveglia tutti, anche quelli che non possono procedere. Le `Condition` di `ReentrantLock` ([modulo 10](../C.03-sincronizzazione_avanzata_in_java/README.md)) permettono code di attesa separate.
 - Non c’è un modo semplice per attendere con un timeout e sapere se la condizione è diventata vera o se il tempo è scaduto: va gestito a mano.
-- È facile sbagliare (un `if` al posto del `while`, una notify dimenticata). Nei programmi reali si preferiscono le classi di `java.util.concurrent` ([modulo 11](../304-java_util_concurrent/README.md)): `BlockingQueue`, `Semaphore`, `CountDownLatch`, `CyclicBarrier`, tutte costruite su questi stessi principi.
+- È facile sbagliare (un `if` al posto del `while`, una notify dimenticata). Nei programmi reali si preferiscono le classi di `java.util.concurrent` ([modulo 11](../C.04-java_util_concurrent/README.md)): `BlockingQueue`, `Semaphore`, `CountDownLatch`, `CyclicBarrier`, tutte costruite su questi stessi principi.
 
 ---
 
@@ -304,8 +304,8 @@ Gli esercizi di questo capitolo sono nella cartella [`esercizi/`](esercizi/READM
 
 Con i moduli 8 e 9 sai creare e gestire thread, proteggere i dati condivisi e far collaborare più thread. Prima di proseguire prova il [progetto di fine modulo](esercizi/03-avanzato.md#progetto-di-fine-modulo-la-pizzeria).
 
-Nel [modulo 10](../303-sincronizzazione_avanzata_in_java/README.md) vedremo che cosa può ancora andare storto (visibilità della memoria, deadlock, starvation) e gli strumenti per gestirlo meglio.
+Nel [modulo 10](../C.03-sincronizzazione_avanzata_in_java/README.md) vedremo che cosa può ancora andare storto (visibilità della memoria, deadlock, starvation) e gli strumenti per gestirlo meglio.
 
 ---
 
-[← Race condition e `synchronized`](01-race_condition_e_synchronized.md) · [Indice](README.md) · [Modulo 10 →](../303-sincronizzazione_avanzata_in_java/README.md)
+[← Race condition e `synchronized`](01-race_condition_e_synchronized.md) · [Indice](README.md) · [Modulo 10 →](../C.03-sincronizzazione_avanzata_in_java/README.md)

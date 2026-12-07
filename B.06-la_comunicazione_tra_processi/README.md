@@ -29,14 +29,14 @@ Al termine del modulo saprai:
 - scambiare messaggi con le **code di messaggi POSIX** e con i **socket di dominio UNIX**;
 - scegliere il meccanismo adatto a un problema e gestire gli errori delle system call.
 
-**Prerequisiti**: [processo e thread](../201-dal_programma_al_processo/06-differenze_tra_processo_e_thread.md) e [system call](../201-dal_programma_al_processo/04-panoramica_sulle_system_call.md) (modulo 2); `fork()`, `exit()`, `wait()` ed `exec()` ([moduli 3](../202-system_call_per_la_gestione_dei_processi/)–[5](../204-le_system_call_exec/)); i segnali ([modulo 6](../205-sincronizzazione_dei_processi_tramite_segnali/)); programmazione in C (puntatori, stringhe, `struct`).
+**Prerequisiti**: [processo e thread](../B.01-dal_programma_al_processo/06-differenze_tra_processo_e_thread.md) e [system call](../B.01-dal_programma_al_processo/04-panoramica_sulle_system_call.md) (modulo 2); `fork()`, `exit()`, `wait()` ed `exec()` ([moduli 3](../B.02-system_call_per_la_gestione_dei_processi/)–[5](../B.04-le_system_call_exec/)); i segnali ([modulo 6](../B.05-sincronizzazione_dei_processi_tramite_segnali/)); programmazione in C (puntatori, stringhe, `struct`).
 
 ---
 
 ## Struttura della cartella
 
 ```
-206-la_comunicazione_tra_processi/
+B.06-la_comunicazione_tra_processi/
 ├── README.md        ← sei qui: indice del modulo
 ├── 01-…md … 05-…md  ← GUIDA in 5 capitoli
 ├── esempi/          ← 26 programmi commentati, ognuno in C (01-…c) e in Python (01-…py)
@@ -69,7 +69,7 @@ Al termine del modulo saprai:
 3. Con il capitolo 3 apri **due terminali**: in uno esegui il lettore della FIFO, nell’altro lo scrittore. Poi prova server e client (esempi 13 e 14) e risolvi l’esercizio 07.
 4. Con il capitolo 4 esegui l’esempio 18 (contatore condiviso che perde incrementi, come i thread del modulo 9) e poi la versione corretta con un semaforo (esempio 19). Risolvi l’esercizio 09.
 5. Con il capitolo 5 confronta le code di messaggi con le pipe, prova il server a socket con più client e misura le prestazioni dei meccanismi (esempio 26). Risolvi gli esercizi 11 e 12.
-6. Concludi con il progetto della mini shell e prosegui con il [modulo 8](../301-i_thread_java/README.md), dove i **thread** condividono la memoria senza bisogno di IPC.
+6. Concludi con il progetto della mini shell e prosegui con il [modulo 8](../C.01-i_thread_java/README.md), dove i **thread** condividono la memoria senza bisogno di IPC.
 
 ---
 
@@ -129,7 +129,7 @@ Gli stessi meccanismi si usano da Python con i moduli `os`, `socket`, `mmap` e `
 | `mq_send()`, `mq_receive()` | `multiprocessing.Queue` (code POSIX: `ctypes` o `posix_ipc`) | `BlockingQueue` |
 | Socket `AF_UNIX` | `socket.socket(socket.AF_UNIX)` | Socket di rete (`java.net`) |
 
-Anche il modulo 1 aveva gli stessi strumenti in versione embedded: le **code** di FreeRTOS corrispondono alle code di messaggi e alle pipe, i **semafori** e i **mutex** ai semafori POSIX, le variabili globali condivise tra task alla memoria condivisa ([comunicazione e sincronizzazione tra task](../101-introduzione_alla_programmazione_concorrente/08-comunicazione-sincronizzazione.md)).
+Anche il modulo 1 aveva gli stessi strumenti in versione embedded: le **code** di FreeRTOS corrispondono alle code di messaggi e alle pipe, i **semafori** e i **mutex** ai semafori POSIX, le variabili globali condivise tra task alla memoria condivisa ([comunicazione e sincronizzazione tra task](../A.01-introduzione_alla_programmazione_concorrente/08-comunicazione-sincronizzazione.md)).
 
 ---
 
@@ -142,4 +142,4 @@ Anche il modulo 1 aveva gli stessi strumenti in versione embedded: le **code** d
 
 ---
 
-[⬅ Modulo 6 – Sincronizzazione dei processi tramite segnali](../205-sincronizzazione_dei_processi_tramite_segnali/) · [Indice del corso](../README.md) · [Modulo 8 – I thread in Java: le basi ➡](../301-i_thread_java/README.md)
+[⬅ Modulo 6 – Sincronizzazione dei processi tramite segnali](../B.05-sincronizzazione_dei_processi_tramite_segnali/) · [Indice del corso](../README.md) · [Modulo 8 – I thread in Java: le basi ➡](../C.01-i_thread_java/README.md)

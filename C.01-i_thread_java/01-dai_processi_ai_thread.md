@@ -15,7 +15,7 @@
 
 Pensa a un elaboratore di testi. Mentre scrivi, il programma controlla l’ortografia, salva una copia di sicurezza ogni pochi minuti e aggiorna il conteggio delle parole. Se tutto fosse eseguito in sequenza, ogni salvataggio bloccherebbe la tastiera per qualche istante.
 
-Nel [modulo 2](../201-dal_programma_al_processo/06-differenze_tra_processo_e_thread.md) abbiamo visto una prima soluzione: creare più **processi**. Ogni processo però ha la propria memoria, e per scambiarsi dati i processi devono passare dal sistema operativo (pipe, segnali, memoria condivisa: moduli 3–7). Per attività che lavorano **sugli stessi dati**, come il documento aperto, serve qualcosa di più leggero: i **thread**.
+Nel [modulo 2](../B.01-dal_programma_al_processo/06-differenze_tra_processo_e_thread.md) abbiamo visto una prima soluzione: creare più **processi**. Ogni processo però ha la propria memoria, e per scambiarsi dati i processi devono passare dal sistema operativo (pipe, segnali, memoria condivisa: moduli 3–7). Per attività che lavorano **sugli stessi dati**, come il documento aperto, serve qualcosa di più leggero: i **thread**.
 
 > **Thread** (filo di esecuzione): sequenza di istruzioni eseguita in modo indipendente *all’interno* di un processo. Un processo contiene almeno un thread; può contenerne molti, che condividono la memoria del processo.
 
@@ -57,7 +57,7 @@ In pratica, in Java:
 
 > 💻 **Esempio 03** – [`03-memoria_condivisa.java`](esempi/03-memoria_condivisa.java): tre thread usano una variabile locale (privata) e scrivono il risultato in un array condiviso che il `main` legge alla fine.
 
-La condivisione della memoria è il **punto di forza** dei thread (comunicano semplicemente leggendo e scrivendo gli stessi oggetti) ed è anche la loro **principale fonte di errori**: se due thread modificano lo stesso dato nello stesso momento il risultato può essere sbagliato. È l’argomento del [modulo 9](../302-comunicazione_e_sincronizzazione_base_nei_thread/01-race_condition_e_synchronized.md).
+La condivisione della memoria è il **punto di forza** dei thread (comunicano semplicemente leggendo e scrivendo gli stessi oggetti) ed è anche la loro **principale fonte di errori**: se due thread modificano lo stesso dato nello stesso momento il risultato può essere sbagliato. È l’argomento del [modulo 9](../C.02-comunicazione_e_sincronizzazione_base_nei_thread/01-race_condition_e_synchronized.md).
 
 ## 1.3 Processi e thread a confronto
 
@@ -77,7 +77,7 @@ Su Linux ogni thread Java corrisponde a un thread del kernel: lo scheduler del s
 
 ## 1.4 Perché usare i thread
 
-1. **Reattività.** Un’attività lenta (salvataggio, download, calcolo) va in un thread separato e l’interfaccia continua a rispondere. È la stessa idea dei task del [modulo 1](../101-introduzione_alla_programmazione_concorrente/README.md).
+1. **Reattività.** Un’attività lenta (salvataggio, download, calcolo) va in un thread separato e l’interfaccia continua a rispondere. È la stessa idea dei task del [modulo 1](../A.01-introduzione_alla_programmazione_concorrente/README.md).
 2. **Sfruttare le attese.** Mentre un thread aspetta la rete o il disco, gli altri lavorano. Il tempo totale scende dalla *somma* delle attese alla *più lunga*.
 3. **Sfruttare più core.** Un calcolo diviso in parti indipendenti può girare su più core contemporaneamente (parallelismo vero).
 4. **Struttura del programma.** Un server che dedica un thread a ogni cliente è più semplice da scrivere di uno che gestisce tutti i clienti in un unico ciclo.
@@ -99,9 +99,9 @@ I thread non sono gratis:
 - ogni thread occupa memoria (lo stack, di solito fino a 1 MB di spazio riservato) e la sua creazione richiede una chiamata al sistema operativo;
 - se i thread sono più dei core, il sistema li alterna con **cambi di contesto** che consumano tempo;
 - il programma diventa **non deterministico**: lo stesso codice può produrre output in ordine diverso a ogni esecuzione, e gli errori possono comparire una volta su mille;
-- i dati condivisi vanno **sincronizzati**, e una sincronizzazione sbagliata porta a race condition o a blocchi (deadlock, [modulo 10](../303-sincronizzazione_avanzata_in_java/README.md)).
+- i dati condivisi vanno **sincronizzati**, e una sincronizzazione sbagliata porta a race condition o a blocchi (deadlock, [modulo 10](../C.03-sincronizzazione_avanzata_in_java/README.md)).
 
-Per questo non si crea un thread per ogni piccola operazione: per molti compiti brevi si usano i *thread pool* ([modulo 11](../304-java_util_concurrent/README.md)) o, da Java 21, i *virtual thread* ([capitolo 2](02-creare_e_gestire_i_thread.md#212-i-virtual-thread-java-21)).
+Per questo non si crea un thread per ogni piccola operazione: per molti compiti brevi si usano i *thread pool* ([modulo 11](../C.04-java_util_concurrent/README.md)) o, da Java 21, i *virtual thread* ([capitolo 2](02-creare_e_gestire_i_thread.md#212-i-virtual-thread-java-21)).
 
 ## 1.6 La JVM è già multithread
 
@@ -117,7 +117,7 @@ System.out.println(Runtime.getRuntime().availableProcessors());   // core dispon
 
 ## 1.7 Concorrenza e parallelismo con i thread
 
-Ricordiamo la distinzione del [modulo 1](../101-introduzione_alla_programmazione_concorrente/01-introduzione-alla-concorrenza.md):
+Ricordiamo la distinzione del [modulo 1](../A.01-introduzione_alla_programmazione_concorrente/01-introduzione-alla-concorrenza.md):
 
 - con **un solo core** i thread si alternano rapidamente: c’è **concorrenza** ma non parallelismo;
 - con **più core** più thread girano **davvero nello stesso istante**: c’è anche **parallelismo**.

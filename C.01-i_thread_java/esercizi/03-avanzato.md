@@ -79,7 +79,7 @@ Requisiti:
 3. I cercatori controllano `Thread.currentThread().isInterrupted()` ogni 10.000 elementi (controllarlo a ogni elemento rallenterebbe la ricerca).
 4. Il `main` attende tutti i thread e stampa: posizione trovata, chi l’ha trovata, tempo impiegato e quanti elementi ha esaminato ciascun cercatore.
 
-Il problema nuovo è **comunicare il risultato** e **far attendere il `main`** finché un cercatore trova il valore *oppure* tutti finiscono senza trovarlo. Con gli strumenti di questo modulo puoi farlo con `join()` su tutti, ma allora il `main` non può interrompere gli altri appena il primo trova. Serve un oggetto condiviso, protetto da `synchronized`, su cui il `main` attende con `wait()` (argomenti del [modulo 9](../../302-comunicazione_e_sincronizzazione_base_nei_thread/README.md)):
+Il problema nuovo è **comunicare il risultato** e **far attendere il `main`** finché un cercatore trova il valore *oppure* tutti finiscono senza trovarlo. Con gli strumenti di questo modulo puoi farlo con `join()` su tutti, ma allora il `main` non può interrompere gli altri appena il primo trova. Serve un oggetto condiviso, protetto da `synchronized`, su cui il `main` attende con `wait()` (argomenti del [modulo 9](../../C.02-comunicazione_e_sincronizzazione_base_nei_thread/README.md)):
 
 ```java
 static final Object lock = new Object();

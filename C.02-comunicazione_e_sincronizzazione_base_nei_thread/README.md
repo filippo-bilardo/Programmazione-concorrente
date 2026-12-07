@@ -2,21 +2,21 @@
 
 *Guida al modulo: perché i thread che condividono dati possono produrre risultati sbagliati, come si proteggono i dati condivisi con `synchronized` e come si fanno collaborare più thread con `wait()` e `notify()`. Con esempi, best practice, esercizi, domande di verifica e un progetto finale.*
 
-Nel [modulo 8](../301-i_thread_java/README.md) abbiamo imparato a creare e gestire i thread e abbiamo visto che condividono la stessa memoria. È il loro punto di forza, perché comunicano semplicemente leggendo e scrivendo gli stessi oggetti, ma anche la principale fonte di errori. In questo modulo affrontiamo i due problemi fondamentali della programmazione concorrente:
+Nel [modulo 8](../C.01-i_thread_java/README.md) abbiamo imparato a creare e gestire i thread e abbiamo visto che condividono la stessa memoria. È il loro punto di forza, perché comunicano semplicemente leggendo e scrivendo gli stessi oggetti, ma anche la principale fonte di errori. In questo modulo affrontiamo i due problemi fondamentali della programmazione concorrente:
 
 - **mutua esclusione**: impedire che due thread modifichino contemporaneamente lo stesso dato (race condition);
 - **sincronizzazione delle condizioni**: far aspettare un thread finché un altro non ha fatto qualcosa (buffer non vuoto, posto libero, turno arrivato), senza sprecare CPU.
 
-Sono gli stessi problemi già visti sui microcontrollori con i mutex e i semafori di FreeRTOS ([modulo 1](../101-introduzione_alla_programmazione_concorrente/08-comunicazione-sincronizzazione.md)) e tra processi con segnali e IPC (moduli 6 e 7).
+Sono gli stessi problemi già visti sui microcontrollori con i mutex e i semafori di FreeRTOS ([modulo 1](../A.01-introduzione_alla_programmazione_concorrente/08-comunicazione-sincronizzazione.md)) e tra processi con segnali e IPC (moduli 6 e 7).
 
 Lo studio dei thread Java è diviso in quattro moduli:
 
 | Modulo | Contenuto |
 | --- | --- |
-| [8 – I thread in Java: le basi](../301-i_thread_java/README.md) | Processi e thread, creazione e gestione dei thread, stati, interruzione, virtual thread |
+| [8 – I thread in Java: le basi](../C.01-i_thread_java/README.md) | Processi e thread, creazione e gestione dei thread, stati, interruzione, virtual thread |
 | **9 – Comunicazione e sincronizzazione di base nei thread** (questo modulo) | Race condition, `synchronized`, classi thread-safe, `wait()`/`notify()`, produttore-consumatore |
-| [10 – Sincronizzazione avanzata in Java](../303-sincronizzazione_avanzata_in_java/README.md) | Java Memory Model e `volatile`, problemi classici (deadlock, starvation…), lock espliciti e variabili atomiche |
-| [11 – La libreria `java.util.concurrent`](../304-java_util_concurrent/README.md) | Thread pool ed Executor, collezioni concorrenti, sincronizzatori |
+| [10 – Sincronizzazione avanzata in Java](../C.03-sincronizzazione_avanzata_in_java/README.md) | Java Memory Model e `volatile`, problemi classici (deadlock, starvation…), lock espliciti e variabili atomiche |
+| [11 – La libreria `java.util.concurrent`](../C.04-java_util_concurrent/README.md) | Thread pool ed Executor, collezioni concorrenti, sincronizzatori |
 
 ---
 
@@ -30,14 +30,14 @@ Al termine del modulo saprai:
 - evitare l’**attesa attiva** e far attendere i thread con `wait()`, `notify()` e `notifyAll()`;
 - progettare un **monitor** e risolvere il problema **produttore-consumatore** con un buffer limitato.
 
-**Prerequisiti**: [modulo 8 – I thread in Java: le basi](../301-i_thread_java/README.md) (creare, avviare e attendere i thread con `start()` e `join()`, interruzione, stati di un thread).
+**Prerequisiti**: [modulo 8 – I thread in Java: le basi](../C.01-i_thread_java/README.md) (creare, avviare e attendere i thread con `start()` e `join()`, interruzione, stati di un thread).
 
 ---
 
 ## Struttura della cartella
 
 ```
-302-comunicazione_e_sincronizzazione_base_nei_thread/
+C.02-comunicazione_e_sincronizzazione_base_nei_thread/
 ├── README.md        ← sei qui: indice del modulo
 ├── 01-…md, 02-…md   ← GUIDA in 2 capitoli
 ├── esempi/          ← 14 programmi Java commentati, numerati 01-…java … 14-…java
@@ -66,7 +66,7 @@ Al termine del modulo saprai:
 2. Studia gli esempi 04–08 e risolvi almeno uno tra gli esercizi 05, 06 e 07.
 3. Con il capitolo 2 confronta l’esempio 09 (attesa attiva) con il 10 (`wait`/`notifyAll`), poi esegui l’esempio 13 per capire perché serve il `while`.
 4. Studia il produttore-consumatore (esempio 11) e risolvi gli esercizi 09, 11, 12 e 13.
-5. Concludi con il progetto della pizzeria e prosegui con il [modulo 10](../303-sincronizzazione_avanzata_in_java/README.md).
+5. Concludi con il progetto della pizzeria e prosegui con il [modulo 10](../C.03-sincronizzazione_avanzata_in_java/README.md).
 
 ---
 
@@ -84,7 +84,7 @@ Al termine del modulo saprai:
 
 ## Come compilare ed eseguire gli esempi
 
-Valgono le istruzioni del [modulo 8](../301-i_thread_java/README.md#come-compilare-ed-eseguire-gli-esempi):
+Valgono le istruzioni del [modulo 8](../C.01-i_thread_java/README.md#come-compilare-ed-eseguire-gli-esempi):
 
 ```bash
 cd esempi
@@ -99,8 +99,8 @@ Molti esempi danno risultati **diversi a ogni esecuzione**: è proprio ciò che 
 
 - [Java Concurrency Tutorial](https://docs.oracle.com/javase/tutorial/essential/concurrency/) (Oracle), sezioni *Synchronization* e *Guarded Blocks*.
 - Brian Goetz, *Java Concurrency in Practice*, capitoli 2, 3 e 14.
-- Gli stessi problemi visti sui microcontrollori: [I problemi della concorrenza](../101-introduzione_alla_programmazione_concorrente/09-problemi-della-concorrenza.md) (modulo 1).
+- Gli stessi problemi visti sui microcontrollori: [I problemi della concorrenza](../A.01-introduzione_alla_programmazione_concorrente/09-problemi-della-concorrenza.md) (modulo 1).
 
 ---
 
-[⬅ Modulo 8 – I thread in Java: le basi](../301-i_thread_java/README.md) · [Indice del corso](../README.md) · [Modulo 10 – Sincronizzazione avanzata in Java ➡](../303-sincronizzazione_avanzata_in_java/README.md)
+[⬅ Modulo 8 – I thread in Java: le basi](../C.01-i_thread_java/README.md) · [Indice del corso](../README.md) · [Modulo 10 – Sincronizzazione avanzata in Java ➡](../C.03-sincronizzazione_avanzata_in_java/README.md)

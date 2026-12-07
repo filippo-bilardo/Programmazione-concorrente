@@ -1,6 +1,6 @@
 # Capitolo 1 – Introduzione alla comunicazione tra processi
 
-> [← Modulo 6 – Sincronizzazione dei processi tramite segnali](../205-sincronizzazione_dei_processi_tramite_segnali/) · [Indice](README.md) · [Le pipe →](02-pipe.md)
+> [← Modulo 6 – Sincronizzazione dei processi tramite segnali](../B.05-sincronizzazione_dei_processi_tramite_segnali/) · [Indice](README.md) · [Le pipe →](02-pipe.md)
 
 ## Obiettivi
 
@@ -210,4 +210,4 @@ Gli esercizi di questo capitolo sono nella cartella [`esercizi/`](esercizi/READM
 
 ---
 
-[← Modulo 6 – Sincronizzazione dei processi tramite segnali](../205-sincronizzazione_dei_processi_tramite_segnali/) · [Indice](README.md) · [Le pipe →](02-pipe.md)
+[← Modulo 6 – Sincronizzazione dei processi tramite segnali](../B.05-sincronizzazione_dei_processi_tramite_segnali/) · [Indice](README.md) · [Le pipe →](02-pipe.md)

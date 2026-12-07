@@ -50,7 +50,7 @@ Le soluzioni (file `.java` e risposte agli esercizi di teoria) si trovano nella 
 
 ## Come eseguire i propri programmi
 
-Salva ogni esercizio in un file `NN-nome_esercizio.java` con una classe **non** `public` ed eseguilo con `java NN-nome_esercizio.java`. Le istruzioni complete sono nel [modulo 8](../../301-i_thread_java/README.md#come-compilare-ed-eseguire-gli-esempi).
+Salva ogni esercizio in un file `NN-nome_esercizio.java` con una classe **non** `public` ed eseguilo con `java NN-nome_esercizio.java`. Le istruzioni complete sono nel [modulo 8](../../C.01-i_thread_java/README.md#come-compilare-ed-eseguire-gli-esempi).
 
 ---
 

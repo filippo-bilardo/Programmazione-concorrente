@@ -1,6 +1,6 @@
 # Capitolo 1 – Visibilità e Java Memory Model
 
-> [← Modulo 9 – Comunicazione e sincronizzazione di base](../302-comunicazione_e_sincronizzazione_base_nei_thread/README.md) · [Indice](README.md) · [I problemi classici della concorrenza →](02-problemi_classici.md)
+> [← Modulo 9 – Comunicazione e sincronizzazione di base](../C.02-comunicazione_e_sincronizzazione_base_nei_thread/README.md) · [Indice](README.md) · [I problemi classici della concorrenza →](02-problemi_classici.md)
 
 ## Obiettivi
 
@@ -294,4 +294,4 @@ Gli esercizi di questo capitolo sono nella cartella [`esercizi/`](esercizi/READM
 
 ---
 
-[← Modulo 9 – Comunicazione e sincronizzazione di base](../302-comunicazione_e_sincronizzazione_base_nei_thread/README.md) · [Indice](README.md) · [I problemi classici della concorrenza →](02-problemi_classici.md)
+[← Modulo 9 – Comunicazione e sincronizzazione di base](../C.02-comunicazione_e_sincronizzazione_base_nei_thread/README.md) · [Indice](README.md) · [I problemi classici della concorrenza →](02-problemi_classici.md)

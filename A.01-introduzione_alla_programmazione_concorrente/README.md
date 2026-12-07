@@ -9,7 +9,7 @@ Perché un programma dovrebbe fare “più cose insieme”? Il modulo parte da u
 ## Struttura della cartella
 
 ```
-101-introduzione_alla_programmazione_concorrente/
+A.01-introduzione_alla_programmazione_concorrente/
 ├── README.md                 ← sei qui: indice del modulo
 ├── 01-…md … 13-…md           ← GUIDA in 13 capitoli
 ├── img/                      ← immagini usate nei capitoli
@@ -115,4 +115,4 @@ Cap. 12    Progetto finale                          → tutto insieme
 
 ---
 
-[⬅ Indice del corso](../README.md) · [Modulo 2 – Dal programma al processo ➡](../201-dal_programma_al_processo/)
+[⬅ Indice del corso](../README.md) · [Modulo 2 – Dal programma al processo ➡](../B.01-dal_programma_al_processo/)

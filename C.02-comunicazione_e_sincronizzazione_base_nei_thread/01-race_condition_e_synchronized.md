@@ -1,6 +1,6 @@
 # Capitolo 1 – Race condition e `synchronized`
 
-> [← Modulo 8 – I thread in Java](../301-i_thread_java/README.md) · [Indice](README.md) · [Comunicazione tra thread →](02-comunicazione_tra_thread.md)
+> [← Modulo 8 – I thread in Java](../C.01-i_thread_java/README.md) · [Indice](README.md) · [Comunicazione tra thread →](02-comunicazione_tra_thread.md)
 
 ## Obiettivi
 
@@ -76,7 +76,7 @@ Quattro casse vendono contemporaneamente: due casse vedono `posti == 1`, entramb
 
 > **Mutua esclusione**: garanzia che, quando un thread è dentro una sezione critica, nessun altro thread possa entrare in una sezione critica che protegge gli stessi dati.
 
-Nel contatore la sezione critica è `contatore++`; nella biglietteria è l’intero blocco controllo + decremento. È lo stesso concetto del mutex di FreeRTOS visto nel [modulo 1](../101-introduzione_alla_programmazione_concorrente/08-comunicazione-sincronizzazione.md): in Java lo strumento di base si chiama `synchronized`.
+Nel contatore la sezione critica è `contatore++`; nella biglietteria è l’intero blocco controllo + decremento. È lo stesso concetto del mutex di FreeRTOS visto nel [modulo 1](../A.01-introduzione_alla_programmazione_concorrente/08-comunicazione-sincronizzazione.md): in Java lo strumento di base si chiama `synchronized`.
 
 ## 1.5 Il lock intrinseco e i metodi `synchronized`
 
@@ -106,7 +106,7 @@ Due thread **non** possono eseguire contemporaneamente metodi `synchronized` sul
 
 > 💻 **Esempio 03** – [`03-metodi_synchronized.java`](esempi/03-metodi_synchronized.java): quattro thread, 4 milioni di incrementi, risultato sempre esatto.
 
-**Perché sincronizzare anche la lettura?** `synchronized` non garantisce solo la mutua esclusione ma anche la **visibilità**: quando un thread rilascia un lock, le sue scritture diventano visibili al prossimo thread che acquisisce lo **stesso** lock. Un metodo di lettura non sincronizzato potrebbe leggere un valore vecchio, rimasto nella cache di un core. Il tema è approfondito nel [modulo 10](../303-sincronizzazione_avanzata_in_java/README.md) (Java Memory Model).
+**Perché sincronizzare anche la lettura?** `synchronized` non garantisce solo la mutua esclusione ma anche la **visibilità**: quando un thread rilascia un lock, le sue scritture diventano visibili al prossimo thread che acquisisce lo **stesso** lock. Un metodo di lettura non sincronizzato potrebbe leggere un valore vecchio, rimasto nella cache di un core. Il tema è approfondito nel [modulo 10](../C.03-sincronizzazione_avanzata_in_java/README.md) (Java Memory Model).
 
 ## 1.6 Blocchi `synchronized`
 
@@ -221,7 +221,7 @@ class Conto {
 
 > 💻 **Esempio 07** – [`07-conto_bancario.java`](esempi/07-conto_bancario.java): cinque titolari fanno 500.000 operazioni sullo stesso conto; alla fine il saldo coincide con quello atteso e non è mai sceso sotto zero.
 
-**Attenzione alle classi della libreria standard.** `ArrayList`, `HashMap`, `StringBuilder` e la maggior parte delle collezioni **non** sono thread-safe: usate da più thread perdono elementi o lanciano eccezioni. Si proteggono con `synchronized`, con `Collections.synchronizedList(...)` oppure si usano le collezioni concorrenti del [modulo 11](../304-java_util_concurrent/README.md).
+**Attenzione alle classi della libreria standard.** `ArrayList`, `HashMap`, `StringBuilder` e la maggior parte delle collezioni **non** sono thread-safe: usate da più thread perdono elementi o lanciano eccezioni. Si proteggono con `synchronized`, con `Collections.synchronizedList(...)` oppure si usano le collezioni concorrenti del [modulo 11](../C.04-java_util_concurrent/README.md).
 
 ## 1.10 Immutabilità: niente da sincronizzare
 
@@ -241,7 +241,7 @@ record Punto3D(int x, int y, int z) { }      // i record sono immutabili per cos
 
 Strategie per avere dati thread-safe, dalla più semplice:
 
-1. **non condividere**: variabili locali, una cella dell’array per thread (come nella somma parallela del [modulo 8](../301-i_thread_java/esempi/07-join.java));
+1. **non condividere**: variabili locali, una cella dell’array per thread (come nella somma parallela del [modulo 8](../C.01-i_thread_java/esempi/07-join.java));
 2. **condividere solo dati immutabili**;
 3. **condividere dati modificabili protetti da un lock** (`synchronized`).
 
@@ -249,7 +249,7 @@ Strategie per avere dati thread-safe, dalla più semplice:
 
 - **Prestazioni**: acquisire un lock costa poco se è libero, molto di più se è conteso; i thread in attesa non lavorano.
 - **Perdita di parallelismo**: dentro una sezione critica lavora un thread alla volta. Se il programma passa quasi tutto il tempo in sezioni critiche, più thread non servono.
-- **Deadlock**: se un thread tiene un lock e ne aspetta un altro tenuto da un secondo thread, che a sua volta aspetta il primo, entrambi restano bloccati per sempre. È il primo argomento del [modulo 10](../303-sincronizzazione_avanzata_in_java/README.md).
+- **Deadlock**: se un thread tiene un lock e ne aspetta un altro tenuto da un secondo thread, che a sua volta aspetta il primo, entrambi restano bloccati per sempre. È il primo argomento del [modulo 10](../C.03-sincronizzazione_avanzata_in_java/README.md).
 
 Per questo si sincronizza **tutto ciò che serve, ma solo ciò che serve**, con sezioni critiche brevi.
 
@@ -324,4 +324,4 @@ Gli esercizi di questo capitolo sono nella cartella [`esercizi/`](esercizi/READM
 
 ---
 
-[← Modulo 8 – I thread in Java](../301-i_thread_java/README.md) · [Indice](README.md) · [Comunicazione tra thread →](02-comunicazione_tra_thread.md)
+[← Modulo 8 – I thread in Java](../C.01-i_thread_java/README.md) · [Indice](README.md) · [Comunicazione tra thread →](02-comunicazione_tra_thread.md)
