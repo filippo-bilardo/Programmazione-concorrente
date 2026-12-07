@@ -39,11 +39,11 @@ synchronized (stampante) {                synchronized (scanner) {
 ```
 
 ```
-   Anna ──possiede──▶ stampante
+   Anna ──possiede──> stampante
      ▲                    │
   aspetta             aspetta
      │                    ▼
- scanner ◀──possiede── Bruno          ← ciclo nel grafo di attesa = deadlock
+ scanner <──possiede── Bruno          ← ciclo nel grafo di attesa = deadlock
 ```
 
 Con `synchronized` un deadlock è **definitivo**: i thread restano `BLOCKED` per sempre, non si possono interrompere e la JVM non lo risolve da sola. Il programma non termina, oppure smette di rispondere.

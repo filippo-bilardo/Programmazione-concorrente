@@ -22,7 +22,7 @@ Pipe e FIFO trasportano un **flusso di byte**: chi legge deve ricostruire i mess
 ```
   mittenti                 coda "/tpsit_coda" (nel kernel)               destinatario
                 ┌──────────────────────────────────────────────────┐
-  mq_send ────▶ │ [9] IL GATTO HA FAME  [5] studiare  [5] esercizi │ ────▶ mq_receive
+  mq_send ────> │ [9] IL GATTO HA FAME  [5] studiare  [5] esercizi │ ────> mq_receive
                 │ [1] piatti            [1] camera                 │       (prima il 9)
                 └──────────────────────────────────────────────────┘
 ```
@@ -77,7 +77,7 @@ if (fork() == 0) {
 ```
 
 ```
-   Padre  sv[0] ◀═════════════════════▶ sv[1]  Figlio      un solo canale, due sensi
+   Padre  sv[0] <═════════════════════> sv[1]  Figlio      un solo canale, due sensi
 ```
 
 Valgono le stesse regole di EOF delle pipe: quando un’estremità è chiusa, `read()` sull’altra restituisce 0. Con `SOCK_DGRAM` o `SOCK_SEQPACKET` al posto di `SOCK_STREAM` il socket conserva anche i **confini dei messaggi**.
@@ -97,10 +97,10 @@ Lo schema client-server con i socket:
   socket(AF_UNIX, SOCK_STREAM)                 socket(AF_UNIX, SOCK_STREAM)
   bind("/tmp/tpsit_socket")
   listen(5)
-  accept()  ◀───── connessione ───────────────  connect("/tmp/tpsit_socket")
+  accept()  <───── connessione ───────────────  connect("/tmp/tpsit_socket")
      │ restituisce un NUOVO socket
      ▼    per parlare con quel client
-  read()/write()  ◀══════ dialogo ═════════▶  write()/read()
+  read()/write()  <══════ dialogo ═════════>  write()/read()
   close()                                      close()
 ```
 

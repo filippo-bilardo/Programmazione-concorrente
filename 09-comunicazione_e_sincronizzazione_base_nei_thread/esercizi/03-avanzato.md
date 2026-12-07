@@ -117,7 +117,7 @@ class DueLock implements DueContatori {
 Una **pipeline** è una catena di stadi: ogni stadio riceve dati dal precedente, li elabora e li passa al successivo, come in una catena di montaggio. Gli stadi lavorano **contemporaneamente** su dati diversi.
 
 ```
-[generatore] ──canale 1──▶ [quadratore] ──canale 2──▶ [stampante]
+[generatore] ──canale 1──> [quadratore] ──canale 2──> [stampante]
    1, 2, 3…                   1, 4, 9…                 stampa e somma
 ```
 
@@ -237,9 +237,9 @@ Una pizzeria riceve ordini dai clienti e li prepara con più pizzaioli e un forn
 6. A fine giornata (tutti i clienti serviti) i pizzaioli terminano in modo ordinato e il programma stampa: pizze sfornate, tempo medio di attesa dei clienti, massimo di pizze contemporanee nel forno (deve essere ≤ 4).
 
 ```
-[Cliente] ──ordine──▶ [Banco ordini: max 5] ──▶ [Pizzaiolo] ──pizza──▶ [Forno: max 4]
+[Cliente] ──ordine──> [Banco ordini: max 5] ──> [Pizzaiolo] ──pizza──> [Forno: max 4]
     ▲                                                                       │
-    └────────────────── ordine completo: il cliente viene svegliato ◀──────┘
+    └────────────────── ordine completo: il cliente viene svegliato <──────┘
 ```
 
 ### Classi suggerite

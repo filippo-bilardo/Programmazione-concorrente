@@ -71,7 +71,7 @@ ps aux | grep bash | wc -l
 con **due pipe** e **tre figli**:
 
 ```
-   ps ──▶ pipe 1 ──▶ grep ──▶ pipe 2 ──▶ wc
+   ps ──> pipe 1 ──> grep ──> pipe 2 ──> wc
 ```
 
 1. Il figlio `grep` ha **stdin** dalla pipe 1 e **stdout** sulla pipe 2.

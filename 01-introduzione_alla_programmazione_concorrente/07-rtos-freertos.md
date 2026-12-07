@@ -46,14 +46,14 @@ La regola d’oro: **un task ben scritto passa quasi tutto il tempo in stato Blo
                        │
                        ▼
    ┌──────────┐  lo scheduler lo sceglie  ┌──────────┐
-   │  READY   │ ────────────────────────▶ │ RUNNING  │
-   │ (pronto) │ ◀──────────────────────── │(in esec.)│
+   │  READY   │ ────────────────────────> │ RUNNING  │
+   │ (pronto) │ <──────────────────────── │(in esec.)│
    └──────────┘  preemption / time slice  └──────────┘
         ▲                                      │
         │ evento o timeout                     │ vTaskDelay(), xQueueReceive(),
         │                                      │ xSemaphoreTake() ...
    ┌──────────┐                                │
-   │ BLOCKED  │ ◀──────────────────────────────┘
+   │ BLOCKED  │ <──────────────────────────────┘
    │(attesa)  │
    └──────────┘        vTaskSuspend() / vTaskResume() → SUSPENDED
 ```
@@ -71,7 +71,7 @@ FreeRTOS combina le ultime due: **preemption tra priorità diverse, round-robin 
 ```
 Priorità alta  H:        ██            ██        (si sveglia ogni 10 ms e lavora poco)
 Priorità bassa L:  ██████  ████████████  ██████  (viene interrotto e poi riprende)
-                   ───────────────────────────────▶ tempo
+                   ───────────────────────────────> tempo
 ```
 
 ## 7.3 Primo esempio: due task su ESP32

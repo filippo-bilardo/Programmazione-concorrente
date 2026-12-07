@@ -30,18 +30,19 @@ printf("%d\n", dato);    /* il padre stampa 10, non 99 */
 
 I segnali del modulo 6 sono un primo canale, ma trasportano solo un **numero** (quale segnale), non dati. In questo modulo vediamo i meccanismi che trasportano dati veri.
 
-```
+```text
    Processo A                     Processo B
  ┌────────────┐                 ┌────────────┐
- │ memoria  A │                 │ memoria  B │      i processi non vedono
- └─────┬──────┘                 └──────▲─────┘      la memoria degli altri
+ │ memoria  A │                 │ memoria  B │    🔒 i processi non vedono
+ └─────┬──────┘                 └──────^─────┘    la memoria degli altri
        │ write()                read() │
-───────┼───────────────────────────────┼────────── confine utente / kernel
+───────┼───────────────────────────────┼────────── 🚧 confine utente / kernel
        │        ┌──────────────┐       │
-       └──────▶ │    kernel    │ ──────┘            il kernel copia i dati
-                │ (buffer IPC) │                    da un processo all’altro
+       └───────>│    kernel    │───────┘          ⚙️ il kernel copia i dati
+                │ (buffer IPC) │                  da un processo all’altro
                 └──────────────┘
 ```
+
 
 Con i **thread** (moduli 8–11) il problema non c’è: i thread dello stesso processo condividono la memoria. Ma, come vedremo, condividere la memoria porta altri problemi, e infatti anche tra processi la memoria condivisa (capitolo 4) richiede la sincronizzazione.
 
@@ -73,10 +74,10 @@ Quasi tutti i meccanismi IPC si usano attraverso un **file descriptor**, come i 
  Tabella dei file descriptor      Tabella dei file aperti        File, pipe,
  (una per processo)               (nel kernel)                   socket…
  ┌───┬────────┐                  ┌────────────────────┐
- │ 0 │   ●────┼────────────────▶ │ terminale, lettura │ ───▶  /dev/pts/0
- │ 1 │   ●────┼────────────────▶ │ terminale, scrit.  │ ───▶  /dev/pts/0
+ │ 0 │   ●────┼────────────────> │ terminale, lettura │ ───>  /dev/pts/0
+ │ 1 │   ●────┼────────────────> │ terminale, scrit.  │ ───>  /dev/pts/0
  │ 2 │   ●────┼──────┘           ├────────────────────┤
- │ 3 │   ●────┼────────────────▶ │ offset = 120       │ ───▶  dati.txt
+ │ 3 │   ●────┼────────────────> │ offset = 120       │ ───>  dati.txt
  │ 4 │        │                  │ modo = O_WRONLY    │
  └───┴────────┘                  └────────────────────┘
 ```
@@ -110,7 +111,7 @@ Dopo `fork()` il figlio riceve una **copia della tabella dei file descriptor**. 
 ```
   Padre                                        Figlio (dopo fork)
  ┌───┬───┐                                    ┌───┬───┐
- │ 3 │ ●─┼──────▶ ┌─────────────────┐ ◀───────┼─● │ 3 │
+ │ 3 │ ●─┼──────> ┌─────────────────┐ <───────┼─● │ 3 │
  └───┴───┘        │ offset condiviso│         └───┴───┘
                   └─────────────────┘
 ```

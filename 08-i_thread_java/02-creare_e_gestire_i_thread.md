@@ -197,14 +197,14 @@ lavoratore.join();
 
 ```
             start()
-   NEW ───────────────▶ RUNNABLE ◀─────────────────────────────┐
+   NEW ───────────────> RUNNABLE <─────────────────────────────┐
                           │  │  │                               │
      synchronized occupato│  │  │ sleep(ms), wait(ms), join(ms) │ tempo scaduto,
                           ▼  │  ▼                               │ notify, interrupt
                     BLOCKED  │  TIMED_WAITING ──────────────────┤
                           │  │                                  │
           lock acquisito  │  │ wait(), join()                   │
-                          └──┼──▶ WAITING ──────────────────────┘
+                          └──┼──> WAITING ──────────────────────┘
                              │
                   fine di run()
                              ▼

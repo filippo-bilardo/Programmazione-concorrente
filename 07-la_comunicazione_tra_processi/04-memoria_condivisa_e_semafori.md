@@ -21,7 +21,7 @@ Pipe e FIFO **copiano** i dati: dal mittente al kernel e dal kernel al destinata
  ┌───────────────┐                             ┌───────────────┐
  │ codice, dati  │                             │ codice, dati  │
  │ ...           │      ┌─────────────────┐    │ ...           │
- │ zona mappata ─┼────▶ │ pagine di RAM   │ ◀──┼─ zona mappata │
+ │ zona mappata ─┼────> │ pagine di RAM   │ <──┼─ zona mappata │
  └───────────────┘      │ condivise       │    └───────────────┘
                         └─────────────────┘
 ```

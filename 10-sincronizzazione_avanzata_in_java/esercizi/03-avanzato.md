@@ -210,7 +210,7 @@ ordine globale:   46 ms, totale 5000 (atteso 5000), tentativi falliti 0
 Lo **stack di Treiber** (1986) è una pila che più thread possono usare **senza lock**. È una lista collegata in cui la cima è un `AtomicReference`.
 
 ```
-cima ──▶ [ 5 | ●─]──▶ [ 3 | ●─]──▶ [ 8 | null ]
+cima ──> [ 5 | ●─]──> [ 3 | ●─]──> [ 8 | null ]
 ```
 
 1. Completa la classe:

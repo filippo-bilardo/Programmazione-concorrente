@@ -189,8 +189,8 @@ Due utenti, in due terminali, si scambiano messaggi con **due FIFO**, una per di
 
 ```
   terminale 1: ./07-chat_fifo A            terminale 2: ./07-chat_fifo B
-       A scrive ──▶ /tmp/chat_ab ──▶ B legge
-       A legge  ◀── /tmp/chat_ba ◀── B scrive
+       A scrive ──> /tmp/chat_ab ──> B legge
+       A legge  <── /tmp/chat_ba <── B scrive
 ```
 
 1. Un solo programma: l’argomento `A` o `B` decide quale FIFO usare per scrivere e quale per leggere.

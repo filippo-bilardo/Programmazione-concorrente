@@ -97,9 +97,9 @@ Il deadlock dell’esempio 09 coinvolge due thread. Qui ne costruisci uno con **
 1. Il thread `T0` prende `R0` e poi `R1`; `T1` prende `R1` e poi `R2`; `T2` prende `R2` e poi `R0`. Tra le due acquisizioni inserisci una pausa di 100 ms.
 
    ```
-   T0 ──tiene──▶ R0     T0 aspetta R1
-   T1 ──tiene──▶ R1     T1 aspetta R2
-   T2 ──tiene──▶ R2     T2 aspetta R0      → ciclo T0 → T1 → T2 → T0
+   T0 ──tiene──> R0     T0 aspetta R1
+   T1 ──tiene──> R1     T1 aspetta R2
+   T2 ──tiene──> R2     T2 aspetta R0      → ciclo T0 → T1 → T2 → T0
    ```
 
 2. Rendi i thread **daemon**, aspetta un secondo e usa `ThreadMXBean` per stampare chi aspetta chi:

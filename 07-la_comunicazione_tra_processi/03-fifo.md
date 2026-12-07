@@ -92,11 +92,11 @@ Con una sola FIFO i dati vanno in un senso. Come fa il server a rispondere a **q
 
 ```
    Client 4242 ──┐  richiesta {pid=4242, numero=17}
-                 ├──────────────▶  /tmp/tpsit_server  ──────▶  ┌────────┐
+                 ├──────────────>  /tmp/tpsit_server  ──────>  ┌────────┐
    Client 4250 ──┘                 (FIFO pubblica)             │ Server │
                                                                └───┬────┘
-   Client 4242 ◀────── /tmp/tpsit_client_4242 ◀── risposta ───────┤
-   Client 4250 ◀────── /tmp/tpsit_client_4250 ◀── risposta ───────┘
+   Client 4242 <────── /tmp/tpsit_client_4242 <── risposta ───────┤
+   Client 4250 <────── /tmp/tpsit_client_4250 <── risposta ───────┘
 ```
 
 La richiesta è una `struct` che contiene il PID del mittente, così il server sa in quale FIFO rispondere:

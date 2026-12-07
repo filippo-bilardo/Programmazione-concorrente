@@ -55,11 +55,11 @@ Thread A (consumatore)                        Thread B (produttore)
 synchronized (buf) {                          
   while (buf.vuoto())                         
      buf.wait();  ── rilascia il lock ──┐     
-                  (A dorme)             └──▶  synchronized (buf) {
+                  (A dorme)             └──>  synchronized (buf) {
                                                  buf.aggiungi(x);
-                  (A svegliato, ma deve   ◀───── buf.notifyAll();
+                  (A svegliato, ma deve   <───── buf.notifyAll();
                    riprendere il lock)        }  ── rilascia il lock
-  ◀── riacquisisce il lock                    
+  <── riacquisisce il lock                    
   ricontrolla: non vuoto → esce dal while    
   x = buf.togli();                            
 }                                             
@@ -166,9 +166,9 @@ class Parcheggio {
 È il problema classico della comunicazione tra thread. Uno o più **produttori** generano dati, uno o più **consumatori** li elaborano; tra di loro c’è un **buffer di capacità limitata**.
 
 ```
-[Produttore 1] ─┐                         ┌─▶ [Consumatore 1]
-                ├─▶ [ buffer: max N ] ────┤
-[Produttore 2] ─┘                         └─▶ [Consumatore 2]
+[Produttore 1] ─┐                         ┌─> [Consumatore 1]
+                ├─> [ buffer: max N ] ────┤
+[Produttore 2] ─┘                         └─> [Consumatore 2]
 ```
 
 Vincoli:

@@ -30,7 +30,7 @@ if (pipe(fd) == -1) { perror("pipe"); exit(1); }
 
 ```
               write(fd[1], ...)                    read(fd[0], ...)
-  scrittore ────────────────────▶ ┌──────────────────┐ ────────────────▶ lettore
+  scrittore ────────────────────> ┌──────────────────┐ ────────────────> lettore
                                   │ buffer nel kernel │
                                   │  (64 KiB su Linux)│
                                   └──────────────────┘
@@ -52,7 +52,7 @@ Una pipe usata da un solo processo serve a poco. Il trucco è crearla **prima** 
  1) pipe(fd)              2) fork()                    3) close() delle estremità inutili
                                                           (padre scrive, figlio legge)
    Padre                    Padre        Figlio           Padre               Figlio
-  fd[0] fd[1]             fd[0] fd[1]  fd[0] fd[1]        fd[1] ──▶ pipe ──▶ fd[0]
+  fd[0] fd[1]             fd[0] fd[1]  fd[0] fd[1]        fd[1] ──> pipe ──> fd[0]
     ▲    │                  ▲    │       ▲    │
     └pipe┘                  └─pipe (una sola!)┘
 ```
@@ -117,9 +117,9 @@ Due regole sull’**atomicità**: una `write()` di al massimo `PIPE_BUF` byte (4
 Una pipe va in un solo senso. Per un dialogo (richiesta e risposta) servono **due pipe**:
 
 ```
-            richieste[1] ──▶ pipe 1 ──▶ richieste[0]
+            richieste[1] ──> pipe 1 ──> richieste[0]
    Padre                                                Figlio
-            risposte[0]  ◀── pipe 2 ◀── risposte[1]
+            risposte[0]  <── pipe 2 <── risposte[1]
 ```
 
 > 💻 **Esempio 06** – [`06-pipe_bidirezionale.c`](esempi/06-pipe_bidirezionale.c) ([versione Python](esempi/06-pipe_bidirezionale.py)): il padre manda numeri, il figlio risponde con il quadrato. I numeri viaggiano in binario (`write(fd, &x, sizeof x)`), cosa possibile perché i due processi sono sulla stessa macchina.
@@ -138,8 +138,8 @@ Dopo `dup2(fd, 1)` il descriptor 1 punta allo stesso file aperto di `fd`: tutto 
 
 ```
   prima di dup2(fd, 1)             dopo dup2(fd, 1) e close(fd)
-  1 ──▶ terminale                  1 ──▶ uscita.txt
-  3 ──▶ uscita.txt                 3     (chiuso)
+  1 ──> terminale                  1 ──> uscita.txt
+  3 ──> uscita.txt                 3     (chiuso)
 ```
 
 > 💻 **Esempio 07** – [`07-dup2_ridirezione.c`](esempi/07-dup2_ridirezione.c) ([versione Python](esempi/07-dup2_ridirezione.py)): stdout ridiretto in un file con `dup2()` e poi ripristinato grazie a una copia salvata con `dup()`.
@@ -172,7 +172,7 @@ wait(NULL); wait(NULL);
 
 ```
             ┌──────┐  stdout = fd[1]   ┌──────┐   fd[0] = stdin  ┌──────┐
-  shell ──▶ │  ls  │ ────────────────▶ │ pipe │ ───────────────▶ │  wc  │ ──▶ terminale
+  shell ──> │  ls  │ ────────────────> │ pipe │ ───────────────> │  wc  │ ──> terminale
             └──────┘                   └──────┘                  └──────┘
 ```
 

@@ -25,12 +25,12 @@ Un programma **concorrente** è invece organizzato in più **attività** (o flus
 ```
 Concorrenza su un solo esecutore (le attività si alternano)
 Core:   │ A │ B │ A │ B │ A │ B │
-        ─────────────────────────▶ tempo
+        ─────────────────────────> tempo
 
 Parallelismo su due esecutori (le attività avanzano nello stesso istante)
 Core 0: │ A ─────────────────────│
 Core 1: │ B ─────────────────────│
-        ─────────────────────────▶ tempo
+        ─────────────────────────> tempo
 ```
 
 | Aspetto | Concorrenza | Parallelismo |

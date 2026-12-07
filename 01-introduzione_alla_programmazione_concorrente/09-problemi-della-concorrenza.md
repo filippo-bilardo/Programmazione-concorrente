@@ -171,8 +171,8 @@ void taskB(void *p) {
 Se A prende I2C e B prende SPI, ciascuno attende l’altro per sempre: sistema bloccato, senza errori in console.
 
 ```
-Task A: [possiede I2C] ──attende──▶ SPI
-Task B: [possiede SPI] ──attende──▶ I2C
+Task A: [possiede I2C] ──attende──> SPI
+Task B: [possiede SPI] ──attende──> I2C
                  ▲                    │
                  └──── ciclo chiuso ──┘
 ```
