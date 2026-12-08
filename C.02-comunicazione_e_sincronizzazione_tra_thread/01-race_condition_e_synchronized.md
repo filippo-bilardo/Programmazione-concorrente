@@ -1,5 +1,7 @@
 # Capitolo 1 – Race condition e `synchronized`
 
+*Quando più thread modificano gli stessi dati, anche un’istruzione innocua come `contatore++` può dare risultati sbagliati. Il capitolo spiega che cos’è una race condition, come proteggere le sezioni critiche con `synchronized` e il lock intrinseco degli oggetti, e come progettare classi thread-safe.*
+
 > [← Modulo 8 – I thread in Java](../C.01-java_thread/README.md) · [Indice](README.md) · [Comunicazione tra thread →](02-comunicazione_tra_thread.md)
 
 ## Obiettivi

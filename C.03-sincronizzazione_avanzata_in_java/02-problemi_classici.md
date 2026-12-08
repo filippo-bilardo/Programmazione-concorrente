@@ -1,5 +1,7 @@
 # Capitolo 2 – I problemi classici della concorrenza
 
+*Un programma concorrente può sbagliare i risultati, ma anche bloccarsi o non avanzare mai. Il capitolo analizza i problemi di vitalità (deadlock, livelock, starvation, inversione di priorità), spiega come prevenirli e diagnosticarli e li applica ai problemi classici: filosofi a cena, lettori-scrittori e barbiere addormentato.*
+
 > [← Visibilità e Java Memory Model](01-java_memory_model.md) · [Indice](README.md) · [Lock espliciti e variabili atomiche →](03-lock_e_variabili_atomiche.md)
 
 ## Obiettivi

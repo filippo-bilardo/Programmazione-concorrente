@@ -1,5 +1,7 @@
 # Capitolo 1 – Dai processi ai thread
 
+*Un thread è un flusso di esecuzione che vive *dentro* un processo e ne condivide la memoria. In questo capitolo vediamo che cosa condividono i thread e che cosa resta privato, come si confrontano con i processi, perché conviene usarli e quanto costano, e scopriamo che anche il programma Java più semplice è già multithread.*
+
 > [Indice](README.md) · [Creare i thread →](02-creare_i_thread.md)
 
 ## Obiettivi
@@ -152,13 +154,6 @@ Anche il programma Java più semplice è eseguito da un thread, chiamato `main`.
 Thread io = Thread.currentThread();          // il thread che sta eseguendo questa riga
 System.out.println(io.getName());            // "main"
 System.out.println(Runtime.getRuntime().availableProcessors());   // core disponibili
-```
-
-Output possibile:
-
-```
-main
-8
 ```
 
 Il secondo numero è il numero di core del computer su cui gira il programma.

@@ -1,5 +1,7 @@
 # Capitolo 3 – Il ciclo di vita di un thread
 
+*Dalla creazione alla terminazione, un thread attraversa i sei stati di `Thread.State`. Il capitolo percorre questo ciclo di vita uno stato alla volta e mostra che i metodi per gestire un thread (`start()`, `sleep()`, `join()`, `interrupt()`) sono transizioni tra stati; chiudono il capitolo le eccezioni nei thread e i virtual thread di Java 21.*
+
 > [← Creare i thread](02-creare_i_thread.md) · [Indice](README.md) · [Modulo 9 – Comunicazione e sincronizzazione di base →](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md)
 
 ## Obiettivi
@@ -89,13 +91,6 @@ Dopo `new Thread(...)` esiste solo un **oggetto Java**: il thread del sistema op
 Thread t = new Thread(compito);
 System.out.println(t.getState());            // NEW
 System.out.println(t.isAlive());             // false
-```
-
-Output possibile:
-
-```
-NEW
-false
 ```
 
 È il momento giusto per **configurare** il thread: alcune impostazioni sono possibili **solo** in questo stato.

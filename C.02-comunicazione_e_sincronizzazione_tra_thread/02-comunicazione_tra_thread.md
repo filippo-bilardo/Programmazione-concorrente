@@ -1,5 +1,7 @@
 # Capitolo 2 – Comunicazione tra thread: `wait()` e `notify()`
 
+*Proteggere i dati non basta: spesso un thread deve aspettare che un altro abbia fatto qualcosa. Il capitolo mostra perché l’attesa attiva è da evitare e come far collaborare i thread con `wait()`, `notify()` e `notifyAll()`, fino a costruire un monitor e a risolvere il problema produttore-consumatore.*
+
 > [← Race condition e `synchronized`](01-race_condition_e_synchronized.md) · [Indice](README.md)
 
 ## Obiettivi

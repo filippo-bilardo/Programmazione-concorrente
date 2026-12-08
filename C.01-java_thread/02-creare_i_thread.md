@@ -1,5 +1,7 @@
 # Capitolo 2 – Creare i thread
 
+*In Java il codice di un thread si può scrivere in quattro modi: estendendo `Thread`, implementando `Runnable`, con una classe anonima o con una lambda. Il capitolo li presenta uno alla volta, con esempi, vantaggi e svantaggi, e chiarisce la differenza fondamentale tra `start()` e `run()`.*
+
 > [← Dai processi ai thread](01-dai_processi_ai_thread.md) · [Indice](README.md) · [Il ciclo di vita di un thread →](03-ciclo_di_vita_di_un_thread.md)
 
 ## Obiettivi
@@ -40,12 +42,6 @@ public class TestCreazioneThread {
         thread.start(); // Avvia il thread
     }
 }
-```
-
-Output possibile:
-
-```
-Il thread è in esecuzione!
 ```
 
 - Il metodo `run()` contiene il codice che verrà eseguito nel nuovo thread
@@ -155,12 +151,6 @@ public class TestCreazioneThread {
         thread1.start(); // Avvia il thread
     }
 }
-```
-
-Output possibile:
-
-```
-Il thread è in esecuzione!
 ```
 
 ### Punti chiave

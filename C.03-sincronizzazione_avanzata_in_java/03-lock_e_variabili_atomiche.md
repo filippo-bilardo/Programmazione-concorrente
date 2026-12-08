@@ -1,5 +1,7 @@
 # Capitolo 3 – Lock espliciti e variabili atomiche
 
+*`synchronized` è semplice ma rigido: non permette di rinunciare a un lock, di interrompere un’attesa o di avere più code di attesa. Il capitolo presenta i lock espliciti di `java.util.concurrent.locks` e le variabili atomiche basate sul Compare-And-Swap, e aiuta a scegliere lo strumento giusto per ogni situazione.*
+
 > [← I problemi classici della concorrenza](02-problemi_classici.md) · [Indice](README.md)
 
 ## Obiettivi

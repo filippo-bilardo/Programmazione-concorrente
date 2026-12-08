@@ -1,5 +1,7 @@
 # Capitolo 1 – Visibilità e Java Memory Model
 
+*Un thread può non vedere un valore scritto da un altro, anche quando non c’è alcuna race condition. Il capitolo spiega perché (registri, cache, riordino delle istruzioni) e presenta le regole del Java Memory Model: la relazione happens-before, `volatile`, la pubblicazione sicura degli oggetti e il singleton thread-safe.*
+
 > [← Modulo 9 – Comunicazione e sincronizzazione di base](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md) · [Indice](README.md) · [I problemi classici della concorrenza →](02-problemi_classici.md)
 
 ## Obiettivi
