@@ -1,5 +1,5 @@
 /*
- * Esempio 10 – Thread daemon (capitolo 2)
+ * Esempio 10 – Thread daemon (capitolo 3)
  *
  * La JVM termina quando sono finiti tutti i thread NON daemon.
  * I thread daemon sono "di servizio" (es. salvataggio automatico, monitor):

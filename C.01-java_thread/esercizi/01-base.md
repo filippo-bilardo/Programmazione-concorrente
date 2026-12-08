@@ -10,8 +10,9 @@ Esercizi per prendere confidenza con i thread: crearli, avviarli, attenderli e o
 | 02 | [Cinque download](#esercizio-02--cinque-download) | 1 | Codice |
 | 03 | [Elenco dei thread](#esercizio-03--elenco-dei-thread) | 1 | Codice |
 | 07 | [Saluti](#esercizio-07--saluti) | 2 | Codice |
-| 08 | [Conto alla rovescia](#esercizio-08--conto-alla-rovescia) | 2 | Codice |
-| 09 | [Trova l’errore](#esercizio-09--trova-lerrore) | 2 | Teoria |
+| 08 | [Un sensore è già un dispositivo](#esercizio-08--un-sensore-è-già-un-dispositivo) | 2 | Codice |
+| 09 | [Conto alla rovescia](#esercizio-09--conto-alla-rovescia) | 3 | Codice |
+| 10 | [Trova l’errore](#esercizio-10--trova-lerrore) | 3 | Teoria |
 
 **Come consegnare**: per gli esercizi di codice un file `NN-nome_esercizio.java` che si esegue con `java NN-nome_esercizio.java` (vedi [come eseguire gli esempi](../README.md#come-compilare-ed-eseguire-gli-esempi)); per quelli di teoria un breve testo con le risposte motivate.
 
@@ -195,9 +196,85 @@ Tutti salutati
 
 ---
 
-## Esercizio 08 – Conto alla rovescia
+## Esercizio 08 – Un sensore è già un dispositivo
 
-**Capitolo 2** · Codice · *Concetti: `sleep()`, `join()`*
+**Capitolo 2** · Codice · *Concetti: `extends Thread` contro `implements Runnable`, ereditarietà singola*
+
+In un programma di domotica tutti gli apparecchi derivano dalla classe `Dispositivo`, che **non** puoi modificare: è usata da molte altre parti del programma.
+
+```java
+class Dispositivo {
+    private final String nome;
+    private boolean acceso = false;
+
+    Dispositivo(String nome) { this.nome = nome; }
+
+    String getNome()  { return nome; }
+    void accendi()    { acceso = true;  log("acceso"); }
+    void spegni()     { acceso = false; log("spento"); }
+    boolean isAcceso() { return acceso; }
+
+    void log(String messaggio) {
+        System.out.println("[" + nome + "] " + messaggio);
+    }
+}
+```
+
+Devi scrivere la classe `Sensore`: è un `Dispositivo` (ha un nome, si accende, scrive nel log) e, una volta acceso, legge la temperatura **in un thread separato**, così che più sensori misurino contemporaneamente.
+
+1. Prova prima la strada più diretta: dichiara `class Sensore extends Dispositivo, Thread`. Compila e annota il messaggio di errore di `javac`.
+2. Prova poi `class Sensore extends Thread`: compila? Che cosa hai perso (prova a chiamare `accendi()` o `log()`)?
+3. Ora scrivi la versione corretta: `class Sensore extends Dispositivo implements Runnable`. Il metodo `run()`:
+   - se il sensore non è acceso, scrive nel log `non posso misurare: sono spento` e termina;
+   - altrimenti esegue 5 misure, una ogni 300 ms, con un valore casuale tra 18,0 e 25,0 °C, e le scrive con `log()` insieme al nome del thread che sta eseguendo.
+4. Nel `main` crea due sensori, `cucina` e `salotto`, accendili e avvia ciascuno in un thread con un nome (`t-cucina`, `t-salotto`). Attendi la fine dei due thread con `join()` e poi spegni i sensori.
+5. Metti i due sensori e una `Lampada extends Dispositivo` (senza thread) in una `List<Dispositivo>` e spegnili tutti con un ciclo: deve funzionare senza cast.
+
+```java
+class Sensore extends Dispositivo implements Runnable {
+    Sensore(String nome) { super(nome); }
+
+    @Override
+    public void run() {
+        // controlla isAcceso(), poi 5 misure con log(...)
+        // il nome del thread: Thread.currentThread().getName()
+    }
+}
+
+// nel main:
+Sensore cucina = new Sensore("cucina");
+cucina.accendi();
+Thread t1 = new Thread(cucina, "t-cucina");
+// ...
+```
+
+Output possibile (l’ordine delle misure cambia a ogni esecuzione):
+
+```
+[cucina] acceso
+[salotto] acceso
+[cucina] 21,4 °C (letta da t-cucina)
+[salotto] 19,8 °C (letta da t-salotto)
+[salotto] 20,1 °C (letta da t-salotto)
+[cucina] 21,6 °C (letta da t-cucina)
+...
+[cucina] spento
+[salotto] spento
+[lampada] spento
+```
+
+**Domande**:
+
+1. Perché `extends Dispositivo, Thread` non compila? Quale regola di Java lo impedisce?
+2. Un compagno propone di risolvere facendo estendere `Thread` alla classe `Dispositivo`. Perché è una cattiva idea? (Pensa alla `Lampada` e alle altre classi che derivano da `Dispositivo`.)
+3. Nel log compaiono due nomi: quello del dispositivo (`getNome()`) e quello del thread (`Thread.currentThread().getName()`). Perché sono due cose diverse? Perché dentro `Sensore` non puoi scrivere semplicemente `getName()`?
+4. Che cosa succede se avvii **due** thread con lo **stesso** oggetto `cucina`? Con `extends Thread` avresti potuto farlo?
+
+---
+
+## Esercizio 09 – Conto alla rovescia
+
+**Capitolo 3** · Codice · *Concetti: `sleep()`, `join()`*
 
 Un thread `conta` stampa i numeri da 10 a 0, uno al secondo. Il `main` deve stampare `Decollo!` **solo dopo** che il conteggio è finito.
 
@@ -236,9 +313,9 @@ Decollo!
 
 ---
 
-## Esercizio 09 – Trova l’errore
+## Esercizio 10 – Trova l’errore
 
-**Capitolo 2** · Teoria · *Concetti: `start()` e `run()`, `join()`, lambda e variabili locali, `InterruptedException`*
+**Capitolo 3** · Teoria · *Concetti: `start()` e `run()`, `join()`, lambda e variabili locali, `InterruptedException`*
 
 Ciascuno dei quattro frammenti contiene un errore tipico. Per ognuno:
 

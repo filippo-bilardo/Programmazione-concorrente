@@ -1,6 +1,6 @@
 # Capitolo 1 – Dai processi ai thread
 
-> [Indice](README.md) · [Creare e gestire i thread →](02-creare_e_gestire_i_thread.md)
+> [Indice](README.md) · [Creare i thread →](02-creare_i_thread.md)
 
 ## Obiettivi
 
@@ -101,7 +101,7 @@ I thread non sono gratis:
 - il programma diventa **non deterministico**: lo stesso codice può produrre output in ordine diverso a ogni esecuzione, e gli errori possono comparire una volta su mille;
 - i dati condivisi vanno **sincronizzati**, e una sincronizzazione sbagliata porta a race condition o a blocchi (deadlock, [modulo 10](../C.03-sincronizzazione_avanzata_in_java/README.md)).
 
-Per questo non si crea un thread per ogni piccola operazione: per molti compiti brevi si usano i *thread pool* ([modulo 11](../C.04-java_util_concurrent/README.md)) o, da Java 21, i *virtual thread* ([capitolo 2](02-creare_e_gestire_i_thread.md#212-i-virtual-thread-java-21)).
+Per questo non si crea un thread per ogni piccola operazione: per molti compiti brevi si usano i *thread pool* ([modulo 11](../C.04-java_util_concurrent/README.md)) o, da Java 21, i *virtual thread* ([capitolo 3](03-gestire_i_thread.md#38-i-virtual-thread-java-21)).
 
 ## 1.6 La JVM è già multithread
 
@@ -131,7 +131,7 @@ Il programmatore Java non sceglie su quale core gira un thread: lo decide lo sch
 - Usa i thread per attività **indipendenti** o che passano molto tempo ad **aspettare**.
 - Riduci al minimo i dati condivisi: ciò che è locale a un thread non ha bisogno di sincronizzazione.
 - Dai sempre un **nome** ai thread: rende leggibili log, messaggi di errore e strumenti di monitoraggio.
-- Non dare per scontato l’ordine di esecuzione: se l’ordine conta, va imposto esplicitamente (capitolo 2 e modulo 9).
+- Non dare per scontato l’ordine di esecuzione: se l’ordine conta, va imposto esplicitamente (capitolo 3 e modulo 9).
 
 ## Errori frequenti
 
@@ -179,4 +179,4 @@ Gli esercizi di questo capitolo sono nella cartella [`esercizi/`](esercizi/READM
 
 ---
 
-[Indice](README.md) · [Creare e gestire i thread →](02-creare_e_gestire_i_thread.md)
+[Indice](README.md) · [Creare i thread →](02-creare_i_thread.md)

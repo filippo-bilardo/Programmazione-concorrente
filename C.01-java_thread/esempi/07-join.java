@@ -1,5 +1,5 @@
 /*
- * Esempio 07 – join(): aspettare che un thread finisca (capitolo 2)
+ * Esempio 07 – join(): aspettare che un thread finisca (capitolo 3)
  *
  * Problema: sommare i numeri di un grande array dividendo il lavoro tra
  * più thread. Ogni thread scrive il proprio risultato parziale in una

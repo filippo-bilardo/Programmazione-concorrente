@@ -1,5 +1,5 @@
 /*
- * Esempio 11 – Nomi e priorità (capitolo 2)
+ * Esempio 11 – Nomi e priorità (capitolo 3)
  *
  * La priorità (da 1 a 10, default 5) è solo un SUGGERIMENTO allo scheduler
  * del sistema operativo: non garantisce un ordine di esecuzione e su molti

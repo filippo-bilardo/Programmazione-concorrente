@@ -1,5 +1,5 @@
 /*
- * Esempio 08 – Fermare un thread in modo pulito con interrupt() (capitolo 2)
+ * Esempio 08 – Fermare un thread in modo pulito con interrupt() (capitolo 3)
  *
  * Un thread NON si ferma dall'esterno con la forza (stop() è deprecato e
  * pericoloso). Si chiede gentilmente con interrupt(): il thread controlla

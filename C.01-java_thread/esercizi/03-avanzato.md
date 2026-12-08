@@ -7,8 +7,8 @@ Esercizi che richiedono di progettare la soluzione, fare misure e interpretarle.
 | N. | Esercizio | Capitolo | Tipo |
 | --- | --- | --- | --- |
 | 06 | [Quanto costa un thread?](#esercizio-06--quanto-costa-un-thread) | 1 | Codice e misure |
-| 14 | [Ricerca parallela con interruzione](#esercizio-14--ricerca-parallela-con-interruzione) | 2 | Codice |
-| 15 | [Platform e virtual thread a confronto](#esercizio-15--platform-e-virtual-thread-a-confronto) | 2 | Codice e misure |
+| 15 | [Ricerca parallela con interruzione](#esercizio-15--ricerca-parallela-con-interruzione) | 3 | Codice |
+| 16 | [Platform e virtual thread a confronto](#esercizio-16--platform-e-virtual-thread-a-confronto) | 3 | Codice e misure |
 
 
 > 🔒 Le soluzioni (file `.java` e risposte agli esercizi di teoria) si trovano nella cartella `soluzioni/`, che **non viene pubblicata** nel repository perché è elencata nel file `.gitignore`: il docente le mette a disposizione dopo la consegna. Prova sempre a risolvere l’esercizio da solo prima di confrontarti con la soluzione.
@@ -66,9 +66,9 @@ Un thread costa circa 20000 volte una chiamata
 
 ---
 
-## Esercizio 14 – Ricerca parallela con interruzione
+## Esercizio 15 – Ricerca parallela con interruzione
 
-**Capitolo 2** · Codice · *Concetti: divisione del lavoro, interruzione cooperativa, comunicazione di un risultato*
+**Capitolo 3** · Codice · *Concetti: divisione del lavoro, interruzione cooperativa, comunicazione di un risultato*
 
 Un array di **80 milioni** di interi contiene numeri casuali tra 0 e 1000, tranne una posizione casuale in cui è nascosto il valore **−7**. Quattro thread *cercatori* esaminano ciascuno un quarto dell’array.
 
@@ -120,9 +120,9 @@ cercatore-3 ha esaminato  1.580.000 elementi (interrotto)
 
 ---
 
-## Esercizio 15 – Platform e virtual thread a confronto
+## Esercizio 16 – Platform e virtual thread a confronto
 
-**Capitolo 2** · Codice e misure · *Concetti: virtual thread (Java 21), compiti che attendono*
+**Capitolo 3** · Codice e misure · *Concetti: virtual thread (Java 21), compiti che attendono*
 
 I **virtual thread** sono thread leggeri gestiti dalla JVM: se ne possono creare centinaia di migliaia. Convengono quando i compiti passano gran parte del tempo ad **aspettare** (rete, disco, `sleep`).
 

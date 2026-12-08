@@ -1,5 +1,5 @@
 /*
- * Esempio 09 – Gli stati di un thread (capitolo 2)
+ * Esempio 09 – Gli stati di un thread (capitolo 3)
  *
  * Il programma porta un thread in tutti gli stati di Thread.State e li
  * stampa con getState(): NEW, RUNNABLE, TIMED_WAITING, WAITING, BLOCKED,

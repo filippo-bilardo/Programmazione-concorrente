@@ -38,9 +38,9 @@ Al termine del modulo saprai:
 ```
 C.01-java_thread/
 ├── README.md        ← sei qui: indice del modulo
-├── 01-…md, 02-…md   ← GUIDA in 2 capitoli
+├── 01-…md … 03-…md ← GUIDA in 3 capitoli
 ├── esempi/          ← 13 programmi Java commentati, numerati 01-…java … 13-…java
-└── esercizi/        ← 15 esercizi in tre file (base, intermedio, avanzato)
+└── esercizi/        ← 16 esercizi in tre file (base, intermedio, avanzato)
     └── soluzioni/   ← soluzioni per il docente: escluse dal repository con .gitignore
 ```
 
@@ -51,7 +51,8 @@ C.01-java_thread/
 | # | Capitolo | Argomenti principali | Esempi | Esercizi |
 | --- | --- | --- | --- | --- |
 | 1 | [Dai processi ai thread](01-dai_processi_ai_thread.md) | Che cos’è un thread, memoria condivisa (heap) e privata (stack), thread vs processi, perché usare i thread e quanto costano, i thread della JVM | 01–03 | 01–06 |
-| 2 | [Creare e gestire i thread](02-creare_e_gestire_i_thread.md) | `Thread`, `Runnable`, lambda; `start()` vs `run()`; `join()`, `sleep()`, `interrupt()`; stati di un thread; nomi, priorità, daemon; eccezioni; virtual thread (Java 21) | 04–13 | 07–15 |
+| 2 | [Creare i thread](02-creare_i_thread.md) | `Thread`, `Runnable`, classe anonima, lambda e method reference: vantaggi e svantaggi; `start()` vs `run()` | 04–06 | 07–08 |
+| 3 | [Gestire i thread](03-gestire_i_thread.md) | `join()`, `sleep()`, `interrupt()`; stati di un thread; nomi, priorità, daemon; eccezioni; virtual thread (Java 21) | 07–13 | 09–16 |
 
 **Struttura di ogni capitolo**: obiettivi, teoria con esempi di codice commentati, best practice, errori frequenti, elenco degli esercizi del capitolo e domande di verifica con le risposte. Il testo completo degli esercizi è nella cartella `esercizi/`, diviso per livello (★ base, ★★ intermedio, ★★★ avanzato).
 
@@ -62,9 +63,9 @@ C.01-java_thread/
 ## Percorso consigliato
 
 1. Studia il capitolo 1 ed esegui gli esempi 01–03.
-2. Con il capitolo 2 prova gli esempi 04–07: esegui più volte lo stesso programma e osserva che l’ordine dell’output cambia. Poi risolvi gli esercizi 07, 08 e 10.
-3. Con gli esempi 08 e 09 studia l’interruzione e gli stati di un thread; risolvi gli esercizi 09, 11 e 12.
-4. Esegui l’esempio 12 per vedere i virtual thread all’opera e, se vuoi una sfida, risolvi gli esercizi 14 e 15.
+2. Con il capitolo 2 prova gli esempi 04–06: esegui più volte lo stesso programma e osserva che l’ordine dell’output cambia. Poi risolvi gli esercizi 07 e 08.
+3. Con il capitolo 3 prova l’esempio 07 (`join()`) e risolvi gli esercizi 09 e 11; poi, con gli esempi 08 e 09, studia l’interruzione e gli stati di un thread e risolvi gli esercizi 10, 12 e 13.
+4. Esegui l’esempio 12 per vedere i virtual thread all’opera e, se vuoi una sfida, risolvi gli esercizi 15 e 16.
 5. Prosegui con il [modulo 9](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md), dove si impara a proteggere i dati condivisi.
 
 ---

@@ -1,5 +1,5 @@
 /*
- * Esempio 13 – Eccezioni nei thread (capitolo 2)
+ * Esempio 13 – Eccezioni nei thread (capitolo 3)
  *
  * Un'eccezione non gestita in run() termina SOLO quel thread: il main e gli
  * altri thread continuano e il main non riceve l'eccezione (run() non può

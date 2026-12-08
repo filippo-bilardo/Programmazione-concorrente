@@ -8,10 +8,10 @@ Esercizi che combinano più concetti: dividere un lavoro tra thread e raccoglier
 | --- | --- | --- | --- |
 | 04 | [Condiviso o privato?](#esercizio-04--condiviso-o-privato) | 1 | Teoria |
 | 05 | [Thread del sistema operativo](#esercizio-05--thread-del-sistema-operativo) | 1 | Osservazione |
-| 10 | [Corsa di thread](#esercizio-10--corsa-di-thread) | 2 | Codice |
-| 11 | [Somma parallela e speedup](#esercizio-11--somma-parallela-e-speedup) | 2 | Codice |
-| 12 | [Cronometro interrompibile](#esercizio-12--cronometro-interrompibile) | 2 | Codice |
-| 13 | [Thread monitor](#esercizio-13--thread-monitor) | 2 | Codice |
+| 11 | [Corsa di thread](#esercizio-11--corsa-di-thread) | 3 | Codice |
+| 12 | [Somma parallela e speedup](#esercizio-12--somma-parallela-e-speedup) | 3 | Codice |
+| 13 | [Cronometro interrompibile](#esercizio-13--cronometro-interrompibile) | 3 | Codice |
+| 14 | [Thread monitor](#esercizio-14--thread-monitor) | 3 | Codice |
 
 
 > 🔒 Le soluzioni (file `.java` e risposte agli esercizi di teoria) si trovano nella cartella `soluzioni/`, che **non viene pubblicata** nel repository perché è elencata nel file `.gitignore`: il docente le mette a disposizione dopo la consegna. Prova sempre a risolvere l’esercizio da solo prima di confrontarti con la soluzione.
@@ -95,9 +95,9 @@ Scrivere in celle **diverse** dello stesso array non crea conflitti; scrivere tu
 
 ---
 
-## Esercizio 10 – Corsa di thread
+## Esercizio 11 – Corsa di thread
 
-**Capitolo 2** · Codice · *Concetti: estendere `Thread`, risultati nei campi, `join()`*
+**Capitolo 3** · Codice · *Concetti: estendere `Thread`, risultati nei campi, `join()`*
 
 Cinque corridori (Ada, Bob, Cleo, Dino, Eva) gareggiano sui 100 metri. Ogni corridore è un thread che:
 
@@ -149,9 +149,9 @@ Classifica:
 
 ---
 
-## Esercizio 11 – Somma parallela e speedup
+## Esercizio 12 – Somma parallela e speedup
 
-**Capitolo 2** · Codice · *Concetti: divisione del lavoro, raccolta dei risultati, speedup*
+**Capitolo 3** · Codice · *Concetti: divisione del lavoro, raccolta dei risultati, speedup*
 
 Riempi un array di **100 milioni** di interi casuali tra 0 e 9 e calcolane la somma usando 1, 2, 4 e 8 thread. Ogni thread somma una fetta dell’array e scrive il risultato nella **propria cella** di un array `parziali`; il `main`, dopo i `join()`, somma i parziali.
 
@@ -192,9 +192,9 @@ static long somma(int[] dati, int nThread) throws InterruptedException {
 
 ---
 
-## Esercizio 12 – Cronometro interrompibile
+## Esercizio 13 – Cronometro interrompibile
 
-**Capitolo 2** · Codice · *Concetti: `interrupt()`, `InterruptedException`, terminazione pulita*
+**Capitolo 3** · Codice · *Concetti: `interrupt()`, `InterruptedException`, terminazione pulita*
 
 Realizza un cronometro da terminale:
 
@@ -235,9 +235,9 @@ Fine
 
 ---
 
-## Esercizio 13 – Thread monitor
+## Esercizio 14 – Thread monitor
 
-**Capitolo 2** · Codice · *Concetti: stati di un thread, thread daemon*
+**Capitolo 3** · Codice · *Concetti: stati di un thread, thread daemon*
 
 Quattro thread lavoratori alternano **calcolo** e **pausa**, ciascuno per tre volte:
 

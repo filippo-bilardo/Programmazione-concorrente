@@ -28,13 +28,18 @@ Molti esempi danno risultati **diversi a ogni esecuzione**: è il comportamento 
 | 02 | [`02-thread_della_jvm.java`](02-thread_della_jvm.java) | Il thread `main`, i core disponibili e i thread di servizio della JVM |
 | 03 | [`03-memoria_condivisa.java`](03-memoria_condivisa.java) | Variabili locali private e array condiviso tra i thread |
 
-## Capitolo 2 – Creare e gestire i thread
+## Capitolo 2 – Creare i thread
 
 | N. | File | Che cosa mostra |
 | --- | --- | --- |
 | 04 | [`04-estendere_thread.java`](04-estendere_thread.java) | Sottoclasse di `Thread` con `run()` ridefinito |
 | 05 | [`05-implementare_runnable.java`](05-implementare_runnable.java) | `Runnable`, lambda, method reference, un compito eseguito da due thread |
 | 06 | [`06-start_vs_run.java`](06-start_vs_run.java) | `run()` è sequenziale, `start()` crea un thread; un thread non riparte |
+
+## Capitolo 3 – Gestire i thread
+
+| N. | File | Che cosa mostra |
+| --- | --- | --- |
 | 07 | [`07-join.java`](07-join.java) | Somma parallela con raccolta dei risultati dopo `join()`; `join` con timeout |
 | 08 | [`08-sleep_e_interrupt.java`](08-sleep_e_interrupt.java) | Fermare in modo pulito thread che dormono, calcolano o alternano le due cose |
 | 09 | [`09-stati_del_thread.java`](09-stati_del_thread.java) | `NEW`, `RUNNABLE`, `TIMED_WAITING`, `WAITING`, `BLOCKED`, `TERMINATED` |

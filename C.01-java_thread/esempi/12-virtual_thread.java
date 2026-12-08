@@ -2,7 +2,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /*
- * Esempio 12 – Virtual thread (Java 21+) (capitolo 2)
+ * Esempio 12 – Virtual thread (Java 21+) (capitolo 3)
  *
  * Un thread "classico" (platform thread) corrisponde a un thread del sistema
  * operativo: costa memoria (stack di circa 1 MB) e non se ne possono creare
