@@ -36,7 +36,7 @@ Al termine del modulo saprai:
 ## Struttura della cartella
 
 ```
-C.01-i_thread_java/
+C.01-java_thread/
 ├── README.md        ← sei qui: indice del modulo
 ├── 01-…md, 02-…md   ← GUIDA in 2 capitoli
 ├── esempi/          ← 13 programmi Java commentati, numerati 01-…java … 13-…java

@@ -11,7 +11,7 @@ cd esempi
 java 01-visibilita_senza_volatile.java
 ```
 
-Valgono le istruzioni del [modulo 8](../../C.01-i_thread_java/README.md#come-compilare-ed-eseguire-gli-esempi). Molti esempi mostrano effetti che dipendono dal processore e dalla JVM: visibilità, riordino, false sharing, equità dei lock. Se un effetto non compare, esegui di nuovo il programma e leggi il commento iniziale.
+Valgono le istruzioni del [modulo 8](../../C.01-java_thread/README.md#come-compilare-ed-eseguire-gli-esempi). Molti esempi mostrano effetti che dipendono dal processore e dalla JVM: visibilità, riordino, false sharing, equità dei lock. Se un effetto non compare, esegui di nuovo il programma e leggi il commento iniziale.
 
 ## Capitolo 1 – Visibilità e Java Memory Model
 

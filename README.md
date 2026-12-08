@@ -109,14 +109,14 @@ Undici moduli, ognuno pensato come un’esercitazione di laboratorio: un capitol
 
 ### C.01 – I thread in Java – le basi
 
-📂 **Cartella del modulo:** [C.01-i_thread_java](C.01-i_thread_java/README.md)
+📂 **Cartella del modulo:** [C.01-java_thread](C.01-java_thread/README.md)
 
-📘 **Guida del modulo** ([indice](C.01-i_thread_java/README.md))
+📘 **Guida del modulo** ([indice](C.01-java_thread/README.md))
 
-1. [Dai processi ai thread](C.01-i_thread_java/01-dai_processi_ai_thread.md)
-2. [Creare e gestire i thread](C.01-i_thread_java/02-creare_e_gestire_i_thread.md)
+1. [Dai processi ai thread](C.01-java_thread/01-dai_processi_ai_thread.md)
+2. [Creare e gestire i thread](C.01-java_thread/02-creare_e_gestire_i_thread.md)
 
-💻 **Esempi:** [13 programmi Java](C.01-i_thread_java/esempi/README.md) · 🛠 **Esercizi:** [15 esercizi su tre livelli](C.01-i_thread_java/esercizi/README.md)
+💻 **Esempi:** [13 programmi Java](C.01-java_thread/esempi/README.md) · 🛠 **Esercizi:** [15 esercizi su tre livelli](C.01-java_thread/esercizi/README.md)
 
 ---
 

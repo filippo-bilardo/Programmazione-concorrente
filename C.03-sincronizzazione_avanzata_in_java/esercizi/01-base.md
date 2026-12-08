@@ -12,7 +12,7 @@ Esercizi per verificare di aver capito i concetti fondamentali del modulo: visib
 | 07 | [Le condizioni di Coffman](#esercizio-07--le-condizioni-di-coffman) | 2 | Teoria |
 | 12 | [Il parcheggio con pazienza](#esercizio-12--il-parcheggio-con-pazienza) | 3 | Codice |
 
-**Come consegnare**: per gli esercizi di codice un file `NN-nome_esercizio.java` che si esegue con `java NN-nome_esercizio.java` (vedi [come eseguire gli esempi](../../C.01-i_thread_java/README.md#come-compilare-ed-eseguire-gli-esempi)); per quelli di teoria un breve testo con le risposte motivate.
+**Come consegnare**: per gli esercizi di codice un file `NN-nome_esercizio.java` che si esegue con `java NN-nome_esercizio.java` (vedi [come eseguire gli esempi](../../C.01-java_thread/README.md#come-compilare-ed-eseguire-gli-esempi)); per quelli di teoria un breve testo con le risposte motivate.
 
 
 > 🔒 Le soluzioni (file `.java` e risposte agli esercizi di teoria) si trovano nella cartella `soluzioni/`, che **non viene pubblicata** nel repository perché è elencata nel file `.gitignore`: il docente le mette a disposizione dopo la consegna. Prova sempre a risolvere l’esercizio da solo prima di confrontarti con la soluzione.

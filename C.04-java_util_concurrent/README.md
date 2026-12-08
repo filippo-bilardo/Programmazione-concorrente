@@ -2,7 +2,7 @@
 
 *Guida al modulo: gli strumenti ad alto livello che Java mette a disposizione per scrivere programmi concorrenti senza gestire a mano thread, lock e `wait()`/`notify()`. Con esempi, best practice, esercizi e domande di verifica.*
 
-Nei moduli [8](../C.01-i_thread_java/README.md), [9](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md) e [10](../C.03-sincronizzazione_avanzata_in_java/README.md) abbiamo costruito tutto a mano: un thread per ogni compito, `synchronized` e `wait()`/`notify()` per coordinarli. Funziona, ma è facile sbagliare. Il package `java.util.concurrent` offre soluzioni già pronte e collaudate:
+Nei moduli [8](../C.01-java_thread/README.md), [9](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md) e [10](../C.03-sincronizzazione_avanzata_in_java/README.md) abbiamo costruito tutto a mano: un thread per ogni compito, `synchronized` e `wait()`/`notify()` per coordinarli. Funziona, ma è facile sbagliare. Il package `java.util.concurrent` offre soluzioni già pronte e collaudate:
 
 - i **thread pool** riutilizzano pochi thread per eseguire molti compiti;
 - le **collezioni concorrenti** si possono usare da più thread senza sincronizzazione esterna;
@@ -24,7 +24,7 @@ Al termine del modulo saprai:
 - risolvere il produttore-consumatore con una `BlockingQueue`, senza `wait()`/`notify()`;
 - coordinare più thread con `Semaphore`, `CountDownLatch`, `CyclicBarrier` e `Phaser`.
 
-**Prerequisiti**: moduli [8](../C.01-i_thread_java/README.md), [9](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md) e [10](../C.03-sincronizzazione_avanzata_in_java/README.md).
+**Prerequisiti**: moduli [8](../C.01-java_thread/README.md), [9](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md) e [10](../C.03-sincronizzazione_avanzata_in_java/README.md).
 
 ---
 
@@ -58,7 +58,7 @@ C.04-java_util_concurrent/
 2. Con il capitolo 2 riscrivi il produttore-consumatore del [modulo 9](../C.02-comunicazione_e_sincronizzazione_tra_thread/02-comunicazione_tra_thread.md) con una `BlockingQueue`: confronta la lunghezza del codice.
 3. Con il capitolo 3 usa un `CountDownLatch` per far partire insieme più thread e un `Semaphore` per limitare gli accessi a una risorsa.
 
-Le istruzioni per compilare ed eseguire gli esempi sono nel [modulo 8](../C.01-i_thread_java/README.md#come-compilare-ed-eseguire-gli-esempi).
+Le istruzioni per compilare ed eseguire gli esempi sono nel [modulo 8](../C.01-java_thread/README.md#come-compilare-ed-eseguire-gli-esempi).
 
 ---
 

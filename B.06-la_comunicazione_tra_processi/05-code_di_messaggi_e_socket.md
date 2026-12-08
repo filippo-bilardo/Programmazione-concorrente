@@ -1,6 +1,6 @@
 # Capitolo 5 – Code di messaggi e socket locali
 
-> [← Memoria condivisa e semafori](04-memoria_condivisa_e_semafori.md) · [Indice](README.md) · [Modulo 8 – I thread in Java →](../C.01-i_thread_java/README.md)
+> [← Memoria condivisa e semafori](04-memoria_condivisa_e_semafori.md) · [Indice](README.md) · [Modulo 8 – I thread in Java →](../C.01-java_thread/README.md)
 
 ## Obiettivi
 
@@ -253,8 +253,8 @@ In questo modulo hai visto come processi con memorie separate possono collaborar
 
 Il progetto di fine modulo, la [mini shell](esercizi/03-avanzato.md#progetto-di-fine-modulo-la-mini-shell), mette insieme `fork()`, `exec()`, `wait()`, `pipe()` e `dup2()`.
 
-Nel [modulo 8](../C.01-i_thread_java/README.md) passiamo ai **thread**. Condividono già la memoria del processo, quindi per comunicare non serve IPC. I problemi visti qui però si ripresentano tutti: race condition, mutua esclusione, produttore-consumatore, deadlock.
+Nel [modulo 8](../C.01-java_thread/README.md) passiamo ai **thread**. Condividono già la memoria del processo, quindi per comunicare non serve IPC. I problemi visti qui però si ripresentano tutti: race condition, mutua esclusione, produttore-consumatore, deadlock.
 
 ---
 
-[← Memoria condivisa e semafori](04-memoria_condivisa_e_semafori.md) · [Indice](README.md) · [Modulo 8 – I thread in Java →](../C.01-i_thread_java/README.md)
+[← Memoria condivisa e semafori](04-memoria_condivisa_e_semafori.md) · [Indice](README.md) · [Modulo 8 – I thread in Java →](../C.01-java_thread/README.md)

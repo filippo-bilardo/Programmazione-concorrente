@@ -2,7 +2,7 @@
 
 *Guida al modulo: che cosa vede un thread della memoria scritta da un altro, quali errori nascono quando più thread si contendono le risorse e quali strumenti offre Java oltre a `synchronized`. Con esempi, best practice, esercizi, domande di verifica e un progetto finale.*
 
-Nei moduli [8](../C.01-i_thread_java/README.md) e [9](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md) abbiamo creato i thread, protetto i dati condivisi con `synchronized` e fatto collaborare i thread con `wait()` e `notify()`. Bastano per molti programmi, ma lasciano aperte tre domande:
+Nei moduli [8](../C.01-java_thread/README.md) e [9](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md) abbiamo creato i thread, protetto i dati condivisi con `synchronized` e fatto collaborare i thread con `wait()` e `notify()`. Bastano per molti programmi, ma lasciano aperte tre domande:
 
 - **Visibilità**: perché un thread a volte non “vede” un valore scritto da un altro, anche senza race condition? Risponde il **Java Memory Model**.
 - **Errori di coordinamento**: che cosa succede quando i thread si aspettano a vicenda per sempre (deadlock), si danno precedenza all’infinito (livelock) o non ottengono mai la risorsa (starvation)?
@@ -12,7 +12,7 @@ Lo studio dei thread Java è diviso in quattro moduli:
 
 | Modulo | Contenuto |
 | --- | --- |
-| [8 – I thread in Java: le basi](../C.01-i_thread_java/README.md) | Processi e thread, creazione e gestione dei thread, stati, interruzione, virtual thread |
+| [8 – I thread in Java: le basi](../C.01-java_thread/README.md) | Processi e thread, creazione e gestione dei thread, stati, interruzione, virtual thread |
 | [9 – Comunicazione e sincronizzazione di base nei thread](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md) | Race condition, `synchronized`, classi thread-safe, `wait()`/`notify()`, produttore-consumatore |
 | **10 – Sincronizzazione avanzata in Java** (questo modulo) | Java Memory Model e `volatile`, problemi classici (deadlock, starvation…), lock espliciti e variabili atomiche |
 | [11 – La libreria `java.util.concurrent`](../C.04-java_util_concurrent/README.md) | Thread pool ed Executor, collezioni concorrenti, sincronizzatori |
@@ -29,7 +29,7 @@ Al termine del modulo saprai:
 - risolvere i problemi classici: filosofi a cena, lettori-scrittori, barbiere addormentato;
 - usare `ReentrantLock`, `Condition`, `ReadWriteLock`, `StampedLock` e le variabili atomiche, scegliendo lo strumento adatto.
 
-**Prerequisiti**: [modulo 8 – I thread in Java: le basi](../C.01-i_thread_java/README.md) e [modulo 9 – Comunicazione e sincronizzazione di base nei thread](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md).
+**Prerequisiti**: [modulo 8 – I thread in Java: le basi](../C.01-java_thread/README.md) e [modulo 9 – Comunicazione e sincronizzazione di base nei thread](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md).
 
 ---
 
@@ -69,7 +69,7 @@ C.03-sincronizzazione_avanzata_in_java/
 5. Con il capitolo 3 riscrivi con `ReentrantLock` un monitor del modulo 9 (esercizio 12), poi studia `Condition` (esempio 20), `ReadWriteLock` (esempio 21) e le variabili atomiche (esempi 23–25). Risolvi gli esercizi 13, 14 e 15.
 6. Concludi con il progetto del magazzino e prosegui con il [modulo 11](../C.04-java_util_concurrent/README.md).
 
-Per trovare un deadlock in un programma in esecuzione serve un *thread dump*: usa `jstack <pid>` oppure premi `Ctrl+\` (Linux) / `Ctrl+Break` (Windows) nel terminale del programma. Le istruzioni per compilare ed eseguire gli esempi sono nel [modulo 8](../C.01-i_thread_java/README.md#come-compilare-ed-eseguire-gli-esempi).
+Per trovare un deadlock in un programma in esecuzione serve un *thread dump*: usa `jstack <pid>` oppure premi `Ctrl+\` (Linux) / `Ctrl+Break` (Windows) nel terminale del programma. Le istruzioni per compilare ed eseguire gli esempi sono nel [modulo 8](../C.01-java_thread/README.md#come-compilare-ed-eseguire-gli-esempi).
 
 ---
 

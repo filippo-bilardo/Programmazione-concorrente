@@ -12,7 +12,7 @@ Esercizi per vedere con i propri occhi una race condition, correggerla con `sync
 | 09 | [Pronti, partenza, via!](#esercizio-09--pronti-partenza-via) | 2 | Codice |
 | 10 | [Ping, pong, pang](#esercizio-10--ping-pong-pang) | 2 | Codice |
 
-**Come consegnare**: per gli esercizi di codice un file `NN-nome_esercizio.java` che si esegue con `java NN-nome_esercizio.java` (vedi [come eseguire gli esempi](../../C.01-i_thread_java/README.md#come-compilare-ed-eseguire-gli-esempi)). Esegui ogni programma **più volte**: un programma concorrente sbagliato può funzionare “per caso”.
+**Come consegnare**: per gli esercizi di codice un file `NN-nome_esercizio.java` che si esegue con `java NN-nome_esercizio.java` (vedi [come eseguire gli esempi](../../C.01-java_thread/README.md#come-compilare-ed-eseguire-gli-esempi)). Esegui ogni programma **più volte**: un programma concorrente sbagliato può funzionare “per caso”.
 
 
 > 🔒 Le soluzioni (file `.java` e risposte agli esercizi di teoria) si trovano nella cartella `soluzioni/`, che **non viene pubblicata** nel repository perché è elencata nel file `.gitignore`: il docente le mette a disposizione dopo la consegna. Prova sempre a risolvere l’esercizio da solo prima di confrontarti con la soluzione.

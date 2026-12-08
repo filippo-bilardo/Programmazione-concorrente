@@ -1,6 +1,6 @@
 # Capitolo 1 – Race condition e `synchronized`
 
-> [← Modulo 8 – I thread in Java](../C.01-i_thread_java/README.md) · [Indice](README.md) · [Comunicazione tra thread →](02-comunicazione_tra_thread.md)
+> [← Modulo 8 – I thread in Java](../C.01-java_thread/README.md) · [Indice](README.md) · [Comunicazione tra thread →](02-comunicazione_tra_thread.md)
 
 ## Obiettivi
 
@@ -241,7 +241,7 @@ record Punto3D(int x, int y, int z) { }      // i record sono immutabili per cos
 
 Strategie per avere dati thread-safe, dalla più semplice:
 
-1. **non condividere**: variabili locali, una cella dell’array per thread (come nella somma parallela del [modulo 8](../C.01-i_thread_java/esempi/07-join.java));
+1. **non condividere**: variabili locali, una cella dell’array per thread (come nella somma parallela del [modulo 8](../C.01-java_thread/esempi/07-join.java));
 2. **condividere solo dati immutabili**;
 3. **condividere dati modificabili protetti da un lock** (`synchronized`).
 
@@ -324,4 +324,4 @@ Gli esercizi di questo capitolo sono nella cartella [`esercizi/`](esercizi/READM
 
 ---
 
-[← Modulo 8 – I thread in Java](../C.01-i_thread_java/README.md) · [Indice](README.md) · [Comunicazione tra thread →](02-comunicazione_tra_thread.md)
+[← Modulo 8 – I thread in Java](../C.01-java_thread/README.md) · [Indice](README.md) · [Comunicazione tra thread →](02-comunicazione_tra_thread.md)

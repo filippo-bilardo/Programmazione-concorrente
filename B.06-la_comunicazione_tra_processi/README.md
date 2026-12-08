@@ -69,7 +69,7 @@ B.06-la_comunicazione_tra_processi/
 3. Con il capitolo 3 apri **due terminali**: in uno esegui il lettore della FIFO, nell’altro lo scrittore. Poi prova server e client (esempi 13 e 14) e risolvi l’esercizio 07.
 4. Con il capitolo 4 esegui l’esempio 18 (contatore condiviso che perde incrementi, come i thread del modulo 9) e poi la versione corretta con un semaforo (esempio 19). Risolvi l’esercizio 09.
 5. Con il capitolo 5 confronta le code di messaggi con le pipe, prova il server a socket con più client e misura le prestazioni dei meccanismi (esempio 26). Risolvi gli esercizi 11 e 12.
-6. Concludi con il progetto della mini shell e prosegui con il [modulo 8](../C.01-i_thread_java/README.md), dove i **thread** condividono la memoria senza bisogno di IPC.
+6. Concludi con il progetto della mini shell e prosegui con il [modulo 8](../C.01-java_thread/README.md), dove i **thread** condividono la memoria senza bisogno di IPC.
 
 ---
 
@@ -142,4 +142,4 @@ Anche il modulo 1 aveva gli stessi strumenti in versione embedded: le **code** d
 
 ---
 
-[⬅ Modulo 6 – Sincronizzazione dei processi tramite segnali](../B.05-sincronizzazione_dei_processi_tramite_segnali) · [Indice del corso](../README.md) · [Modulo 8 – I thread in Java: le basi ➡](../C.01-i_thread_java/README.md)
+[⬅ Modulo 6 – Sincronizzazione dei processi tramite segnali](../B.05-sincronizzazione_dei_processi_tramite_segnali) · [Indice del corso](../README.md) · [Modulo 8 – I thread in Java: le basi ➡](../C.01-java_thread/README.md)
