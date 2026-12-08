@@ -23,6 +23,13 @@ Java descrive questo percorso con **sei stati**. I metodi che si usano per gesti
 
 In ogni istante un thread si trova in uno dei sei stati dell’enumerazione `Thread.State`, che si legge con `t.getState()`:
 
+![Il ciclo di vita di un thread: i sei stati di Thread.State e le transizioni tra di essi](img/ciclo_vita_thread.png)
+
+*`park()` e `unpark()` sono metodi di basso livello della classe `LockSupport`, usati internamente dai lock e dalle code di `java.util.concurrent` ([modulo 11](../C.04-java_util_concurrent/README.md)): portano in `WAITING` e fuori come `wait()` e `notify()`. Anche `interrupt()` fa uscire un thread da `WAITING` e `TIMED_WAITING` (§ 3.7).*
+
+<details>
+<summary>Lo stesso diagramma in versione testuale</summary>
+
 ```
             start()
    NEW ───────────────> RUNNABLE <─────────────────────────────┐
@@ -38,6 +45,8 @@ In ogni istante un thread si trova in uno dei sei stati dell’enumerazione `Thr
                              ▼
                         TERMINATED
 ```
+
+</details>
 
 | Stato | Significato | Ci entra con | Ne esce con |
 | --- | --- | --- | --- |
@@ -58,6 +67,20 @@ Confronta questi stati con quelli dei processi del [modulo 2](../B.01-dal_progra
 
 > 💻 **Esempio 09** – [`09-stati_del_thread.java`](esempi/09-stati_del_thread.java): porta un thread in tutti e sei gli stati e li stampa.
 
+<details>
+<summary>Output possibile dell’esempio 09</summary>
+
+```
+Dopo new:            NEW
+Mentre calcola:      RUNNABLE
+Mentre dorme:        TIMED_WAITING
+Dopo la fine:        TERMINATED
+Durante join():      WAITING
+Davanti a synchronized: BLOCKED
+```
+
+</details>
+
 ## 3.2 `NEW`: il thread appena creato
 
 Dopo `new Thread(...)` esiste solo un **oggetto Java**: il thread del sistema operativo non è ancora stato creato e il codice di `run()` non è partito.
@@ -66,6 +89,13 @@ Dopo `new Thread(...)` esiste solo un **oggetto Java**: il thread del sistema op
 Thread t = new Thread(compito);
 System.out.println(t.getState());            // NEW
 System.out.println(t.isAlive());             // false
+```
+
+Output possibile:
+
+```
+NEW
+false
 ```
 
 È il momento giusto per **configurare** il thread: alcune impostazioni sono possibili **solo** in questo stato.
@@ -86,9 +116,44 @@ autosave.start();                                      // ora esce da NEW
 
 > 💻 **Esempio 11** – [`11-nomi_e_priorita.java`](esempi/11-nomi_e_priorita.java): thread con priorità massima e minima in competizione per la CPU. Sulla maggior parte dei sistemi le differenze sono minime.
 
+<details>
+<summary>Output possibile dell’esempio 11</summary>
+
+```
+T0   priorità 10  giri 9,311,042
+T1   priorità  1  giri 9,247,165
+T2   priorità 10  giri 8,447,321
+T3   priorità  1  giri 8,082,507
+Totale priorità alta: 17,758,363   bassa: 17,329,672
+La differenza (se c'è) dipende dal sistema operativo: non contarci.
+```
+
+*Ordine delle righe, tempi e numeri possono cambiare da un’esecuzione all’altra e da un computer all’altro.*
+
+</details>
+
 **Daemon.** La JVM termina quando **tutti i thread non daemon** sono arrivati in `TERMINATED`. Un thread **daemon** è un thread di servizio (monitoraggio, salvataggio automatico, pulizia) che non tiene in vita il programma: quando l’ultimo thread normale termina, i daemon vengono chiusi bruscamente, in qualunque stato si trovino. Per questo un daemon non va usato per lavori che devono completarsi (per esempio la scrittura di un file). `setDaemon(true)` si può chiamare solo in `NEW`: dopo `start()` lancia `IllegalThreadStateException`.
 
 > 💻 **Esempio 10** – [`10-thread_daemon.java`](esempi/10-thread_daemon.java)
+
+<details>
+<summary>Output possibile dell’esempio 10</summary>
+
+```
+  [autosave] salvataggio n. 1
+main: scrivo il paragrafo 1
+  [autosave] salvataggio n. 2
+main: scrivo il paragrafo 2
+  [autosave] salvataggio n. 3
+main: scrivo il paragrafo 3
+  [autosave] salvataggio n. 4
+main: finito. La JVM termina e chiude anche il daemon.
+  [autosave] salvataggio n. 5
+```
+
+*Ordine delle righe, tempi e numeri possono cambiare da un’esecuzione all’altra e da un computer all’altro.*
+
+</details>
 
 ## 3.3 Da `NEW` a `RUNNABLE`: `start()`
 
@@ -151,6 +216,19 @@ Varianti:
 
 > 💻 **Esempio 07** – [`07-join.java`](esempi/07-join.java): somma parallela di 50 milioni di numeri con 4 thread e uso di `join(200)`.
 
+<details>
+<summary>Output possibile dell’esempio 07</summary>
+
+```
+Somma con 4 thread: 225000000 in 30.7 ms
+Dopo join(200) il thread lento è ancora vivo? true
+Dopo join() il thread lento è ancora vivo? false
+```
+
+*Ordine delle righe, tempi e numeri possono cambiare da un’esecuzione all’altra e da un computer all’altro.*
+
+</details>
+
 **Passare dati e raccogliere risultati.** Un thread non ha parametri né valore di ritorno (`run()` è `void`). Le tecniche più semplici:
 
 - **in ingresso**, mentre il thread è ancora in `NEW`: parametri del costruttore (`Runnable` o sottoclasse di `Thread`) oppure variabili final catturate dalla lambda;
@@ -208,6 +286,22 @@ lavoratore.join();                           // aspetta che sia davvero TERMINAT
 
 > 💻 **Esempio 08** – [`08-sleep_e_interrupt.java`](esempi/08-sleep_e_interrupt.java): un thread che dorme, uno che calcola e uno che alterna lavoro e pause, tutti fermati con `interrupt()`.
 
+<details>
+<summary>Output possibile dell’esempio 08</summary>
+
+```
+dormiglione: dormo 10 secondi...
+main: invio interrupt() a tutti
+dormiglione: svegliato da un interrupt, chiudo
+calcolatore: interrotto dopo 1152178301 giri, chiudo
+lavoratore: prodotti 10 pezzi, flag = true
+main: tutti terminati
+```
+
+*Ordine delle righe, tempi e numeri possono cambiare da un’esecuzione all’altra e da un computer all’altro.*
+
+</details>
+
 ## 3.8 `TERMINATED`: la fine di `run()`
 
 Un thread arriva in `TERMINATED` quando `run()` finisce, in uno di due modi:
@@ -227,6 +321,22 @@ Un thread arriva in `TERMINATED` quando `run()` finisce, in uno di due modi:
 - oppure registra, mentre il thread è ancora in `NEW`, un gestore con `setUncaughtExceptionHandler((thread, eccezione) -> ...)`.
 
 > 💻 **Esempio 13** – [`13-eccezioni_nei_thread.java`](esempi/13-eccezioni_nei_thread.java)
+
+<details>
+<summary>Output possibile dell’esempio 13</summary>
+
+```
+difettoso: divido per zero...
+sano: lavoro 1
+GESTORE: il thread difettoso è morto per java.lang.ArithmeticException: / by zero
+sano: lavoro 2
+sano: lavoro 3
+main: continuo tranquillamente, lo stato di 'difettoso' è TERMINATED
+```
+
+*Ordine delle righe, tempi e numeri possono cambiare da un’esecuzione all’altra e da un computer all’altro.*
+
+</details>
 
 **La fine del programma.** La JVM termina quando tutti i thread non daemon sono in `TERMINATED`, non quando finisce il `main`: se il `main` termina mentre altri thread normali lavorano ancora, il programma resta in esecuzione (§ 3.2).
 
@@ -254,6 +364,19 @@ Thread.startVirtualThread(compito);                 // forma breve
 Le regole di sincronizzazione del [modulo 9](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md) valgono identiche per entrambi.
 
 > 💻 **Esempio 12** – [`12-virtual_thread.java`](esempi/12-virtual_thread.java): 2.000 platform thread e 100.000 virtual thread che dormono un secondo.
+
+<details>
+<summary>Output possibile dell’esempio 12</summary>
+
+```
+2.000 platform thread che dormono 1 s: 1268 ms
+100.000 virtual thread che dormono 1 s: 1773 ms
+Sono virtuale-1, virtuale? true
+```
+
+*Ordine delle righe, tempi e numeri possono cambiare da un’esecuzione all’altra e da un computer all’altro.*
+
+</details>
 
 ## 3.10 Riepilogo: i metodi di `Thread` e il ciclo di vita
 

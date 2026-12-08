@@ -57,6 +57,20 @@ In pratica, in Java:
 
 > 💻 **Esempio 03** – [`03-memoria_condivisa.java`](esempi/03-memoria_condivisa.java): tre thread usano una variabile locale (privata) e scrivono il risultato in un array condiviso che il `main` legge alla fine.
 
+<details>
+<summary>Output possibile dell’esempio 03</summary>
+
+```
+Thread 0: la mia variabile locale vale 5
+Thread 2: la mia variabile locale vale 15
+Thread 1: la mia variabile locale vale 10
+Il main legge la lavagna condivisa: 5, 10, 15
+```
+
+*Ordine delle righe, tempi e numeri possono cambiare da un’esecuzione all’altra e da un computer all’altro.*
+
+</details>
+
 La condivisione della memoria è il **punto di forza** dei thread (comunicano semplicemente leggendo e scrivendo gli stessi oggetti) ed è anche la loro **principale fonte di errori**: se due thread modificano lo stesso dato nello stesso momento il risultato può essere sbagliato. È l’argomento del [modulo 9](../C.02-comunicazione_e_sincronizzazione_tra_thread/01-race_condition_e_synchronized.md).
 
 ## 1.3 Processi e thread a confronto
@@ -92,6 +106,33 @@ musica            ██████              musica██████
 
 > 💻 **Esempio 01** – [`01-sequenziale_vs_concorrente.java`](esempi/01-sequenziale_vs_concorrente.java): tre download simulati, prima in sequenza e poi con un thread ciascuno. Il tempo passa da circa 4,5 s a circa 2 s.
 
+<details>
+<summary>Output possibile dell’esempio 01</summary>
+
+```
+=== Versione sequenziale ===
+  inizio foto.jpg  [main]
+  fine   foto.jpg
+  inizio video.mp4  [main]
+  fine   video.mp4
+  inizio musica.mp3  [main]
+  fine   musica.mp3
+Tempo totale: 4510 ms
+
+=== Versione concorrente (un thread per download) ===
+  inizio foto.jpg  [download-0]
+  inizio video.mp4  [download-1]
+  inizio musica.mp3  [download-2]
+  fine   foto.jpg
+  fine   musica.mp3
+  fine   video.mp4
+Tempo totale: 2002 ms
+```
+
+*Ordine delle righe, tempi e numeri possono cambiare da un’esecuzione all’altra e da un computer all’altro.*
+
+</details>
+
 ## 1.5 I costi
 
 I thread non sono gratis:
@@ -113,7 +154,38 @@ System.out.println(io.getName());            // "main"
 System.out.println(Runtime.getRuntime().availableProcessors());   // core disponibili
 ```
 
+Output possibile:
+
+```
+main
+8
+```
+
+Il secondo numero è il numero di core del computer su cui gira il programma.
+
 > 💻 **Esempio 02** – [`02-thread_della_jvm.java`](esempi/02-thread_della_jvm.java): stampa il thread corrente, il numero di core, il PID e l’elenco dei thread della JVM con stato, priorità e flag daemon.
+
+<details>
+<summary>Output possibile dell’esempio 02</summary>
+
+```
+Sto eseguendo nel thread: main (id 1)
+Processori disponibili: 2
+PID del processo JVM: 4065479
+
+Thread attivi nella JVM: 6
+NOME                         STATO           DAEMON   PRIORITÀ
+Notification Thread          RUNNABLE        true     9
+Common-Cleaner               TIMED_WAITING   true     8
+Reference Handler            RUNNABLE        true     10
+Signal Dispatcher            RUNNABLE        true     9
+Finalizer                    WAITING         true     8
+main                         RUNNABLE        false    5
+```
+
+*Ordine delle righe, tempi e numeri possono cambiare da un’esecuzione all’altra e da un computer all’altro.*
+
+</details>
 
 ## 1.7 Concorrenza e parallelismo con i thread
 

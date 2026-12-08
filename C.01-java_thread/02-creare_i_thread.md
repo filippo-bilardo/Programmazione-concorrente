@@ -41,6 +41,13 @@ public class TestCreazioneThread {
     }
 }
 ```
+
+Output possibile:
+
+```
+Il thread è in esecuzione!
+```
+
 - Il metodo `run()` contiene il codice che verrà eseguito nel nuovo thread
 - Il metodo `start()` avvia effettivamente il thread, creando un nuovo thread di esecuzione
 - **Non chiamare direttamente** il metodo `run()`, altrimenti il codice verrà eseguito nel thread corrente
@@ -72,9 +79,48 @@ a.start();                                   // avvia il thread A
 b.start();                                   // avvia il thread B
 ```
 
+Output possibile:
+
+```
+B conta 1
+B conta 2
+B conta 3
+B conta 4
+B conta 5
+A conta 1
+A conta 2
+A conta 3
+A conta 4
+A conta 5
+```
+
+Con cicli così brevi capita spesso che un thread finisca prima che l’altro cominci, e a volte parte per primo `B` anche se è stato avviato dopo `A`. Con più giri, o con una pausa dentro il ciclo, le righe dei due thread si mescolano (guarda l’output dell’esempio 04).
+
 Dopo `start()` ci sono **tre** thread che avanzano insieme: `main`, `A` e `B`. L’ordine delle righe stampate cambia da un’esecuzione all’altra: lo decide lo scheduler.
 
 > 💻 **Esempio 04** – [`04-estendere_thread.java`](esempi/04-estendere_thread.java)
+
+<details>
+<summary>Output possibile dell’esempio 04</summary>
+
+```
+main: ho avviato A e B e continuo per conto mio
+A conta 1
+B conta 1
+A conta 2
+B conta 2
+A conta 3
+B conta 3
+B conta 4
+A conta 4
+B conta 5
+A conta 5
+main: A e B hanno finito
+```
+
+*Ordine delle righe, tempi e numeri possono cambiare da un’esecuzione all’altra e da un computer all’altro.*
+
+</details>
 
 ### Vantaggi
 
@@ -111,6 +157,12 @@ public class TestCreazioneThread {
 }
 ```
 
+Output possibile:
+
+```
+Il thread è in esecuzione!
+```
+
 ### Punti chiave
 
 - L’interfaccia `Runnable` ha un solo metodo: `run()`
@@ -133,6 +185,14 @@ class Stampatore implements Runnable {
 Thread t = new Thread(new Stampatore("ciao"), "t1");   // compito + nome del thread
 t.start();
 ```
+
+Output possibile:
+
+```
+ciao [t1]
+```
+
+Tra parentesi quadre c’è il nome del thread che ha eseguito `run()`, ottenuto con `Thread.currentThread().getName()`.
 
 Dentro un `Runnable` non si può chiamare `getName()` direttamente: per sapere quale thread sta eseguendo si usa `Thread.currentThread()`.
 
@@ -185,6 +245,15 @@ public class ThreadClasseAnonima {
 }
 ```
 
+Output possibile:
+
+```
+Il thread è in esecuzione con una classe anonima!
+Sono Thread-1, una sottoclasse anonima di Thread
+```
+
+Le due righe possono comparire in ordine inverso. `Thread-1` è il nome assegnato automaticamente: i thread senza nome si chiamano `Thread-0`, `Thread-1`, … nell’ordine in cui vengono creati.
+
 ### Punti chiave
 
 - `new Runnable() { ... }` crea **un oggetto** di una classe senza nome che implementa `Runnable`; `new Thread() { ... }` crea un oggetto di una sottoclasse senza nome di `Thread`
@@ -227,6 +296,12 @@ public class ThreadLambda {
 }
 ```
 
+Output possibile:
+
+```
+Il thread è in esecuzione con lambda!
+```
+
 ### Altro Esempio
 
 ```java
@@ -241,6 +316,17 @@ Thread s = new Thread(MiaClasse::saluta);    // method reference a un metodo sta
 s.start();
 ```
 
+Output possibile:
+
+```
+giro 0
+giro 1
+giro 2
+ciao da saluta()
+```
+
+Supponendo che `saluta()` stampi `ciao da saluta()`. La riga di `saluta()` può comparire anche prima o in mezzo alle righe del `lavoratore`.
+
 Una lambda può usare le variabili locali del metodo che la contiene solo se sono **effettivamente final** (mai riassegnate). Per passare l’indice di un ciclo si copia in una variabile final:
 
 ```java
@@ -250,7 +336,38 @@ for (int i = 0; i < 3; i++) {
 }
 ```
 
+Output possibile:
+
+```
+sono il thread 1
+sono il thread 2
+sono il thread 0
+```
+
+I tre thread partono in ordine 0, 1, 2, ma l’ordine delle stampe non è garantito.
+
 > 💻 **Esempio 05** – [`05-implementare_runnable.java`](esempi/05-implementare_runnable.java): classe `Runnable`, lambda, method reference e lo stesso `Runnable` eseguito da due thread.
+
+<details>
+<summary>Output possibile dell’esempio 05</summary>
+
+```
+Ciao dal metodo saluta() [t3]
+condiviso #0 [t5]
+condiviso #1 [t5]
+Lambda, giro 0 [t2]
+Lambda, giro 1 [t2]
+Lambda, giro 2 [t2]
+condiviso #0 [t4]
+condiviso #1 [t4]
+Pippo #0 [t1]
+Pippo #1 [t1]
+Pippo #2 [t1]
+```
+
+*Ordine delle righe, tempi e numeri possono cambiare da un’esecuzione all’altra e da un computer all’altro.*
+
+</details>
 
 ### Vantaggi
 
@@ -287,6 +404,26 @@ t.start();    // GIUSTO: nuovo thread
 Inoltre un thread si può avviare **una sola volta**: un secondo `start()` lancia `IllegalThreadStateException`. Per ripetere un lavoro si crea un nuovo `Thread`.
 
 > 💻 **Esempio 06** – [`06-start_vs_run.java`](esempi/06-start_vs_run.java): con `run()` due lavori da 500 ms durano 1 s ed eseguono nel thread `main`; con `start()` durano 0,5 s.
+
+<details>
+<summary>Output possibile dell’esempio 06</summary>
+
+```
+1) Chiamo run() due volte:
+  lavoro eseguito dal thread: main
+  lavoro eseguito dal thread: main
+   durata: 1001 ms (sequenziale)
+
+2) Chiamo start() due volte:
+  lavoro eseguito dal thread: worker-A
+  lavoro eseguito dal thread: worker-B
+   durata: 501 ms (concorrente)
+
+3) Un thread non si può avviare due volte:
+   IllegalThreadStateException: un thread terminato non riparte
+```
+
+</details>
 
 ---
 
