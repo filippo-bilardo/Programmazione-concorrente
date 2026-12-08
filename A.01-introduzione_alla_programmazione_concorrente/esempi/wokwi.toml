@@ -1,9 +1,9 @@
+# Configurazione per l'estensione Wokwi di VS Code (o per Wokwi CLI).
+# Il simulatore esegue il firmware COMPILATO, non lo sketch .ino:
+# compila lo sketch per la scheda "ESP32 Dev Module" o "DOIT ESP32 DEVKIT V1"
+# (in Arduino IDE: Sketch -> Esporta binario compilato) e indica qui i file prodotti.
+
 [wokwi]
 version = 1
-firmware = "04_led_rtos.ino"
-elf = ""
-
-[[net.forward]]
-protocol = "tcp"
-port = 4000
-targetPort = 4000
+firmware = "build/esp32.esp32.esp32doit-devkit-v1/sketch.ino.bin"
+elf = "build/esp32.esp32.esp32doit-devkit-v1/sketch.ino.elf"

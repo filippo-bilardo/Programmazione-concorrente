@@ -112,26 +112,28 @@ Rubrica in `ESERCITAZIONE.md`:
 
 | Componente | Quantità | Note |
 |------------|----------|------|
-| Arduino Uno/Mega | 1 | O compatibile |
+| ESP32 DevKit V1 | 1 | Con cavo USB dati |
 | LED Rosso | 1 | 5mm standard |
 | LED Verde | 1 | 5mm standard |
 | Pulsante | 2 | Push button |
 | Resistenza 220Ω | 2 | Per LED |
-| Resistenza 10kΩ | 2 | Pull-down |
-| Breadboard | 1 | 400 punti |
+| Breadboard | 1 | 400 punti (l'ESP32 occupa tutta la larghezza: meglio due breadboard affiancate) |
 | Cavi jumper | ~10 | Maschio-maschio |
+
+I pulsanti usano il **pull-up interno** dell'ESP32 (`INPUT_PULLUP`): non servono resistenze esterne.
 
 ### Schema Collegamenti
 
 ```
-Arduino Uno
-├── Pin 2  ─→ BTN1 (con pull-down 10kΩ a GND)
-├── Pin 3  ─→ BTN2 (con pull-down 10kΩ a GND)
-├── Pin 8  ─→ LED1 rosso (+ resistenza 220Ω)
-├── Pin 9  ─→ LED2 verde (+ resistenza 220Ω)
-├── 5V     ─→ Alimentazione pulsanti
-└── GND    ─→ Massa comune
+ESP32 DevKit V1
+├── GPIO 18 ─→ BTN1 ─→ GND   (premuto = LOW)
+├── GPIO 19 ─→ BTN2 ─→ GND   (premuto = LOW)
+├── GPIO 25 ─→ LED1 rosso (+ resistenza 220Ω) ─→ GND
+├── GPIO 26 ─→ LED2 verde (+ resistenza 220Ω) ─→ GND
+└── GND     ─→ Massa comune
 ```
+
+L'ESP32 lavora a **3,3 V**: non collegare mai i GPIO ai 5 V.
 
 ---
 
@@ -142,31 +144,18 @@ Arduino Uno
 - **Download:** https://www.arduino.cc/en/software
 - **Versione:** 2.x (consigliata)
 
+### Supporto ESP32
+
+1. *File → Preferenze → URL aggiuntive per il Gestore schede*: aggiungi
+   `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
+2. *Strumenti → Scheda → Gestore schede*: installa **esp32 by Espressif Systems** (versione 3.x)
+3. Scheda: *DOIT ESP32 DEVKIT V1*
+
 ### Librerie
 
-**Approccio 3 (Interrupt):**
-```
-TimerOne by Paul Stoffregen
-```
-
-**Approccio 4 (RTOS):**
-
-Arduino Uno/Mega:
-```
-Arduino_FreeRTOS by Phillip Stevens
-```
-
-ESP32:
-```
-FreeRTOS già integrato!
-```
-
-### Installazione Librerie
-
-1. Apri Arduino IDE
-2. Menu → **Tools** → **Manage Libraries**
-3. Cerca nome libreria
-4. Click **Install**
+Nessuna libreria esterna:
+- **Approccio 3**: il timer hardware si usa con `timerBegin()`, `timerAttachInterrupt()` e `timerAlarm()`, che fanno parte del core.
+- **Approccio 4**: FreeRTOS è già integrato nel core dell'ESP32.
 
 ---
 
@@ -177,7 +166,7 @@ FreeRTOS già integrato!
 **NO hardware fisico? Usa Wokwi!**
 
 1. Vai su https://wokwi.com
-2. Nuovo progetto **Arduino Uno**
+2. Nuovo progetto **ESP32**
 3. Carica `test/diagram.json`
 4. Copia codice template
 5. Simula online!
@@ -266,27 +255,28 @@ FreeRTOS già integrato!
 
 **LED non lampeggiano**
 - Verifica polarità LED (gamba lunga = +)
-- Controlla pin corretti (8 e 9)
+- Controlla pin corretti (GPIO 25 e 26)
 - Misura tensione con multimetro
 
 **Pulsanti non funzionano**
-- Verifica resistenze pull-down
-- Controlla collegamenti
-- Prova INPUT_PULLUP (pulsante a GND)
+- Il pulsante deve collegare il GPIO a GND
+- Verifica `pinMode(..., INPUT_PULLUP)` e che il codice consideri premuto = `LOW`
+- Non usare i GPIO 34-39 (solo ingressi, senza pull-up)
 
 **Valori instabili (bounce)**
 - Aggiungi condensatore 0.1µF
 - Aumenta DEBOUNCE_DELAY
 - Usa pulsanti di qualità migliore
 
-**Approccio 3: TimerOne non compila**
-- Installa libreria TimerOne
-- Su ESP32, usa timer nativo
+**Approccio 3: `timerBegin()` non compila**
+- Il codice usa l'API del core Arduino-ESP32 3.x: aggiorna il core
 
-**Approccio 4: Out of memory**
-- Riduci STACK_SIZE
-- Limita numero task (Arduino Uno)
-- Passa a ESP32 (520KB RAM)
+**Approccio 4: la scheda si riavvia**
+- Stack troppo piccolo: sull'ESP32 la dimensione è in byte, usa almeno 2048 (4096 per i task con `Serial`)
+- `taskENTER_CRITICAL()` vuole l'indirizzo di un `portMUX_TYPE`
+
+**Il caricamento non parte**
+- Tieni premuto il pulsante **BOOT** della scheda finché compare *Connecting…*
 
 ---
 
@@ -294,7 +284,7 @@ FreeRTOS già integrato!
 
 ### Documentazione Ufficiale
 - Arduino Reference: https://www.arduino.cc/reference/en/
-- TimerOne Library: https://playground.arduino.cc/Code/Timer1/
+- Timer dell'ESP32: https://docs.espressif.com/projects/arduino-esp32/en/latest/api/timer.html
 - FreeRTOS: https://www.freertos.org/
 
 ### Tutorial

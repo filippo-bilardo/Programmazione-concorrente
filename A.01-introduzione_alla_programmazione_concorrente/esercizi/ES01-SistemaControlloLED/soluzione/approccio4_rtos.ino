@@ -6,30 +6,18 @@
  * 
  * Implementazione completa con task FreeRTOS
  * 
- * NOTA: Questo codice è per ESP32 (FreeRTOS nativo).
- * Per Arduino Uno, usare Arduino_FreeRTOS.h
+ * Scheda: ESP32 DevKit V1 (core Arduino-ESP32 3.x)
+ * BTN1 GPIO 18, BTN2 GPIO 19 (verso GND, INPUT_PULLUP: premuto = LOW)
+ * LED1 GPIO 25, LED2 GPIO 26
+ * 
+ * FreeRTOS è integrato nel core: non servono librerie né #include.
  */
 
-#include <Arduino.h>
-
-// Per ESP32 (FreeRTOS nativo)
-#include <freertos/FreeRTOS.h>
-#include <freertos/task.h>
-
-// Per Arduino Uno:
-// #include <Arduino_FreeRTOS.h>
-
-// ========== PIN (ESP32) ==========
-const int BTN1_PIN = 15;
-const int BTN2_PIN = 4;
-const int LED1_PIN = 2;
-const int LED2_PIN = 16;
-
-// Per Arduino Uno:
-// const int BTN1_PIN = 2;
-// const int BTN2_PIN = 3;
-// const int LED1_PIN = 8;
-// const int LED2_PIN = 9;
+// ========== PIN ==========
+const int BTN1_PIN = 18;
+const int BTN2_PIN = 19;
+const int LED1_PIN = 25;
+const int LED2_PIN = 26;
 
 // ========== COSTANTI ==========
 const TickType_t BLINK_PERIOD = pdMS_TO_TICKS(100);
@@ -42,10 +30,9 @@ const UBaseType_t BTN2_PRIORITY = 2;
 const UBaseType_t STATS_PRIORITY = 1;
 
 // ========== STACK SIZE ==========
-#define STACK_SIZE 2048  // ESP32: parole da 4 byte = 8KB
-
-// Arduino Uno:
-// #define STACK_SIZE 128  // parole da 2 byte = 256 bytes
+// Nel FreeRTOS dell'ESP32 la dimensione dello stack è in BYTE
+#define STACK_SIZE 2048        // task dei pulsanti
+#define STATS_STACK_SIZE 4096  // il task delle statistiche usa Serial
 
 // ========== HANDLE TASK ==========
 TaskHandle_t taskBtn1Handle = NULL;
@@ -53,6 +40,8 @@ TaskHandle_t taskBtn2Handle = NULL;
 TaskHandle_t taskStatsHandle = NULL;
 
 // ========== STATISTICHE ==========
+// Spinlock per le sezioni critiche (sull'ESP32 taskENTER_CRITICAL lo richiede)
+portMUX_TYPE statsMux = portMUX_INITIALIZER_UNLOCKED;
 volatile unsigned long btn1_pressCount = 0;
 volatile unsigned long btn2_pressCount = 0;
 
@@ -101,7 +90,7 @@ void setup() {
   BaseType_t result3 = xTaskCreate(
     TaskStats,
     "Stats",
-    STACK_SIZE,
+    STATS_STACK_SIZE,
     NULL,
     STATS_PRIORITY,
     &taskStatsHandle
@@ -115,8 +104,7 @@ void setup() {
   
   Serial.println("\nScheduler FreeRTOS attivo!\n");
   
-  // Su ESP32, scheduler è già attivo
-  // Su Arduino Uno, chiamare: vTaskStartScheduler();
+  // Sull'ESP32 lo scheduler è già attivo: niente vTaskStartScheduler()
 }
 
 // ========== TASK BUTTON 1 ==========
@@ -124,7 +112,7 @@ void TaskButton1(void *pvParameters) {
   (void) pvParameters;
   
   // Setup pin (ogni task configura i propri)
-  pinMode(BTN1_PIN, INPUT);
+  pinMode(BTN1_PIN, INPUT_PULLUP);
   pinMode(LED1_PIN, OUTPUT);
   
   bool led_state = LOW;
@@ -133,15 +121,15 @@ void TaskButton1(void *pvParameters) {
   
   // Loop infinito task
   for(;;) {
-    if (digitalRead(BTN1_PIN) == HIGH) {
+    if (digitalRead(BTN1_PIN) == LOW) {   // premuto
       // Pulsante premuto: lampeggia
       led_state = !led_state;
       digitalWrite(LED1_PIN, led_state);
       
       // Incrementa contatore (accesso atomico)
-      taskENTER_CRITICAL();
+      taskENTER_CRITICAL(&statsMux);
       btn1_pressCount++;
-      taskEXIT_CRITICAL();
+      taskEXIT_CRITICAL(&statsMux);
       
       vTaskDelay(BLINK_PERIOD);  // Delay NON bloccante
     } else {
@@ -157,7 +145,7 @@ void TaskButton1(void *pvParameters) {
 void TaskButton2(void *pvParameters) {
   (void) pvParameters;
   
-  pinMode(BTN2_PIN, INPUT);
+  pinMode(BTN2_PIN, INPUT_PULLUP);
   pinMode(LED2_PIN, OUTPUT);
   
   bool led_state = LOW;
@@ -165,13 +153,13 @@ void TaskButton2(void *pvParameters) {
   Serial.println("[TaskBtn2] Avviato");
   
   for(;;) {
-    if (digitalRead(BTN2_PIN) == HIGH) {
+    if (digitalRead(BTN2_PIN) == LOW) {   // premuto
       led_state = !led_state;
       digitalWrite(LED2_PIN, led_state);
       
-      taskENTER_CRITICAL();
+      taskENTER_CRITICAL(&statsMux);
       btn2_pressCount++;
-      taskEXIT_CRITICAL();
+      taskEXIT_CRITICAL(&statsMux);
       
       vTaskDelay(BLINK_PERIOD);
     } else {
@@ -200,26 +188,26 @@ void TaskStats(void *pvParameters) {
     // Stack libero per task
     Serial.print("Stack BTN1 libero: ");
     Serial.print(uxTaskGetStackHighWaterMark(taskBtn1Handle));
-    Serial.println(" parole");
+    Serial.println(" byte");
     
     Serial.print("Stack BTN2 libero: ");
     Serial.print(uxTaskGetStackHighWaterMark(taskBtn2Handle));
-    Serial.println(" parole");
+    Serial.println(" byte");
     
     Serial.print("Stack Stats libero: ");
     Serial.print(uxTaskGetStackHighWaterMark(taskStatsHandle));
-    Serial.println(" parole");
+    Serial.println(" byte");
     
-    // Heap libero (ESP32)
+    // Heap libero
     Serial.print("Free Heap: ");
-    Serial.print(xPortGetFreeHeapSize());
+    Serial.print(ESP.getFreeHeap());
     Serial.println(" bytes");
     
     // Contatori pulsanti (accesso atomico)
-    taskENTER_CRITICAL();
+    taskENTER_CRITICAL(&statsMux);
     unsigned long count1 = btn1_pressCount;
     unsigned long count2 = btn2_pressCount;
-    taskEXIT_CRITICAL();
+    taskEXIT_CRITICAL(&statsMux);
     
     Serial.print("BTN1 premuto: ");
     Serial.print(count1);
@@ -237,13 +225,9 @@ void TaskStats(void *pvParameters) {
 
 // ========== LOOP ==========
 void loop() {
-  // Su ESP32: loop() è un task normale (priorità 1)
-  // Esegue in background
-  
-  // Su Arduino Uno: loop() NON viene chiamato
-  // (scheduler ha controllo totale)
-  
-  vTaskDelay(pdMS_TO_TICKS(1000));
+  // Sull'ESP32 loop() è un task normale ("loopTask", priorità 1).
+  // Non ha nulla da fare: lo eliminiamo per liberare la sua memoria.
+  vTaskDelete(NULL);
 }
 
 /**
@@ -257,15 +241,13 @@ void loop() {
  *     - Time slicing (se priorità uguali, round-robin)
  * 
  * D2: Differenza tra vTaskDelay() e delay()?
- * R2: delay(100):
- *     - Busy-wait, CPU occupata
- *     - Blocca tutto il programma
- *     - Altri task NON possono eseguire
- *     
- *     vTaskDelay(pdMS_TO_TICKS(100)):
- *     - Task entra in stato BLOCKED
- *     - Scheduler passa ad altro task READY
- *     - CPU libera per altri task o IDLE (sleep)
+ * R2: Sull'ESP32 delay(ms) chiama vTaskDelay(): in entrambi i casi
+ *     - il task entra in stato BLOCKED
+ *     - lo scheduler passa a un altro task READY
+ *     - la CPU è libera per altri task o per il task IDLE
+ *     vTaskDelay(pdMS_TO_TICKS(100)) rende esplicito che l'attesa è gestita
+ *     dallo scheduler e funziona su ogni FreeRTOS. Su schede senza RTOS
+ *     (Arduino Uno) delay() è invece un'attesa attiva che occupa la CPU.
  * 
  * D3: Cosa succede se stack troppo piccolo?
  * R3: STACK OVERFLOW → crash!
@@ -279,10 +261,10 @@ void loop() {
  *     - Margine sicurezza: almeno 20% stack libero
  *     - Evita variabili locali grandi (usa heap)
  * 
- * D4: Perché taskENTER_CRITICAL() / taskEXIT_CRITICAL()?
+ * D4: Perché taskENTER_CRITICAL(&statsMux) / taskEXIT_CRITICAL(&statsMux)?
  * R4: Crea sezione critica dove:
- *     - Scheduler disabilitato (no context switch)
- *     - Interrupt disabilitati (su alcuni port)
+ *     - sul core corrente interrupt e context switch sono disabilitati
+ *     - lo spinlock statsMux impedisce all'altro core di entrare
  *     
  *     Serve per accesso ATOMICO a variabili condivise.
  *     Esempio: btn1_pressCount++ NON è atomico (3 operazioni assembly):

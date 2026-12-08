@@ -9,33 +9,37 @@
  * Usare Timer interrupt per gestire lampeggio LED.
  * 
  * SPECIFICHE:
- * - External interrupt su pin 2 e 3 (BTN1, BTN2)
+ * - External interrupt sui GPIO 18 e 19 (BTN1, BTN2)
  * - Timer interrupt ogni 100ms per lampeggio
  * - Variabili condivise dichiarate volatile
  * - ISR veloci e non bloccanti
  * 
- * LIBRERIA RICHIESTA:
- * - TimerOne (installare da Library Manager)
+ * SCHEDA: ESP32 DevKit V1 (core Arduino-ESP32 3.x)
+ * BTN1 GPIO 18, BTN2 GPIO 19 (verso GND), LED1 GPIO 25, LED2 GPIO 26
+ * Nessuna libreria: il timer hardware si usa con timerBegin(),
+ * timerAttachInterrupt() e timerAlarm(), che fanno parte del core.
  * 
  * VANTAGGI ATTESI:
  * - Risposta immediata ai pulsanti (interrupt)
  * - Timing preciso lampeggio (hardware timer)
- * - CPU può dormire o fare altro lavoro
+ * - loop() libero per altro lavoro
  * 
  * TEMPO STIMATO: 60 minuti
  * ============================================================================
  */
 
-#include <TimerOne.h>  // Timer1 library
-
 // ========== DEFINIZIONE PIN ==========
-const int BTN1_PIN = 2;   // Pin con interrupt (INT0)
-const int BTN2_PIN = 3;   // Pin con interrupt (INT1)
-const int LED1_PIN = 8;
-const int LED2_PIN = 9;
+const int BTN1_PIN = 18;  // Pulsante 1 (verso GND, INPUT_PULLUP)
+const int BTN2_PIN = 19;  // Pulsante 2 (verso GND, INPUT_PULLUP)
+const int LED1_PIN = 25;  // LED rosso
+const int LED2_PIN = 26;  // LED verde
 
 // ========== COSTANTI ==========
 const unsigned long TIMER_PERIOD_US = 100000;  // 100ms in microsecondi
+
+// ========== TIMER E SEZIONE CRITICA ==========
+hw_timer_t *timer = NULL;                         // timer hardware dell'ESP32
+portMUX_TYPE mux = portMUX_INITIALIZER_UNLOCKED;  // protegge i dati condivisi
 
 // ========== VARIABILI INTERRUPT (VOLATILE!) ==========
 // TODO 1: Dichiara variabili condivise tra ISR e main loop
@@ -59,14 +63,14 @@ volatile unsigned long led2_toggles = 0;
 volatile unsigned long timer_isr_count = 0;
 
 void setup() {
-  Serial.begin(9600);
+  Serial.begin(115200);
   Serial.println("=== ES01 - Approccio 3: Interrupt Hardware ===");
   Serial.println("Timer interrupt + External interrupt");
   Serial.println();
   
   // Configura pin
-  pinMode(BTN1_PIN, INPUT);
-  pinMode(BTN2_PIN, INPUT);
+  pinMode(BTN1_PIN, INPUT_PULLUP);  // premuto = LOW
+  pinMode(BTN2_PIN, INPUT_PULLUP);
   pinMode(LED1_PIN, OUTPUT);
   pinMode(LED2_PIN, OUTPUT);
   
@@ -87,10 +91,11 @@ void setup() {
   
   
   // ========== CONFIGURA TIMER INTERRUPT ==========
-  // TODO 3: Inizializza Timer1
+  // TODO 3: Configura il timer hardware
   // SUGGERIMENTO:
-  // Timer1.initialize(TIMER_PERIOD_US);
-  // Timer1.attachInterrupt(timerISR);
+  // timer = timerBegin(1000000);              // contatore a 1 MHz (1 tick = 1 µs)
+  // timerAttachInterrupt(timer, &timerISR);   // ISR da chiamare
+  // timerAlarm(timer, TIMER_PERIOD_US, true, 0);  // ogni 100 ms, per sempre
   
   /* SCRIVI IL TUO CODICE QUI */
   
@@ -107,13 +112,14 @@ void setup() {
 // - NO delay()
 // - NO Serial.print() (troppo lento)
 // - Solo operazioni essenziali
+// - Sull'ESP32 la ISR va dichiarata con ARDUINO_ISR_ATTR (la mette in IRAM)
 //
 // COSA FARE:
-// - Leggi stato BTN1
+// - Leggi stato BTN1 (premuto = LOW)
 // - Aggiorna btn1_active
 
 /* SCRIVI IL TUO CODICE QUI */
-void btn1ISR() {
+void ARDUINO_ISR_ATTR btn1ISR() {
   
   
   
@@ -123,7 +129,7 @@ void btn1ISR() {
 // TODO 5: Implementa ISR per BTN2 (analogo a BTN1)
 
 /* SCRIVI IL TUO CODICE QUI */
-void btn2ISR() {
+void ARDUINO_ISR_ATTR btn2ISR() {
   
   
   
@@ -136,9 +142,11 @@ void btn2ISR() {
 // - Altrimenti: spegni LED1
 // - Stesso per btn2/LED2
 // - Incrementa timer_isr_count
+// - Racchiudi il tutto tra portENTER_CRITICAL_ISR(&mux) e
+//   portEXIT_CRITICAL_ISR(&mux)
 
 /* SCRIVI IL TUO CODICE QUI */
-void timerISR() {
+void ARDUINO_ISR_ATTR timerISR() {
   timer_isr_count++;
   
   // Gestione LED1
@@ -174,12 +182,12 @@ void loop() {
   // if (currentMillis - lastStatsTime >= 10000) {
   //   lastStatsTime = currentMillis;
   //
-  //   // Copia atomica variabili volatile
-  //   noInterrupts();  // Disabilita interrupt
+  //   // Copia coerente delle variabili condivise
+  //   portENTER_CRITICAL(&mux);   // entra nella sezione critica
   //   unsigned long isr_copy = timer_isr_count;
   //   unsigned long led1_copy = led1_toggles;
   //   unsigned long led2_copy = led2_toggles;
-  //   interrupts();    // Riabilita interrupt
+  //   portEXIT_CRITICAL(&mux);    // esce dalla sezione critica
   //
   //   // Stampa
   //   Serial.println("\n=== STATISTICHE (10s) ===");
@@ -225,13 +233,14 @@ void loop() {
  * D1: Perché serve la keyword 'volatile' per variabili condivise?
  * R1: ___________________________________________________________________
  * 
- * D2: Cosa fa attachInterrupt(digitalPinToInterrupt(2), btn1ISR, CHANGE)?
+ * D2: Cosa fa attachInterrupt(digitalPinToInterrupt(18), btn1ISR, CHANGE)?
  * R2: ___________________________________________________________________
  * 
  * D3: Quali operazioni NON si possono fare in ISR?
  * R3: ___________________________________________________________________
  * 
- * D4: Perché usiamo noInterrupts()/interrupts() per leggere statistiche?
+ * D4: Perché usiamo portENTER_CRITICAL()/portEXIT_CRITICAL() per leggere
+ *     le statistiche?
  * R4: ___________________________________________________________________
  * 
  * D5: Che differenza c'è tra CHANGE, RISING, FALLING in attachInterrupt?
@@ -263,26 +272,15 @@ void loop() {
  * Aggiungi condensatore 0.1µF tra pin pulsante e GND.
  * Questo filtra rumore elettrico riducendo bounce.
  * 
- * BONUS 2: Sleep Mode
- * Metti CPU in sleep tra interrupt per risparmio energetico:
- * 
- * #include <avr/sleep.h>
- * 
- * void loop() {
- *   // Statistiche...
- *   
- *   // Sleep mode
- *   set_sleep_mode(SLEEP_MODE_IDLE);
- *   sleep_enable();
- *   sleep_mode();  // CPU dorme, interrupt la svegliano
- *   sleep_disable();
- * }
+ * BONUS 2: Lavoro pesante nel loop()
+ * Aggiungi nel loop() un calcolo lungo (per esempio un ciclo da 1 milione
+ * di iterazioni) e verifica che il lampeggio resti regolare.
  * 
  * BONUS 3: Misura ISR Execution Time
  * Aggiungi pin debug che vai HIGH all'inizio ISR, LOW alla fine.
  * Misura con oscilloscopio:
  * 
- * void timerISR() {
+ * void ARDUINO_ISR_ATTR timerISR() {
  *   digitalWrite(DEBUG_PIN, HIGH);  // Start
  *   
  *   // ... codice ISR ...
@@ -309,37 +307,37 @@ void loop() {
  * 
  * Risultato: main loop legge valore STALE (non aggiornato)!
  * 
- * ATOMIC ACCESS:
+ * ACCESSO CONDIVISO:
  * 
- * Lettura/scrittura variabili multi-byte da ISR e main loop può causare
- * RACE CONDITION se interrotta a metà.
+ * L'ESP32 legge e scrive le variabili a 32 bit in un'unica istruzione, ma
+ * le operazioni come "x++" (leggi, somma, scrivi) o la copia di PIÙ
+ * variabili non sono atomiche. Se la ISR interviene a metà, il loop()
+ * vede dati incoerenti (per esempio isr_copy e led1_copy di istanti diversi).
  * 
- * Esempio problema:
- * Main loop sta leggendo led1_toggles (32-bit):
- *   1. Legge byte 0
- *   2. [INTERRUPT! ISR modifica led1_toggles]
- *   3. Legge byte 1,2,3
- * Risultato: valore corrotto!
+ * Soluzione: sezione critica con uno spinlock (portMUX)
  * 
- * Soluzione: noInterrupts()/interrupts()
+ * portENTER_CRITICAL(&mux);          // nel loop()
+ * unsigned long copy = led1_toggles;
+ * portEXIT_CRITICAL(&mux);
  * 
- * noInterrupts();
- * unsigned long copy = led1_toggles;  // Copia atomica
- * interrupts();
+ * portENTER_CRITICAL_ISR(&mux);      // nella ISR
+ * led1_toggles++;
+ * portEXIT_CRITICAL_ISR(&mux);
  * 
- * TIMER DISPONIBILI (Arduino Uno):
+ * Sull'ESP32 si preferisce portMUX a noInterrupts(): i core sono due e
+ * disabilitare gli interrupt su un core non ferma l'altro.
  * 
- * - Timer0: 8-bit, usato da millis()/delay() → NON TOCCARE!
- * - Timer1: 16-bit, libero → usato qui
- * - Timer2: 8-bit, libero
+ * TIMER DISPONIBILI (ESP32):
  * 
- * INTERRUPT PRIORITIES (ATmega328P):
+ * - 4 timer hardware a 64 bit con divisore programmabile
+ * - timerBegin(frequenza) ne assegna uno libero
+ * - millis() e delay() NON li usano: sono tutti disponibili
  * 
- * Pin 2 (INT0): Priorità 1 (massima)
- * Pin 3 (INT1): Priorità 2
- * Timer1:       Priorità più bassa
+ * INTERRUPT SUI PIN (ESP32):
  * 
- * Se due interrupt simultanei, INT0 esegue per primo.
+ * Qualunque GPIO può generare un interrupt con attachInterrupt().
+ * I GPIO 34-39 sono solo ingressi e senza pull-up interno: per i
+ * pulsanti con INPUT_PULLUP usa altri pin (qui 18 e 19).
  * 
  * ============================================================================
  */

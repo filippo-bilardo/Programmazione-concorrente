@@ -28,38 +28,30 @@ Sviluppare un sistema di controllo LED utilizzando **4 approcci diversi** per co
 ## 🔧 Hardware Necessario
 
 ### Componenti
-- 1x Arduino Uno/Nano/Mega (o ESP32 per approccio 4)
-- 2x LED (1 rosso, 1 verde)
-- 2x Resistenze 220Ω (per LED)
-- 2x Pulsanti (normalmente aperti)
-- 2x Resistenze 10kΩ (pull-down per pulsanti)
-- 1x Breadboard
-- Cavi jumper
+- 1 scheda **ESP32 DevKit V1** (o il simulatore Wokwi, vedi [WOKWI.md](WOKWI.md))
+- 2 LED (1 rosso, 1 verde)
+- 2 resistenze da 220 Ω (per i LED)
+- 2 pulsanti (normalmente aperti)
+- 1 breadboard e cavi
+
+I pulsanti non hanno bisogno di resistenze esterne: si usa la resistenza di **pull-up interna** dell’ESP32 con `pinMode(pin, INPUT_PULLUP)`.
 
 ### Schema Collegamenti
 
 ```
-Arduino          Componenti
+ESP32 DevKit V1   Componenti
 ───────────────────────────────────────────────
-Pin 8    ───[220Ω]───►|─── GND  (LED1 Rosso)
-Pin 9    ───[220Ω]───►|─── GND  (LED2 Verde)
+GPIO 25  ───[220Ω]───>|─── GND  (LED1 rosso)
+GPIO 26  ───[220Ω]───>|─── GND  (LED2 verde)
 
-Pin 2    ───┬─── BTN1 ─── +5V   (Pulsante 1)
-            │
-         [10kΩ]
-            │
-           GND
-
-Pin 3    ───┬─── BTN2 ─── +5V   (Pulsante 2)
-            │
-         [10kΩ]
-            │
-           GND
+GPIO 18  ─── BTN1 ─── GND       (pulsante 1)
+GPIO 19  ─── BTN2 ─── GND       (pulsante 2)
 ```
 
-**Nota:** 
-- Resistenze 10kΩ = pull-down (pulsante premuto = HIGH)
-- Pin 2 e 3 supportano interrupt hardware (Arduino Uno)
+**Nota:**
+- Con `INPUT_PULLUP` il pin legge `HIGH` a riposo e `LOW` quando il pulsante è **premuto**.
+- Sull’ESP32 qualunque GPIO può generare un interrupt: i GPIO 18 e 19 vanno bene anche per l’approccio 3.
+- L’ESP32 lavora a **3,3 V**: non collegare mai i pin ai 5 V.
 
 ---
 
@@ -149,9 +141,9 @@ int led2_state = LOW;
 void loop() {
   unsigned long currentMillis = millis();
   
-  // Leggi pulsanti (sempre!)
-  btn1_pressed = digitalRead(BTN1_PIN) == HIGH;
-  btn2_pressed = digitalRead(BTN2_PIN) == HIGH;
+  // Leggi pulsanti (sempre!). Con INPUT_PULLUP premuto = LOW
+  btn1_pressed = digitalRead(BTN1_PIN) == LOW;
+  btn2_pressed = digitalRead(BTN2_PIN) == LOW;
   
   // Gestione LED1 (se BTN1 premuto)
   if (btn1_pressed) {
@@ -184,12 +176,12 @@ Implementare debouncing software (50ms) per evitare falsi trigger.
 ## 🚀 Approccio 3: Interrupt Hardware
 
 ### Obiettivo
-Usare **interrupt su pin 2 e 3** per rilevare pressione pulsanti, con timer per lampeggio LED.
+Usare **interrupt sui GPIO 18 e 19** per rilevare la pressione dei pulsanti e un **timer hardware** dell’ESP32 per il lampeggio dei LED.
 
 ### Concetti Chiave
 - Interrupt External (attachInterrupt)
-- Timer interrupt (TimerOne library)
-- ISR (Interrupt Service Routine)
+- Timer interrupt (`timerBegin`, `timerAlarm` del core ESP32)
+- ISR (Interrupt Service Routine) con `ARDUINO_ISR_ATTR`
 - Variabili volatile
 
 ### Specifiche Tecniche
@@ -199,18 +191,20 @@ volatile bool btn2_active = false;
 volatile int led1_state = LOW;
 volatile int led2_state = LOW;
 
-// ISR per BTN1
-void btn1ISR() {
-  btn1_active = digitalRead(BTN1_PIN);
+hw_timer_t *timer = NULL;
+
+// ISR per BTN1 (premuto = LOW)
+void ARDUINO_ISR_ATTR btn1ISR() {
+  btn1_active = (digitalRead(BTN1_PIN) == LOW);
 }
 
 // ISR per BTN2
-void btn2ISR() {
-  btn2_active = digitalRead(BTN2_PIN);
+void ARDUINO_ISR_ATTR btn2ISR() {
+  btn2_active = (digitalRead(BTN2_PIN) == LOW);
 }
 
 // ISR Timer (chiamata ogni 100ms)
-void timerISR() {
+void ARDUINO_ISR_ATTR timerISR() {
   if (btn1_active) {
     led1_state = !led1_state;
     digitalWrite(LED1_PIN, led1_state);
@@ -227,18 +221,21 @@ void timerISR() {
 }
 
 void setup() {
-  attachInterrupt(digitalPinToInterrupt(2), btn1ISR, CHANGE);
-  attachInterrupt(digitalPinToInterrupt(3), btn2ISR, CHANGE);
-  
-  Timer1.initialize(100000);  // 100ms
-  Timer1.attachInterrupt(timerISR);
+  pinMode(BTN1_PIN, INPUT_PULLUP);
+  pinMode(BTN2_PIN, INPUT_PULLUP);
+  attachInterrupt(digitalPinToInterrupt(BTN1_PIN), btn1ISR, CHANGE);
+  attachInterrupt(digitalPinToInterrupt(BTN2_PIN), btn2ISR, CHANGE);
+
+  timer = timerBegin(1000000);              // 1 MHz: 1 tick = 1 µs
+  timerAttachInterrupt(timer, &timerISR);
+  timerAlarm(timer, 100000, true, 0);       // ogni 100 ms, per sempre
 }
 ```
 
 ### Vantaggi Attesi
 - ✅ Risposta immediata ai pulsanti (interrupt)
 - ✅ Timing preciso lampeggio (timer hardware)
-- ✅ CPU può fare altro (o dormire)
+- ✅ Il `loop()` resta libero per altro lavoro
 
 ### Tempo Stimato
 **60 minuti**
@@ -264,12 +261,12 @@ Creare **3 task separati**: TaskButton1, TaskButton2, TaskStats.
 // Task per gestione LED1
 void TaskButton1(void *pvParameters) {
   pinMode(LED1_PIN, OUTPUT);
-  pinMode(BTN1_PIN, INPUT);
+  pinMode(BTN1_PIN, INPUT_PULLUP);
   
   bool led_state = LOW;
   
   for(;;) {
-    if (digitalRead(BTN1_PIN) == HIGH) {
+    if (digitalRead(BTN1_PIN) == LOW) {   // premuto
       // Pulsante premuto: lampeggia
       led_state = !led_state;
       digitalWrite(LED1_PIN, led_state);
@@ -291,15 +288,17 @@ void TaskButton2(void *pvParameters) {
 void TaskStats(void *pvParameters) {
   for(;;) {
     Serial.print("Free heap: ");
-    Serial.println(xPortGetFreeHeapSize());
+    Serial.println(ESP.getFreeHeap());
     vTaskDelay(pdMS_TO_TICKS(5000));
   }
 }
 
 void setup() {
-  xTaskCreate(TaskButton1, "BTN1", 128, NULL, 2, NULL);
-  xTaskCreate(TaskButton2, "BTN2", 128, NULL, 2, NULL);
-  xTaskCreate(TaskStats, "Stats", 256, NULL, 1, NULL);
+  Serial.begin(115200);
+  // Sull'ESP32 lo stack si indica in byte; lo scheduler è già avviato
+  xTaskCreate(TaskButton1, "BTN1", 2048, NULL, 2, NULL);
+  xTaskCreate(TaskButton2, "BTN2", 2048, NULL, 2, NULL);
+  xTaskCreate(TaskStats, "Stats", 4096, NULL, 1, NULL);
 }
 ```
 
@@ -325,7 +324,7 @@ Usare Binary Semaphore per sincronizzare LED (quando BTN1+BTN2 premuti insieme, 
 | Lampeggio Simult. | ❌ NO       | ✅ SI     | ✅ SI     | ✅ SI     |
 | Complessità       | ★☆☆         | ★★☆       | ★★★       | ★★★★      |
 | Linee Codice      | ~40         | ~80       | ~100      | ~120      |
-| RAM Usage         | Minima      | Minima    | Minima    | Alta      |
+| RAM Usage         | Minima      | Minima    | Minima    | Uno stack per task |
 | Debouncing        | Difficile   | Facile    | Medio     | Facile    |
 | Scalabilità       | Pessima     | Buona     | Media     | Ottima    |
 
@@ -373,7 +372,7 @@ Usare Binary Semaphore per sincronizzare LED (quando BTN1+BTN2 premuti insieme, 
 
 ### Approccio 3 - Interrupt
 7. Perché serve la keyword `volatile` per variabili condivise?
-8. Cosa fa `attachInterrupt(digitalPinToInterrupt(2), ...)`?
+8. Cosa fa `attachInterrupt(digitalPinToInterrupt(18), ...)`?
 9. Quali operazioni NON si possono fare in ISR?
 
 ### Approccio 4 - RTOS
@@ -407,7 +406,7 @@ void loop() {
 ### Test su Wokwi
 
 1. Vai su https://wokwi.com
-2. Nuovo progetto Arduino Uno (approcci 1-3) o ESP32 (approccio 4)
+2. Nuovo progetto **ESP32** (per tutti e quattro gli approcci)
 3. Carica `diagram.json` da cartella `test/`
 4. Copia codice e simula
 5. Premi pulsanti virtuali e osserva LED
@@ -435,7 +434,8 @@ Serial.println(led1_state);
 - [attachInterrupt()](https://www.arduino.cc/reference/en/language/functions/external-interrupts/attachinterrupt/)
 
 ### Librerie Usate
-- **TimerOne:** https://github.com/PaulStoffregen/TimerOne
+Nessuna libreria esterna: timer hardware e FreeRTOS fanno parte del core dell’ESP32.
+- **Timer dell’ESP32:** https://docs.espressif.com/projects/arduino-esp32/en/latest/api/timer.html
 - **FreeRTOS:** https://www.freertos.org/
 
 ### Tutorial Consigliati
@@ -455,7 +455,7 @@ Serial.println(led1_state);
 ### Livello Avanzato
 4. **LCD Display:** Mostra stato pulsanti su display 16x2
 5. **Modalità:** Pulsante 1+2 insieme cambia modalità (sempre ON, sempre OFF, lampeggio)
-6. **EEPROM:** Salva stato in EEPROM, ripristina dopo reset
+6. **Memoria non volatile:** salva lo stato con la libreria `Preferences` e ripristinalo dopo il reset
 
 ### Livello Expert
 7. **Comunicazione Seriale:** Controllo LED via comandi seriali ("LED1_ON", "LED2_BLINK")
@@ -509,14 +509,14 @@ Cognome_Nome_ES01/
 **Q: I pulsanti danno letture instabili (bounce).**  
 A: Implementa debouncing software (delay 50ms o state machine) o hardware (condensatore 0.1µF).
 
-**Q: Approccio 4 non compila su Arduino Uno.**  
-A: Installa libreria "FreeRTOS" da Library Manager. Su ESP32 è già integrato.
+**Q: Il pulsante legge sempre HIGH, anche quando lo premo.**  
+A: Controlla che il pulsante sia collegato tra il GPIO e **GND** e che il pin sia configurato con `INPUT_PULLUP`.
 
-**Q: Timer1 conflict con altre librerie.**  
-A: Usa Timer2 (MsTimer2 library) o cambia libreria conflittuale.
+**Q: `timerBegin()` non compila o vuole più parametri.**  
+A: Stai usando il core Arduino-ESP32 2.x. Aggiorna il core alla versione 3.x dal Gestore schede.
 
-**Q: RTOS crash con Arduino Uno.**  
-A: Riduci STACK_SIZE o usa ESP32 (più RAM).
+**Q: Con l’approccio 4 la scheda si riavvia di continuo.**  
+A: Probabilmente lo stack di un task è troppo piccolo: sull’ESP32 si indica in byte, usa almeno 2048 (4096 per i task che usano `Serial`).
 
 ### Contatti Docente
 

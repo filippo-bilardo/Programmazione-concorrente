@@ -2,20 +2,20 @@
 
 Questa cartella contiene quattro esempi progressivi che dimostrano diversi paradigmi di programmazione per il lampeggio simultaneo di 3 LED.
 
-> 📖 La teoria di ogni esempio è spiegata nella [guida del corso](../README.md):
+> 📖 Ogni esempio si trova nella cartella `esempi/` del modulo che ne spiega la teoria:
 >
-> | Esempio | Capitolo |
+> | Esempio | Modulo e capitolo |
 > | --- | --- |
-> | `01_led_sequenziale.ino` | [3 – La concorrenza nei sistemi embedded](../03-concorrenza-nei-sistemi-embedded.md) |
-> | `02_led_polling.ino` | [4 – Super-loop e polling](../04-polling-e-super-loop.md) |
-> | `03_led_interrupt.ino`, `03_led_interrupt_essenziale.ino`, `03_interrupt_task_separati.ino` | [5 – Interrupt](../05-interrupt.md) |
-> | `04_led_rtos.ino` | [7 – Introduzione agli RTOS](../07-rtos-freertos.md) |
+> | [`01_led_sequenziale.ino`](01_led_sequenziale.ino) | [A.01](../README.md) – [capitolo 3: la concorrenza nei sistemi embedded](../03-concorrenza-nei-sistemi-embedded.md) |
+> | [`01_led_polling.ino`](../../A.02-polling_e_super_loop/esempi/01_led_polling.ino) | [A.02](../../A.02-polling_e_super_loop/README.md) – [capitolo 4: super-loop e polling](../../A.02-polling_e_super_loop/01-polling-e-super-loop.md) |
+> | [`02_led_interrupt.ino`](../../A.03-interrupt/esempi/02_led_interrupt.ino), [`01_led_interrupt_essenziale.ino`](../../A.03-interrupt/esempi/01_led_interrupt_essenziale.ino), [`03_interrupt_task_separati.ino`](../../A.03-interrupt/esempi/03_interrupt_task_separati.ino) | [A.03](../../A.03-interrupt/README.md) – [capitolo 6: interrupt](../../A.03-interrupt/01-interrupt.md) |
+> | [`01_led_rtos.ino`](../../A.05-rtos/esempi/01_led_rtos.ino) | [A.05](../../A.05-rtos/README.md) – [capitolo 8: introduzione agli RTOS](../../A.05-rtos/01-rtos-freertos.md) |
 
 ## 📁 Esempi
 
 Quattro esempi progressivi che mostrano l'evoluzione da codice bloccante a sistema operativo real-time:
 
-### 1. `01_led_sequenziale.ino` - Codice Sequenziale (BLOCCANTE)
+### Approccio 1 – A.01, `01_led_sequenziale.ino` - Codice Sequenziale (BLOCCANTE)
 
 **Concetto:** Uso di `delay()` per temporizzare.
 
@@ -40,7 +40,7 @@ LED3 ON → delay → LED3 OFF → delay → [ripete]
 
 ---
 
-### 2. `02_led_polling.ino` - Polling con `millis()` (NON BLOCCANTE)
+### Approccio 2 – A.02, `01_led_polling.ino` - Polling con `millis()` (NON BLOCCANTE)
 
 **Concetto:** Tecnica "Blink Without Delay" - ogni LED ha il proprio timer.
 
@@ -72,16 +72,14 @@ LED3 ON → delay → LED3 OFF → delay → [ripete]
 
 ---
 
-### 3. `03_led_interrupt.ino` - Interrupt Hardware (TIMER)
+### Approccio 3 – A.03, `02_led_interrupt.ino` - Interrupt Hardware (TIMER)
 
 **Concetto:** Timer Hardware genera interrupt a intervalli precisi.
 
 **Caratteristiche:**
-- ✅ Precisione massima (μs)
-- ✅ CPU può dormire (sleep mode)
-- ✅ Determinismo garantito
+- ✅ Precisione massima (μs): uno dei quattro timer hardware dell’ESP32 scandisce il tempo
+- ✅ Il periodo non dipende da quanto dura il `loop()`
 - ✅ Real-time "hard"
-- ✅ Risparmio energetico
 - ❌ Complessità maggiore
 - ❌ Richiede comprensione interrupt
 - ❌ Usa risorse hardware (timer)
@@ -89,7 +87,6 @@ LED3 ON → delay → LED3 OFF → delay → [ripete]
 **Quando usarlo:**
 - Timing critico (preciso al microsecondo)
 - Applicazioni embedded professionali
-- Sistemi low-power (sleep tra interrupt)
 - Quando polling non basta
 
 **Output:**
@@ -103,12 +100,12 @@ Loop: CPU LIBERA per altri task!
 
 #### Varianti
 
-- **`03_led_interrupt_essenziale.ino`**: la versione minima. Un solo interrupt del Timer1 ogni 100 ms e un contatore di tick decidono quali LED commutare; il `loop()` è vuoto.
-- **`03_interrupt_task_separati.ino`**: due ISR (timer e pulsante su D2) che alzano soltanto un flag. Il `loop()` copia e azzera i flag con gli interrupt disabilitati, poi esegue i task; il pulsante ha un debounce non bloccante con `millis()`. È il pattern *ISR breve + elaborazione differita*.
+- **`01_led_interrupt_essenziale.ino`**: la versione minima. Un solo interrupt da timer ogni 100 ms e un contatore di tick decidono quali LED commutare; il `loop()` è vuoto.
+- **`03_interrupt_task_separati.ino`**: due ISR (timer e pulsante sul GPIO 18) che alzano soltanto un flag. Il `loop()` copia e azzera i flag in una sezione critica (`portENTER_CRITICAL`), poi esegue i task; il pulsante ha un debounce non bloccante con `millis()`. È il pattern *ISR breve + elaborazione differita*.
 
 ---
 
-### 4. `04_led_rtos.ino` - RTOS (Real-Time Operating System)
+### Approccio 4 – A.05, `01_led_rtos.ino` - RTOS (Real-Time Operating System)
 
 **Concetto:** FreeRTOS gestisce task indipendenti con scheduler preemptive.
 
@@ -120,117 +117,67 @@ Loop: CPU LIBERA per altri task!
 - ✅ Portabilità eccellente
 - ✅ Scalabilità ottima
 - ❌ Overhead context switching
-- ❌ RAM usage elevato (stack per task)
+- ❌ Ogni task ha il proprio stack (qualche KB di RAM)
 - ❌ Curva apprendimento ripida
 
 **Quando usarlo:**
 - Progetti complessi (>5 task)
 - Task con priorità diverse
 - Necessità di modularità/manutenibilità
-- Piattaforme con RAM adeguata (ESP32/ESP8266)
+- Schede con RAM sufficiente, come l’ESP32
 - Codice portabile tra piattaforme
 
 **Output:**
 ```
-[OK] Task LED1 creato (Priorità 1)
-[OK] Task LED2 creato (Priorità 2)
-[OK] Task LED3 creato (Priorità 3)
-Scheduler avviato!
-
-========== STATISTICHE (10s) ==========
-LED1 toggle: 20
-LED2 toggle: 40
-LED3 toggle: 100
-Task attivi: 4
-Free Heap: 234560 bytes
+1
+2
+3
+...
 ```
+
+Il task di stampa scrive un contatore ogni secondo, mentre i tre task dei LED lampeggiano ciascuno con il proprio periodo.
 
 ---
 
 ## 🔧 Hardware Setup
 
-### Componenti Necessari
+### Componenti necessari
 
-- Arduino Uno/Nano/Mega
-- 3x LED (rosso, verde, blu)
-- 3x Resistenze 220Ω
-- Breadboard
-- Cavi jumper
+- 1 scheda **ESP32 DevKit V1** (o il simulatore [Wokwi](WOKWI_SETUP.md))
+- 3 LED (rosso, verde, blu) e 3 resistenze da 220 Ω
+- 2 pulsanti e un potenziometro (servono per gli esercizi)
+- Breadboard e cavi
 
-### Schema Collegamenti
-
-```
-Arduino          Componente
-─────────────────────────────
-Pin 8    ───┬──[ R 220Ω ]──── LED1 (Anodo) ──── GND
-Pin 9    ───┼──[ R 220Ω ]──── LED2 (Anodo) ──── GND
-Pin 10   ───┴──[ R 220Ω ]──── LED3 (Anodo) ──── GND
-```
-
-**Nota:** Verifica polarità LED (gamba lunga = Anodo (+), gamba corta = Catodo (-))
-
-### Schema Breadboard
+### Schema dei collegamenti
 
 ```
-     Arduino
-    ┌───────┐
-    │  D8   │──────[220Ω]────►|──┐
-    │  D9   │──────[220Ω]────►|──┤
-    │  D10  │──────[220Ω]────►|──┤
-    │  GND  │──────────────────┴──┤
-    └───────┘                     GND
-    
-    ►| = LED (anodo a sinistra)
+ESP32 DevKit V1
+GPIO 25 ──[220 Ω]──>|── GND   LED1 rosso
+GPIO 26 ──[220 Ω]──>|── GND   LED2 verde
+GPIO 27 ──[220 Ω]──>|── GND   LED3 blu
 ```
+
+`>|` è il LED: l’anodo (gamba lunga) verso la resistenza, il catodo (gamba corta) verso GND. Lo schema completo, con pulsanti e potenziometro, e i pin da evitare sono nella [guida a Wokwi](WOKWI_SETUP.md#il-circuito-comune).
 
 ---
 
-## 🚀 Come Usare
+## 🚀 Come usare gli esempi
 
 ### Prerequisiti
 
-1. **Arduino IDE** installato
-2. Board Arduino connessa via USB
-3. **Librerie richieste:**
-   
-   **Per Esempio 3 (Interrupt):**
-   ```
-   Sketch → Include Library → Manage Libraries
-   Cerca: "TimerOne"
-   Installa: TimerOne by Paul Stoffregen
-   ```
-   
-   **Per Esempio 4 (RTOS):**
-   
-   - **Arduino Uno/Mega (AVR):**
-     ```
-     Cerca: "FreeRTOS"
-     Installa: FreeRTOS by Richard Barry
-     ```
-     ⚠️ **ATTENZIONE:** Arduino Uno ha RAM limitata (~2KB)!
-     FreeRTOS funziona ma con forti limitazioni.
-   
-   - **ESP32/ESP8266:**
-     ```
-     FreeRTOS è già integrato nella board!
-     Nessuna installazione necessaria.
-     ```
-     ✅ **CONSIGLIATO:** ESP32 ha 520KB RAM, perfetto per RTOS!
+1. **Arduino IDE** 2.x.
+2. Il supporto per l’ESP32: in *File → Preferenze → URL aggiuntive per il Gestore schede* aggiungi
+   `https://espressif.github.io/arduino-esp32/package_esp32_index.json`,
+   poi in *Strumenti → Scheda → Gestore schede* installa **esp32 by Espressif Systems** (versione 3.x).
+3. Nessuna libreria aggiuntiva: timer hardware e FreeRTOS fanno parte del core dell’ESP32.
 
-### Caricamento Sketch
+### Caricamento di uno sketch
 
-1. Apri Arduino IDE
-2. Carica uno degli sketch (`.ino`)
-3. Seleziona board: `Tools → Board → Arduino Uno`
-4. Seleziona porta: `Tools → Port → COM3` (o tua porta)
-5. Compila e carica: `Sketch → Upload` (o Ctrl+U)
-6. Apri Serial Monitor: `Tools → Serial Monitor` (115200 baud)
-
-### Osservazione Risultati
-
-- **Visivo:** Osserva i LED lampeggiare
-- **Seriale:** Leggi output su Serial Monitor
-- **Confronto:** Prova tutti e 3 gli esempi per vedere le differenze
+1. Apri lo sketch (`.ino`).
+2. Scegli la scheda: *Strumenti → Scheda → esp32 → DOIT ESP32 DEVKIT V1*.
+3. Scegli la porta: *Strumenti → Porta* (COM3, `/dev/ttyUSB0`…).
+4. Compila e carica (Ctrl+U). Se il caricamento non parte, tieni premuto il pulsante **BOOT** della scheda finché non compare *Connecting…*.
+5. Apri il monitor seriale a **115200 baud**.
 
 ---
 
@@ -246,7 +193,6 @@ Pin 10   ───┴──[ R 220Ω ]──── LED3 (Anodo) ──── GND
 | **Complessità**      | ★☆☆         | ★★☆              | ★★★               | ★★★★☆              |
 | **RAM Usage**        | Minimo      | Minimo           | Minimo            | ⚠️ Alto (stack/task)|
 | **Overhead**         | Nessuno     | Basso            | Basso             | Medio-Alto         |
-| **Power Saving**     | ❌          | ❌               | ✅ (con sleep)    | ✅ (IDLE hook)     |
 | **Reattività**       | Pessima     | Buona            | Ottima            | Ottima             |
 | **Scalabilità**      | Pessima     | Buona            | Media             | ⭐ Ottima          |
 | **Priorità Task**    | ❌ NO       | ❌ NO            | ⚠️ Limitata       | ✅ SI (configurable)|
@@ -261,7 +207,7 @@ Pin 10   ───┴──[ R 220Ω ]──── LED3 (Anodo) ──── GND
 
 ## 🎓 Concetti Didattici
 
-### Esempio 1: Programmazione Sequenziale
+### Approccio 1: Programmazione Sequenziale
 
 **Paradigma:** Imperativo, esecuzione lineare
 
@@ -274,7 +220,7 @@ Pin 10   ───┴──[ R 220Ω ]──── LED3 (Anodo) ──── GND
 
 ---
 
-### Esempio 2: Multi-tasking Cooperativo
+### Approccio 2: Multi-tasking Cooperativo
 
 **Paradigma:** Event-driven, stato-driven
 
@@ -288,7 +234,7 @@ Pin 10   ───┴──[ R 220Ω ]──── LED3 (Anodo) ──── GND
 
 ---
 
-### Esempio 3: Interrupt-Driven Programming
+### Approccio 3: Interrupt-Driven Programming
 
 **Paradigma:** Event-driven, interrupt-driven
 
@@ -304,7 +250,7 @@ Pin 10   ───┴──[ R 220Ω ]──── LED3 (Anodo) ──── GND
 
 ---
 
-### Esempio 4: Real-Time Operating System
+### Approccio 4: Real-Time Operating System
 
 **Paradigma:** Multi-threaded, preemptive scheduling
 
@@ -331,15 +277,15 @@ Pin 10   ───┴──[ R 220Ω ]──── LED3 (Anodo) ──── GND
 
 ### Livello Intermedio
 
-4. **Pulsante:** Aggiungi pulsante per start/stop lampeggio (Esempio 2)
-5. **Potenziometro:** Controlla velocità LED con potenziometro (Esempio 2)
-6. **Fade:** Implementa fade in/out con PWM (Esempio 2)
+4. **Pulsante:** Aggiungi pulsante per start/stop lampeggio (Approccio 2)
+5. **Potenziometro:** Controlla velocità LED con potenziometro (Approccio 2)
+6. **Fade:** Implementa fade in/out con PWM (Approccio 2)
 
 ### Livello Avanzato
 
 7. **Stato Finito:** Implementa FSM (Finite State Machine) per pattern complessi
-8. **Sleep Mode:** Aggiungi sleep mode per risparmio energetico (Esempio 3)
-9. **Multiple Timer:** Usa Timer1 e Timer2 per LED indipendenti (Esempio 3)
+8. **Light sleep:** Fra un evento e l’altro metti l’ESP32 in light sleep (`esp_light_sleep_start()`) e risveglialo con un timer o con il pulsante (Approccio 3)
+9. **Più timer:** Usa tre timer hardware dell’ESP32, uno per LED, ciascuno con il proprio periodo (Approccio 3)
 10. **Benchmark:** Misura precision timing e CPU usage dei quattro approcci
 
 ### Livello Expert (RTOS)
@@ -357,95 +303,42 @@ Pin 10   ───┴──[ R 220Ω ]──── LED3 (Anodo) ──── GND
 
 ## 🐛 Troubleshooting
 
-### LED Non Lampeggiano
+### I LED non lampeggiano
 
-- ✅ Verifica collegamenti (pin corretti, polarità LED)
-- ✅ Controlla resistenze (220Ω in serie)
-- ✅ Test LED con corrente diretta (3.3V → R → LED → GND)
+- Verifica i collegamenti (GPIO 25, 26, 27) e la polarità dei LED.
+- Controlla le resistenze da 220 Ω in serie.
+- Non usare i GPIO 6–11 (sono collegati alla memoria flash) né i GPIO 34–39 (solo ingressi).
 
-### Esempio 3 Non Compila
+### L’approccio 3 (`02_led_interrupt.ino`) non compila (`timerBegin`, `timerAlarm`)
 
-```
-Error: 'Timer1' was not declared
-```
-**Soluzione:** Installa libreria TimerOne
+Gli esempi usano l’API dei timer del core **Arduino-ESP32 3.x**. Con il core 2.x le funzioni hanno parametri diversi: aggiorna il core dal Gestore schede.
 
-```
-Tools → Manage Libraries → cerca "TimerOne" → Install
-```
+### La scheda si riavvia di continuo
 
-### Esempio 4 Non Compila
+- **Stack troppo piccolo** in un task FreeRTOS: sull’ESP32 la dimensione si indica in byte; usa almeno 2048.
+- **ISR troppo lenta** o che chiama funzioni non permesse (`Serial.print()`, `delay()`): interviene il watchdog.
+- Il monitor seriale mostra il motivo del riavvio (per esempio `Guru Meditation Error` o `Task watchdog got triggered`).
 
-**Errore su Arduino Uno/Mega:**
-```
-Error: FreeRTOS.h: No such file
-```
-**Soluzione:** Installa libreria FreeRTOS
-```
-Tools → Manage Libraries → cerca "FreeRTOS" → Install "FreeRTOS" by Richard Barry
-```
+### Il monitor seriale non mostra nulla
 
-**Errore su ESP32:**
-```
-Error: Arduino_FreeRTOS.h: No such file
-```
-**Soluzione:** Su ESP32 devi usare `#include <freertos/FreeRTOS.h>` (nota: path diverso!)  
-Modifica nel codice la sezione `PLATFORM_ESP32` o decommentala.
+- Imposta **115200 baud**.
+- Chiudi altri programmi che usano la porta seriale.
+- Premi il pulsante **EN** (reset) della scheda.
 
-### Esempio 4 Crash/Reset
+### I LED lampeggiano in modo strano
 
-**Sintomo:** Arduino si resetta continuamente dopo upload
-
-**Cause possibili:**
-1. **RAM insufficiente** (Arduino Uno ha solo 2KB!)
-   - Riduci STACK_SIZE (es. da 128 a 64)
-   - Rimuovi task Stats (usa molta RAM per Serial.print)
-   - Usa solo 2 LED invece di 3
-
-2. **Stack overflow**
-   - Abilita `configCHECK_FOR_STACK_OVERFLOW` in FreeRTOSConfig.h
-   - Aumenta STACK_SIZE per task che crashano
-
-3. **Configurazione errata**
-   - Verifica FreeRTOSConfig.h sia corretto per tua board
-   - Per AVR: `configTOTAL_HEAP_SIZE` < 1500 bytes
-
-**Soluzione consigliata:** Usa ESP32 invece di Arduino Uno per RTOS!
-
-### Serial Monitor Non Mostra Output
-
-- ✅ Verifica baud rate: **9600** (Esempi 1-2) o **115200** (Esempio 3)
-- ✅ Chiudi altri programmi che usano porta seriale
-- ✅ Riconnetti USB
-
-### LED Lampeggiano in Modo Strano
-
-**Esempio 1:** Normale, è l'effetto del blocking code  
-**Esempio 2:** Verifica overflow millis() (raro, dopo 49 giorni)  
-**Esempio 3:** Controlla ISR non sia troppo lenta
+- **Approccio 1**: è normale, è l’effetto del codice bloccante.
+- **Approccio 3**: controlla che la ISR sia breve.
 
 ---
 
 ## 📚 Approfondimenti
 
-### Documentazione Arduino
-
-- [millis() Reference](https://www.arduino.cc/reference/en/language/functions/time/millis/)
-- [Blink Without Delay Tutorial](https://www.arduino.cc/en/Tutorial/BuiltInExamples/BlinkWithoutDelay)
-- [attachInterrupt() Reference](https://www.arduino.cc/reference/en/language/functions/external-interrupts/attachinterrupt/)
-
-### Timer Hardware
-
-- [ATmega328P Datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf) (Timer registers)
-- [TimerOne Library GitHub](https://github.com/PaulStoffregen/TimerOne)
-
-### Concetti Avanzati
-
-- **FreeRTOS:** [FreeRTOS.org](https://www.freertos.org/) - Documentazione ufficiale
-- **FreeRTOS Book:** ["Mastering the FreeRTOS Real Time Kernel"](https://www.freertos.org/Documentation/RTOS_book.html) (gratuito!)
-- **ESP-IDF Guide:** [ESP32 FreeRTOS](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/freertos.html)
-- **Protothreads:** Lightweight threading library (alternativa a RTOS)
-- **State Machines:** Pattern per gestione stati complessi
+- [millis()](https://www.arduino.cc/reference/en/language/functions/time/millis/) e il tutorial [Blink Without Delay](https://www.arduino.cc/en/Tutorial/BuiltInExamples/BlinkWithoutDelay)
+- [attachInterrupt()](https://www.arduino.cc/reference/en/language/functions/external-interrupts/attachinterrupt/)
+- [Timer dell’ESP32 nel core Arduino](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/timer.html)
+- [FreeRTOS nell’ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/freertos.html) e la guida gratuita *Mastering the FreeRTOS Real Time Kernel* su [FreeRTOS.org](https://www.freertos.org/)
+- [Piedinatura dell’ESP32](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html): quali GPIO usare e quali evitare
 
 ---
 
@@ -453,9 +346,9 @@ Modifica nel codice la sezione `PLATFORM_ESP32` o decommentala.
 
 Questi esempi dimostrano concetti fondamentali del **Corso Programmazione Concorrente**:
 
-- **Modulo 1** ([guida](../README.md)): sequenziale vs concorrente (Esempio 1 vs 2-3-4), polling, interrupt, RTOS
-- **Modulo 2** (processi): l’Esempio 2 è l’equivalente del multitasking cooperativo
-- **Modulo 3** (thread): l’Esempio 4 usa task, l’equivalente embedded dei thread
+- **Parte A** ([indice](../README.md)): sequenziale (A.01), polling (A.02), interrupt (A.03), RTOS (A.05)
+- **Parte B** (processi): l’approccio 4 usa i task, che hanno molte analogie con i processi
+- **Parte C** (thread): i task di FreeRTOS sono l’equivalente embedded dei thread
 
 **Analogie con Sistemi Operativi:**
 
@@ -474,13 +367,13 @@ Questi esempi dimostrano concetti fondamentali del **Corso Programmazione Concor
 **Progressione Didattica:**
 
 ```
-Esempio 1 (Sequenziale)
+Approccio 1 (Sequenziale)
     ↓
-Esempio 2 (Polling)        ← 80% progetti hobbistici
+Approccio 2 (Polling)        ← 80% progetti hobbistici
     ↓
-Esempio 3 (Interrupt)      ← Sistemi real-time hard
+Approccio 3 (Interrupt)      ← Sistemi real-time hard
     ↓
-Esempio 4 (RTOS)           ← Sistemi embedded enterprise
+Approccio 4 (RTOS)           ← Sistemi embedded enterprise
 ```
 
 ---
@@ -504,18 +397,11 @@ if (loopTime > 1000) {  // > 1ms
 }
 ```
 
-**Risultati Tipici (Arduino Uno 16MHz):**
+**Risultati tipici (ESP32 a 240 MHz):**
 
-- Esempio 1: N/A (bloccato in delay)
-- Esempio 2: ~50-200 μs per iterazione loop
-- Esempio 3: ~10-50 μs per iterazione loop (ISR: ~5-15 μs)
-- Esempio 4: ~100-500 μs per context switch (dipende da stack size)
-
-**Risultati Tipici (ESP32 240MHz):**
-
-- Esempio 2: ~5-20 μs per iterazione loop
-- Esempio 3: ~3-10 μs per iterazione loop (ISR: ~1-3 μs)
-- Esempio 4: ~10-50 μs per context switch (scheduler molto efficiente)
+- Approccio 2: ~5-20 μs per iterazione loop
+- Approccio 3: ~3-10 μs per iterazione loop (ISR: ~1-3 μs)
+- Approccio 4: ~10-50 μs per context switch (scheduler molto efficiente)
 
 ---
 
@@ -525,47 +411,30 @@ if (loopTime > 1000) {  // > 1ms
 
 ```
 Progetto semplice (<3 task)?
-├─ SI → Esempio 1 o 2
-│   └─ Serve reattività? → Esempio 2
-│       └─ NO → Esempio 1 (ok per demo)
+├─ SI → Approccio 1 o 2
+│   └─ Serve reattività? → Approccio 2
+│       └─ NO → Approccio 1 (ok per demo)
 │
 └─ NO → Progetto complesso (≥3 task)
     │
     ├─ Timing critico (<1ms)?
-    │   └─ SI → Esempio 3 (Interrupt)
+    │   └─ SI → Approccio 3 (Interrupt)
     │
     ├─ Molti task (>5)?
-    │   └─ SI → Esempio 4 (RTOS)
+    │   └─ SI → Approccio 4 (RTOS)
     │
     ├─ Serve sincronizzazione complessa?
-    │   └─ SI → Esempio 4 (RTOS)
+    │   └─ SI → Approccio 4 (RTOS)
     │
     ├─ Codice deve essere modulare/portabile?
-    │   └─ SI → Esempio 4 (RTOS)
+    │   └─ SI → Approccio 4 (RTOS)
     │
-    ├─ RAM limitata (<4KB)?
-    │   └─ SI → Esempio 2 o 3 (NO RTOS!)
-    │
-    └─ Default → Esempio 2 (polling con millis)
+    └─ Default → Approccio 2 (polling con millis)
 ```
 
-### Raccomandazioni per Piattaforma
+### Perché l’ESP32
 
-**Arduino Uno/Nano (ATmega328P - 2KB RAM):**
-- ✅ Esempio 1, 2, 3
-- ⚠️ Esempio 4: Solo per apprendimento, limitazioni severe
-
-**Arduino Mega (ATmega2560 - 8KB RAM):**
-- ✅ Esempio 1, 2, 3
-- ⚠️ Esempio 4: Funziona ma con max 3-4 task
-
-**ESP32 (520KB RAM):**
-- ✅ Tutti gli esempi
-- ⭐ **IDEALE per Esempio 4** (RTOS nativo, performance eccellenti)
-
-**ESP8266 (80KB RAM):**
-- ✅ Tutti gli esempi
-- ✅ Esempio 4: Buone performance (RTOS nativo)
+Tutti e quattro gli esempi girano sulla stessa scheda, l’**ESP32 DevKit V1**: 520 KB di RAM, due core a 240 MHz, quattro timer hardware e FreeRTOS già integrato. Si può così confrontare le tecniche sullo stesso hardware, dal codice sequenziale al multitasking con priorità.
 
 ---
 
@@ -573,15 +442,15 @@ Progetto semplice (<3 task)?
 
 Questi 4 esempi rappresentano l'**evoluzione storica** della programmazione embedded:
 
-1. **Anni '70-'80:** Codice sequenziale con delay (Esempio 1)
-2. **Anni '90:** Super-loop con polling (Esempio 2)
-3. **Anni 2000:** Interrupt-driven (Esempio 3)
-4. **Anni 2010+:** RTOS embedded (Esempio 4)
+1. **Anni '70-'80:** Codice sequenziale con delay (Approccio 1)
+2. **Anni '90:** Super-loop con polling (Approccio 2)
+3. **Anni 2000:** Interrupt-driven (Approccio 3)
+4. **Anni 2010+:** RTOS embedded (Approccio 4)
 
 Oggi, l'**industria embedded** usa prevalentemente:
-- **Esempio 2** (polling): Progetti semplici/consumer
-- **Esempio 3** (interrupt): Automotive, controllo industriale
-- **Esempio 4** (RTOS): IoT, robotica, aerospace, medicale
+- **Approccio 2** (polling): Progetti semplici/consumer
+- **Approccio 3** (interrupt): Automotive, controllo industriale
+- **Approccio 4** (RTOS): IoT, robotica, aerospace, medicale
 
 ---
 

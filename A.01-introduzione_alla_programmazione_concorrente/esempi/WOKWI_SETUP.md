@@ -1,344 +1,83 @@
-# Guida Simulazione Wokwi - Esempi LED
+# Simulare gli esempi con Wokwi
 
-Questa guida spiega come simulare gli esempi Arduino su **Wokwi**, il simulatore online gratuito.
+Tutti gli esempi e le esercitazioni della parte A usano la scheda **ESP32 DevKit V1**. Se non hai la scheda, o vuoi provare uno sketch prima di caricarlo, puoi usare [Wokwi](https://wokwi.com), un simulatore gratuito che funziona nel browser: simula l’ESP32, i LED, i pulsanti, i potenziometri, i display e il monitor seriale.
 
-## 🌐 Cos'è Wokwi?
+## Il circuito comune
 
-[Wokwi](https://wokwi.com) è un simulatore di circuiti Arduino/ESP32 che funziona nel browser. Permette di:
-- ✅ Testare codice senza hardware fisico
-- ✅ Vedere LED lampeggiare in tempo reale
-- ✅ Leggere output seriale
-- ✅ Condividere progetti con URL
-- ✅ Supporta ESP32 (ideale per FreeRTOS!)
+Lo stesso circuito serve per quasi tutti gli esempi e per l’esercitazione ES01. Il file [`wokwi-diagram.json`](wokwi-diagram.json) lo descrive già pronto.
 
-## 🚀 Quick Start
-
-### Metodo 1: Usa File Forniti (CONSIGLIATO)
-
-1. **Vai su Wokwi:**
-   - Apri [https://wokwi.com](https://wokwi.com)
-   - Click su **"New Project"**
-   - Seleziona **"ESP32"**
-
-2. **Carica il codice:**
-   - Copia il contenuto di uno degli esempi (es. `04_led_rtos.ino`)
-   - Incolla nel tab "sketch.ino" su Wokwi
-   - **IMPORTANTE per Esempio 4:** Assicurati che nel codice sia decommentato `#define PLATFORM_ESP32`
-
-3. **Configura circuito:**
-   - Click su **"diagram.json"** tab
-   - Cancella contenuto esistente
-   - Copia e incolla il contenuto di `wokwi-diagram.json` fornito
-   - Salva
-
-4. **Simula:**
-   - Click sul pulsante **verde "Start Simulation"**
-   - Osserva i LED lampeggiare!
-   - Click su **"Serial Monitor"** per vedere output
-
-### Metodo 2: Costruisci Manualmente
-
-Se preferisci costruire il circuito da zero:
-
-1. **Crea nuovo progetto ESP32** su Wokwi
-2. **Aggiungi componenti:**
-   - 3x LED (rosso, verde, blu)
-   - 3x Resistenze 220Ω
-3. **Collega:**
-   - ESP32 D8 → R1 → LED1 Anodo (rosso)
-   - ESP32 D9 → R2 → LED2 Anodo (verde)
-   - ESP32 D10 → R3 → LED3 Anodo (blu)
-   - LED1/2/3 Catodo → GND
-4. **Carica sketch** e avvia simulazione
-
-## 📁 File Forniti
-
-### `wokwi-diagram.json`
-Schema circuito per ESP32 con 3 LED e resistenze.
-
-**Componenti:**
-- ESP32 DevKit v1
-- 3 LED (rosso, verde, blu)
-- 3 Resistenze 220Ω
-
-**Collegamenti:**
-```
-ESP32 D8  ──[220Ω]──►|── GND  (LED Rosso)
-ESP32 D9  ──[220Ω]──►|── GND  (LED Verde)
-ESP32 D10 ──[220Ω]──►|── GND  (LED Blu)
-```
-
-### `wokwi.toml` (opzionale)
-File di configurazione per Wokwi CLI (per uso avanzato).
-
-## 🔧 Configurazione Esempi per Wokwi
-
-### Esempio 1: `01_led_sequenziale.ino`
-✅ **Funziona direttamente** su Wokwi (Arduino Uno o ESP32)
-
-**Note:**
-- Nessuna modifica necessaria
-- Puoi usare Arduino Uno su Wokwi
-
-### Esempio 2: `02_led_polling.ino`
-✅ **Funziona direttamente** su Wokwi (Arduino Uno o ESP32)
-
-**Note:**
-- Nessuna modifica necessaria
-- Puoi usare Arduino Uno su Wokwi
-
-### Esempio 3: `03_led_interrupt.ino`
-⚠️ **Richiede libreria TimerOne**
-
-**Setup su Wokwi:**
-1. Usa **Arduino Uno** come board
-2. La libreria TimerOne è supportata automaticamente
-3. Funziona senza modifiche!
-
-### Esempio 4: `04_led_rtos.ino`
-✅ **CONSIGLIATO usare ESP32** su Wokwi
-
-**Setup su Wokwi:**
-1. **IMPORTANTE:** Decommentare questa riga nel codice:
-   ```cpp
-   #define PLATFORM_ESP32   // <-- Deve essere decommentata!
-   ```
-   
-2. Commentare le altre piattaforme:
-   ```cpp
-   // #define PLATFORM_AVR     // Commentata
-   #define PLATFORM_ESP32      // Decommentata
-   // #define PLATFORM_ESP8266 // Commentata
-   ```
-
-3. ESP32 ha FreeRTOS nativo, funziona perfettamente!
-
-**Perché ESP32?**
-- FreeRTOS è già integrato
-- 520KB RAM (Arduino Uno ha solo 2KB!)
-- Performance eccellenti
-- Wokwi simula ESP32 perfettamente
-
-## 🎮 Come Usare la Simulazione
-
-### Avviare Simulazione
-
-1. Click sul pulsante **verde "▶ Start Simulation"**
-2. I LED inizieranno a lampeggiare!
-3. Osserva i pattern di lampeggio
-
-### Serial Monitor
-
-1. Click su **"Serial Monitor"** in basso
-2. Vedrai output debug:
-   ```
-   === Esempio 4: LED con FreeRTOS ===
-   [OK] Task LED1 creato (Priorità 1)
-   [OK] Task LED2 creato (Priorità 2)
-   [OK] Task LED3 creato (Priorità 3)
-   ...
-   ```
-
-### Modificare Codice Durante Simulazione
-
-1. **Stop** simulazione (pulsante rosso)
-2. Modifica codice
-3. **Restart** simulazione
-4. Le modifiche sono applicate!
-
-### Condividere Progetto
-
-1. Click su **"Share"** in alto a destra
-2. Copia URL generato
-3. Chiunque può aprire e simulare il tuo progetto!
-
-## 📊 Cosa Osservare
-
-### Esempio 1: Sequenziale
-- LED lampeggiano UNO ALLA VOLTA
-- Sequenza rigida: LED1 → LED2 → LED3 → [ripete]
-- CPU bloccata durante delay
-
-### Esempio 2: Polling
-- LED lampeggiano CONTEMPORANEAMENTE!
-- Intervalli indipendenti (1000ms, 500ms, 200ms)
-- CPU può fare altro (vedi contatore loop)
-
-### Esempio 3: Interrupt
-- LED lampeggiano con PRECISIONE MASSIMA
-- Timer hardware controlla timing
-- CPU libera tra interrupt
-
-### Esempio 4: RTOS
-- LED lampeggiano CONTEMPORANEAMENTE con PRIORITÀ
-- Task alta priorità (LED3) esegue per primo
-- Statistiche mostrano scheduler in azione
-- Ogni 10s vedrai:
-  ```
-  ========== STATISTICHE (10s) ==========
-  LED1 toggle: 20
-  LED2 toggle: 40
-  LED3 toggle: 100
-  Task attivi: 4
-  Free Heap: 234560 bytes
-  ```
-
-## 🐛 Troubleshooting Wokwi
-
-### LED Non Lampeggiano
-
-**Problema:** Simulazione avviata ma LED spenti
-
-**Soluzioni:**
-1. Verifica collegamenti in `diagram.json`
-2. Controlla pin numbers nel codice (D8, D9, D10)
-3. Prova **"Reset Simulation"**
-
-### Errore Compilazione
+| Componente | GPIO | Collegamento |
+| --- | --- | --- |
+| LED1 rosso | 25 | GPIO → resistenza 220 Ω → anodo; catodo → GND |
+| LED2 verde | 26 | come LED1 |
+| LED3 blu | 27 | come LED1 |
+| LED integrato | 2 | già sulla scheda (`LED_BUILTIN`) |
+| Pulsante BTN1 | 18 | tra GPIO e GND, con `pinMode(18, INPUT_PULLUP)` |
+| Pulsante BTN2 | 19 | tra GPIO e GND, con `pinMode(19, INPUT_PULLUP)` |
+| Potenziometro (o LDR) | 34 | estremi a 3V3 e GND, cursore al GPIO 34 |
 
 ```
-Error: 'FreeRTOS.h' file not found
+ESP32 DevKit V1
+GPIO 25 ──[220 Ω]──>|── GND   LED1 rosso
+GPIO 26 ──[220 Ω]──>|── GND   LED2 verde
+GPIO 27 ──[220 Ω]──>|── GND   LED3 blu
+GPIO 18 ──[ BTN1 ]────── GND   premuto = LOW (pull-up interno)
+GPIO 19 ──[ BTN2 ]────── GND   premuto = LOW (pull-up interno)
+GPIO 34 ──── cursore del potenziometro (estremi a 3V3 e GND)
 ```
 
-**Soluzione:** 
-- Su ESP32, NON serve `Arduino_FreeRTOS.h`
-- Verifica che `#define PLATFORM_ESP32` sia decommentato
-- ESP32 usa `<freertos/FreeRTOS.h>` (già incluso)
+Alcuni moduli usano anche:
 
-### Serial Monitor Vuoto
+| Componente | GPIO |
+| --- | --- |
+| Buzzer | 23 |
+| Pompa o relè (simulati con un LED) | 4 |
+| Display LCD 16×2 I²C, sensori I²C | SDA 21, SCL 22 |
 
-**Problema:** Serial Monitor non mostra niente
+### Pin da non usare
 
-**Soluzioni:**
-1. Click su **"Serial Monitor"** tab in basso
-2. Verifica baud rate: dovrebbe essere automatico
-3. Restart simulation
-4. Controlla che codice abbia `Serial.begin(115200)`
+L’ESP32 ha alcuni pin con funzioni particolari. Nel corso li evitiamo:
 
-### Simulazione Lenta/Crash
+- **GPIO 6–11**: collegati alla memoria flash della scheda. Usarli blocca il programma.
+- **GPIO 0, 2, 12, 15**: decidono la modalità di avvio. Il GPIO 2 si usa solo per il LED integrato.
+- **GPIO 34–39**: sono **solo ingressi** e non hanno resistenze di pull-up interne. Vanno bene per i sensori analogici, non per LED o pulsanti con `INPUT_PULLUP`.
+- Per le letture analogiche usa i pin dell’**ADC1** (GPIO 32–39): quelli dell’ADC2 non funzionano quando il Wi-Fi è attivo.
 
-**Problema:** Wokwi si blocca o va lento
+## Come avviare una simulazione
 
-**Soluzioni:**
-1. Riduci `Serial.print()` (rallenta simulazione)
-2. Chiudi altre tab browser
-3. Reload pagina (F5)
-4. Per Esempio 4: Riduci frequenza statistiche (da 10s a 30s)
+1. Apri [wokwi.com](https://wokwi.com), scegli **New Project** e poi **ESP32**.
+2. Nella scheda `sketch.ino` incolla il codice dell’esempio.
+3. Nella scheda `diagram.json` sostituisci il contenuto con quello di [`wokwi-diagram.json`](wokwi-diagram.json).
+4. Premi il pulsante verde **Start the simulation**. I pulsanti si premono con il mouse; il potenziometro si regola trascinando la manopola.
+5. Il **monitor seriale** compare sotto il circuito. Tutti gli sketch usano `Serial.begin(115200)`.
 
-### ESP32 vs Arduino Uno
+Per i moduli che usano un display LCD I²C, aggiungi la libreria dal **Library Manager** di Wokwi (`LiquidCrystal I2C`): Wokwi la scrive nel file `libraries.txt`.
 
-**Quando usare quale board?**
+## Gli esempi della parte A
 
-| Esempio | Board Consigliata | Motivo |
-|---------|-------------------|--------|
-| 1, 2    | Arduino Uno o ESP32 | Funzionano su entrambe |
-| 3       | Arduino Uno | TimerOne è per AVR |
-| 4       | ⭐ **ESP32** | RTOS nativo, molta RAM |
+| Esempio | Modulo | Che cosa osservare |
+| --- | --- | --- |
+| [`01_led_sequenziale.ino`](01_led_sequenziale.ino) | A.01 | I LED lampeggiano uno alla volta: mentre uno aspetta, gli altri sono fermi |
+| [`01_led_polling.ino`](../../A.02-polling_e_super_loop/esempi/01_led_polling.ino) | A.02 | I tre LED lampeggiano insieme, ognuno con il suo periodo |
+| [`02_led_interrupt.ino`](../../A.03-interrupt/esempi/02_led_interrupt.ino) | A.03 | Il timer hardware scandisce i LED; il `loop()` può fare lavoro lento senza alterare i tempi |
+| [`04_interrupt_pulsanti.ino`](../../A.03-interrupt/esempi/04_interrupt_pulsanti.ino) | A.03 | Premi BTN1 e BTN2: il monitor seriale mostra le pressioni, i rimbalzi scartati e la durata di ogni pressione |
+| [`01_led_rtos.ino`](../../A.05-rtos/esempi/01_led_rtos.ino) | A.05 | Ogni LED è un task FreeRTOS; il monitor seriale mostra il quarto task |
 
-## 🎓 Esercizi su Wokwi
+## Usare Wokwi in VS Code
 
-### Livello Base
+Con l’estensione **Wokwi for VS Code** la simulazione gira nell’editor. Il simulatore esegue il firmware **compilato**: compila lo sketch per la scheda *DOIT ESP32 DEVKIT V1* (in Arduino IDE: *Sketch → Esporta binario compilato*) e indica i file `.bin` ed `.elf` in [`wokwi.toml`](wokwi.toml).
 
-1. **Modifica Intervalli:**
-   - Cambia intervalli lampeggio (es. LED1: 2000ms)
-   - Osserva differenza nella simulazione
+## Problemi frequenti
 
-2. **Cambia Colori LED:**
-   - In `diagram.json`, cambia `"color": "red"` in `"yellow"` o `"white"`
-
-3. **Aggiungi 4° LED:**
-   - Aggiungi LED e resistenza in diagram.json
-   - Modifica codice per gestirlo
-
-### Livello Intermedio
-
-4. **Pattern Knight Rider:**
-   - Modifica Esempio 2 per creare effetto "vai e vieni"
-
-5. **Frequenza Variabile:**
-   - Aggiungi potenziometro virtuale su Wokwi
-   - Usa `analogRead()` per variare velocità
-
-6. **Stop/Start con Pulsante:**
-   - Aggiungi button virtuale
-   - Ferma/avvia lampeggio
-
-### Livello Avanzato
-
-7. **RTOS: Task Sospensione:**
-   - Aggiungi pulsante che sospende LED2 (vTaskSuspend)
-   - Test dinamico task control
-
-8. **Benchmark Performance:**
-   - Misura `micros()` in loop
-   - Confronta overhead Polling vs RTOS
-
-9. **Comunicazione Task:**
-   - Usa Queue FreeRTOS per far comunicare task LED
-
-## 🔗 Link Utili
-
-- **Wokwi Homepage:** https://wokwi.com
-- **Wokwi Docs:** https://docs.wokwi.com
-- **Wokwi ESP32 Reference:** https://docs.wokwi.com/parts/wokwi-esp32-devkit-v1
-- **Progetti Esempio:** https://wokwi.com/projects (cerca "FreeRTOS")
-
-## 💡 Tips & Tricks
-
-### Velocizzare Simulazione
-
-Wokwi può sembrare lento per delay lunghi. **Soluzione:**
-```cpp
-// Invece di:
-vTaskDelay(pdMS_TO_TICKS(1000));  // 1 secondo reale
-
-// Per debug veloce:
-vTaskDelay(pdMS_TO_TICKS(100));   // 100ms reale
-```
-
-### Debugging Visivo
-
-Aggiungi `Serial.print()` per vedere cosa succede:
-```cpp
-void taskLed1(void *pvParameters) {
-  for(;;) {
-    Serial.println("[LED1] Toggle!");
-    digitalWrite(LED1_PIN, !digitalRead(LED1_PIN));
-    vTaskDelay(LED1_INTERVAL);
-  }
-}
-```
-
-### Salva Progetto
-
-Wokwi salva automaticamente, ma per sicurezza:
-1. **Sign In** con Google/GitHub
-2. **Save Project** (nome progetto)
-3. I tuoi progetti: https://wokwi.com/dashboard
-
-## 📱 Wokwi Mobile
-
-Wokwi funziona anche su **tablet/smartphone**!
-- Usa browser mobile
-- Funzionalità complete
-- Ottimo per dimostrazioni in classe
-
-## 🎬 Demo Video
-
-Per vedere Wokwi in azione:
-1. Vai su https://wokwi.com
-2. Click su "Examples"
-3. Cerca "ESP32 FreeRTOS"
-4. Play simulation!
+| Problema | Causa probabile | Soluzione |
+| --- | --- | --- |
+| I LED restano spenti | Pin diversi tra sketch e `diagram.json` | Controlla che lo sketch usi i GPIO 25, 26, 27 |
+| Il programma si riavvia di continuo | Uso dei GPIO 6–11, o stack di un task troppo piccolo | Cambia pin; aumenta lo stack in `xTaskCreate()` (almeno 2048 byte) |
+| Il pulsante legge sempre LOW o sempre HIGH | Manca `INPUT_PULLUP`, oppure il pulsante è su un GPIO 34–39 | Usa `INPUT_PULLUP` su GPIO 18 o 19 |
+| `analogRead()` restituisce sempre 0 o 4095 | Potenziometro collegato male, o pin dell’ADC2 con il Wi-Fi attivo | Collega il cursore al GPIO 34 |
+| Il monitor seriale mostra caratteri strani | Velocità diversa da quella dello sketch | Usa 115200 baud |
+| Errore di compilazione su `timerBegin()` | Core Arduino-ESP32 2.x, con un’API dei timer diversa | Aggiorna il core alla versione 3.x |
 
 ---
 
-**Buona simulazione!** 🚀
-
-Se hai problemi, verifica:
-1. ✅ Browser moderno (Chrome/Firefox/Edge)
-2. ✅ JavaScript abilitato
-3. ✅ Connessione internet stabile
-4. ✅ `#define PLATFORM_ESP32` decommentato per Esempio 4
-
-**Domande?** Consulta [Wokwi Docs](https://docs.wokwi.com) o chiedi aiuto!
+[Esempi della parte A](README.md) · [Indice del modulo A.01](../README.md)

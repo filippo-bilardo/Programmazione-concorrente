@@ -1,22 +1,24 @@
 /**
- * Esempio 2: Lampeggio 3 LED - POLLING CON MILLIS()
+ * Esempio 01: Lampeggio 3 LED - POLLING CON MILLIS() (approccio 2 di 4)
  * https://wokwi.com/projects/445615296104636417
  * 
  * Questo esempio usa millis() per temporizzare senza bloccare.
  * Tecnica "Blink Without Delay" - ogni LED ha il proprio timer.
  * La CPU è LIBERA di fare altro mentre i LED lampeggiano.
  * 
+ * Scheda: ESP32 DevKit V1 (core Arduino-ESP32 3.x), anche nel simulatore Wokwi.
+ *
  * Hardware:
- * - LED1 connesso al pin 8 (lampeggia ogni 1000ms)
- * - LED2 connesso al pin 9 (lampeggia ogni 500ms)
- * - LED3 connesso al pin 10 (lampeggia ogni 200ms)
+ * - LED1 (rosso) collegato al GPIO 25 (lampeggia ogni 1000ms)
+ * - LED2 (verde) collegato al GPIO 26 (lampeggia ogni 500ms)
+ * - LED3 (blu) collegato al GPIO 27 (lampeggia ogni 200ms)
  * - Resistenze da 220Ω in serie ad ogni LED
  */
 
 // Pin dei LED
-const int LED1_PIN = 8;
-const int LED2_PIN = 9;
-const int LED3_PIN = 10;
+const int LED1_PIN = 25;
+const int LED2_PIN = 26;
+const int LED3_PIN = 27;
 
 // Intervalli di lampeggio (millisecondi)
 const unsigned long LED1_INTERVAL = 1000;
@@ -44,19 +46,19 @@ void setup() {
   pinMode(LED3_PIN, OUTPUT);
   
   // Inizializza la comunicazione seriale
-  Serial.begin(9600);
-  Serial.println("=== Esempio 2: LED con Polling (millis) ===");
+  Serial.begin(115200);
+  Serial.println("=== Esempio 01: LED con Polling (millis) ===");
   Serial.println("I LED lampeggiano CONTEMPORANEAMENTE!");
   Serial.println("La CPU è LIBERA di fare altro.\n");
   
   // Mostra intervalli
-  Serial.print("LED1 (pin 8): ");
+  Serial.print("LED1 (GPIO 25): ");
   Serial.print(LED1_INTERVAL);
   Serial.println(" ms");
-  Serial.print("LED2 (pin 9): ");
+  Serial.print("LED2 (GPIO 26): ");
   Serial.print(LED2_INTERVAL);
   Serial.println(" ms");
-  Serial.print("LED3 (pin 10): ");
+  Serial.print("LED3 (GPIO 27): ");
   Serial.print(LED3_INTERVAL);
   Serial.println(" ms\n");
 }

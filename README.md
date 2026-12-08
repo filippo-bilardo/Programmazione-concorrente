@@ -2,36 +2,31 @@
 
 ## Indice del Corso
 
-### Modulo 1: Introduzione alla Programmazione Concorrente
+## Parte A – La programmazione concorrente nei sistemi embedded
 
-📂 **Cartella del modulo:** [A.01-introduzione_alla_programmazione_concorrente](A.01-introduzione_alla_programmazione_concorrente/README.md)
+Undici moduli, ognuno pensato come un’esercitazione di laboratorio: un capitolo di teoria, esempi, esercizi e un quiz con le soluzioni. Si lavora sempre sulla scheda ESP32 DevKit V1, anche con il simulatore Wokwi: come microcontrollore semplice (*bare metal*) nei moduli A.01–A.04, con FreeRTOS dal modulo A.05.
 
-📘 **Guida del modulo** ([indice](A.01-introduzione_alla_programmazione_concorrente/README.md))
+| Modulo | Capitolo | Esempi |
+| --- | --- | --- |
+| **[A.01 – Introduzione alla programmazione concorrente](A.01-introduzione_alla_programmazione_concorrente/README.md)** | [Capitolo 1 – Introduzione alla programmazione concorrente](A.01-introduzione_alla_programmazione_concorrente/01-introduzione-alla-concorrenza.md)<br>[Capitolo 2 – Multitasking nella vita quotidiana](A.01-introduzione_alla_programmazione_concorrente/02-multitasking-vita-quotidiana.md)<br>[Capitolo 3 – La concorrenza nei sistemi embedded: bare metal e RTOS](A.01-introduzione_alla_programmazione_concorrente/03-concorrenza-nei-sistemi-embedded.md) | [`01_led_sequenziale.ino`](A.01-introduzione_alla_programmazione_concorrente/esempi/01_led_sequenziale.ino) |
+| **[A.02 – Super-loop e polling](A.02-polling_e_super_loop/README.md)** | [Capitolo 4 – Super-loop e polling](A.02-polling_e_super_loop/01-polling-e-super-loop.md)<br>[Capitolo 5 – La comunicazione tra task](A.02-polling_e_super_loop/02-comunicazione-tra-task.md) | [`01_led_polling.ino`](A.02-polling_e_super_loop/esempi/01_led_polling.ino) e altri nove esempi |
+| **[A.03 – Interrupt](A.03-interrupt/README.md)** | [Capitolo 6 – Interrupt](A.03-interrupt/01-interrupt.md) | [`01_led_interrupt_essenziale.ino`](A.03-interrupt/esempi/01_led_interrupt_essenziale.ino), [`02_led_interrupt.ino`](A.03-interrupt/esempi/02_led_interrupt.ino), [`03_interrupt_task_separati.ino`](A.03-interrupt/esempi/03_interrupt_task_separati.ino), [`04_interrupt_pulsanti.ino`](A.03-interrupt/esempi/04_interrupt_pulsanti.ino), [`05_coda_eventi_isr.ino`](A.03-interrupt/esempi/05_coda_eventi_isr.ino), [`06_parametri_loop_isr.ino`](A.03-interrupt/esempi/06_parametri_loop_isr.ino) |
+| **[A.04 – Macchine a stati e multitasking cooperativo](A.04-FSM_e_multitasking_cooperativo/README.md)** | [Capitolo 7 – Multitasking cooperativo e macchine a stati](A.04-FSM_e_multitasking_cooperativo/01-multitasking-cooperativo-fsm.md) | nel testo |
+| **[A.05 – Introduzione agli RTOS: FreeRTOS](A.05-rtos/README.md)** | [Capitolo 8 – Introduzione agli RTOS (FreeRTOS)](A.05-rtos/01-rtos-freertos.md) | [`01_led_rtos.ino`](A.05-rtos/esempi/01_led_rtos.ino) |
+| **[A.06 – Comunicazione e sincronizzazione tra task](A.06-comunicazione_tra_task/README.md)** | [Capitolo 9 – Comunicazione e sincronizzazione tra task: code, semafori, mutex](A.06-comunicazione_tra_task/01-comunicazione-sincronizzazione.md) | nel testo |
+| **[A.07 – I problemi della concorrenza](A.07-problemi_della_concorrenza/README.md)** | [Capitolo 10 – I problemi della concorrenza: race condition, deadlock, inversione di priorità, starvation](A.07-problemi_della_concorrenza/01-problemi-della-concorrenza.md) | nel testo |
+| **[A.08 – I problemi classici di sincronizzazione](A.08-problemi_classici/README.md)** | [Capitolo 11 – I problemi classici di sincronizzazione](A.08-problemi_classici/01-problemi-classici.md) | nel testo |
+| **[A.09 – Parallelismo reale](A.09-parallelismo_reale/README.md)** | [Capitolo 12 – Parallelismo reale: sistemi multicore, DMA e periferiche hardware](A.09-parallelismo_reale/01-parallelismo-reale.md) | nel testo |
+| **[A.10 – Progettare, testare e fare debug](A.10-progettazione_test_e_debug/README.md)** | [Capitolo 13 – Progettare, testare e fare debug di sistemi concorrenti](A.10-progettazione_test_e_debug/01-progettazione-test-debug.md) | nel testo |
+| **[A.11 – Progetto finale](A.11-progetto_finale/README.md)** | [Capitolo 14 – Progetto finale: centralina di monitoraggio ambientale con allarme](A.11-progetto_finale/01-progetto-finale.md)<br>[Concorrenza nei sistemi embedded: tecniche, pattern e best practice](A.11-progetto_finale/02-riepilogo-tecniche-embedded.md) | nel testo |
 
-*Introduzione generale*
-
-1. [Introduzione alla programmazione concorrente](A.01-introduzione_alla_programmazione_concorrente/01-introduzione-alla-concorrenza.md)
-2. [Multitasking nella vita quotidiana](A.01-introduzione_alla_programmazione_concorrente/02-multitasking-vita-quotidiana.md)
-
-*Sistemi embedded: bare metal e RTOS*
-
-3. [La concorrenza nei sistemi embedded](A.01-introduzione_alla_programmazione_concorrente/03-concorrenza-nei-sistemi-embedded.md)
-4. [Super-loop e polling](A.01-introduzione_alla_programmazione_concorrente/04-polling-e-super-loop.md)
-5. [Interrupt](A.01-introduzione_alla_programmazione_concorrente/05-interrupt.md)
-6. [Multitasking cooperativo e macchine a stati](A.01-introduzione_alla_programmazione_concorrente/06-multitasking-cooperativo-fsm.md)
-7. [Introduzione agli RTOS (FreeRTOS)](A.01-introduzione_alla_programmazione_concorrente/07-rtos-freertos.md)
-8. [Comunicazione e sincronizzazione tra task](A.01-introduzione_alla_programmazione_concorrente/08-comunicazione-sincronizzazione.md)
-9. [I problemi della concorrenza](A.01-introduzione_alla_programmazione_concorrente/09-problemi-della-concorrenza.md)
-10. [Parallelismo reale: multicore e DMA](A.01-introduzione_alla_programmazione_concorrente/10-parallelismo-reale.md)
-11. [Progettare, testare e fare debug](A.01-introduzione_alla_programmazione_concorrente/11-progettazione-test-debug.md)
-12. [Progetto finale](A.01-introduzione_alla_programmazione_concorrente/12-progetto-finale.md)
-13. [Soluzioni dei quiz](A.01-introduzione_alla_programmazione_concorrente/13-soluzioni-quiz.md)
-
-💻 **Esempi pratici:** [esempi/](A.01-introduzione_alla_programmazione_concorrente/esempi/README.md) · **Esercitazioni:** [ES01 - Sistema Controllo LED](A.01-introduzione_alla_programmazione_concorrente/esercizi/ES01-SistemaControlloLED/README.md)
+🛠 **Esercitazione trasversale:** [ES01 – Sistema di controllo LED](A.01-introduzione_alla_programmazione_concorrente/esercizi/ES01-SistemaControlloLED/README.md), svolta un approccio per volta nei moduli A.01, A.02, A.03 e A.05 · 💻 [Confronto tra i quattro approcci](A.01-introduzione_alla_programmazione_concorrente/esempi/README.md) · [Setup di Wokwi](A.01-introduzione_alla_programmazione_concorrente/esempi/WOKWI_SETUP.md)
 
 ---
 
-### Modulo 2: Dal programma al processo
+## Parte B – Processi nei sistemi Linux
+
+### B.01 – Dal programma al processo
 
 📂 **Cartella del modulo:** [B.01-dal_programma_al_processo](B.01-dal_programma_al_processo/README.md)
 
@@ -47,7 +42,7 @@
 
 ---
 
-### Modulo 3: System call per la gestione dei processi
+### B.02 – System call per la gestione dei processi
 
 📂 **Cartella del modulo:** [B.02-system_call_per_la_gestione_dei_processi](B.02-system_call_per_la_gestione_dei_processi/README.md)
 
@@ -59,7 +54,7 @@
 
 ---
 
-### Modulo 4: Le system call exit e wait
+### B.03 – Le system call exit e wait
 
 📂 **Cartella del modulo:** [B.03-le_system_call_exit_e_wait](B.03-le_system_call_exit_e_wait/README.md)
 
@@ -72,7 +67,7 @@
 
 ---
 
-### Modulo 5: Le system call exec
+### B.04 – Le system call exec
 
 📂 **Cartella del modulo:** [B.04-le_system_call_exec](B.04-le_system_call_exec/README.md)
 
@@ -83,7 +78,7 @@
 
 ---
 
-### Modulo 6: Sincronizzazione dei processi tramite segnali
+### B.05 – Sincronizzazione dei processi tramite segnali
 
 📂 **Cartella del modulo:** [B.05-sincronizzazione_dei_processi_tramite_segnali](B.05-sincronizzazione_dei_processi_tramite_segnali/README.md)
 
@@ -94,7 +89,7 @@
 
 ---
 
-### Modulo 7: La comunicazione tra processi
+### B.06 – La comunicazione tra processi
 
 📂 **Cartella del modulo:** [B.06-la_comunicazione_tra_processi](B.06-la_comunicazione_tra_processi/README.md)
 
@@ -110,7 +105,9 @@
 
 ---
 
-### Modulo 8: I thread in Java – le basi
+## Parte C – I thread in Java
+
+### C.01 – I thread in Java – le basi
 
 📂 **Cartella del modulo:** [C.01-i_thread_java](C.01-i_thread_java/README.md)
 
@@ -123,20 +120,20 @@
 
 ---
 
-### Modulo 9: Comunicazione e sincronizzazione di base nei thread
+### C.02 – Comunicazione e sincronizzazione di base nei thread
 
-📂 **Cartella del modulo:** [C.02-comunicazione_e_sincronizzazione_base_nei_thread](C.02-comunicazione_e_sincronizzazione_base_nei_thread/README.md)
+📂 **Cartella del modulo:** [C.02-comunicazione_e_sincronizzazione_tra_thread](C.02-comunicazione_e_sincronizzazione_tra_thread/README.md)
 
-📘 **Guida del modulo** ([indice](C.02-comunicazione_e_sincronizzazione_base_nei_thread/README.md))
+📘 **Guida del modulo** ([indice](C.02-comunicazione_e_sincronizzazione_tra_thread/README.md))
 
-1. [Race condition e `synchronized`](C.02-comunicazione_e_sincronizzazione_base_nei_thread/01-race_condition_e_synchronized.md)
-2. [Comunicazione tra thread: `wait()` e `notify()`](C.02-comunicazione_e_sincronizzazione_base_nei_thread/02-comunicazione_tra_thread.md)
+1. [Race condition e `synchronized`](C.02-comunicazione_e_sincronizzazione_tra_thread/01-race_condition_e_synchronized.md)
+2. [Comunicazione tra thread: `wait()` e `notify()`](C.02-comunicazione_e_sincronizzazione_tra_thread/02-comunicazione_tra_thread.md)
 
-💻 **Esempi:** [14 programmi Java](C.02-comunicazione_e_sincronizzazione_base_nei_thread/esempi/README.md) · 🛠 **Esercizi:** [16 esercizi su tre livelli](C.02-comunicazione_e_sincronizzazione_base_nei_thread/esercizi/README.md) · 🍕 **Progetto:** [la pizzeria](C.02-comunicazione_e_sincronizzazione_base_nei_thread/esercizi/03-avanzato.md#progetto-di-fine-modulo-la-pizzeria)
+💻 **Esempi:** [14 programmi Java](C.02-comunicazione_e_sincronizzazione_tra_thread/esempi/README.md) · 🛠 **Esercizi:** [16 esercizi su tre livelli](C.02-comunicazione_e_sincronizzazione_tra_thread/esercizi/README.md) · 🍕 **Progetto:** [la pizzeria](C.02-comunicazione_e_sincronizzazione_tra_thread/esercizi/03-avanzato.md#progetto-di-fine-modulo-la-pizzeria)
 
 ---
 
-### Modulo 10: Sincronizzazione avanzata in Java
+### C.03 – Sincronizzazione avanzata in Java
 
 📂 **Cartella del modulo:** [C.03-sincronizzazione_avanzata_in_java](C.03-sincronizzazione_avanzata_in_java/README.md)
 
@@ -150,7 +147,7 @@
 
 ---
 
-### Modulo 11: La libreria `java.util.concurrent`
+### C.04 – La libreria `java.util.concurrent`
 
 📂 **Cartella del modulo:** [C.04-java_util_concurrent](C.04-java_util_concurrent/README.md) – 🚧 in preparazione (indice pronto): thread pool ed Executor, collezioni concorrenti, sincronizzatori.
 

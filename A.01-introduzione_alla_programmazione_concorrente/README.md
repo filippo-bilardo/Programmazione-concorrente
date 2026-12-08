@@ -1,95 +1,116 @@
-# Modulo 1 – Introduzione alla programmazione concorrente
+# A.01 – Introduzione alla programmazione concorrente
 
-*Guida al modulo: che cos’è la programmazione concorrente, come la usiamo ogni giorno e come si applica ai sistemi embedded, dal super-loop agli RTOS, con esempi, best practice, tip & trick, esercizi e quiz di autovalutazione.*
+*Che cos’è la concorrenza, come la usiamo ogni giorno e perché il firmware di un microcontrollore è quasi sempre concorrente. Si chiude con il primo, ingenuo, programma che fa “più cose insieme” con `delay()`.*
 
-Perché un programma dovrebbe fare “più cose insieme”? Il modulo parte da un’introduzione generale e dalle situazioni della vita quotidiana, poi affronta in modo completo la concorrenza nei **sistemi embedded**, sia **bare metal** (polling, interrupt, macchine a stati) sia con **RTOS** (FreeRTOS). I **sistemi con sistema operativo** (Linux) sono solo accennati: processi e thread sono l’argomento dei moduli successivi.
+| | |
+| --- | --- |
+| **Teoria** | [Capitolo 1 – Introduzione alla programmazione concorrente](01-introduzione-alla-concorrenza.md) · [Capitolo 2 – Multitasking nella vita quotidiana](02-multitasking-vita-quotidiana.md) · [Capitolo 3 – La concorrenza nei sistemi embedded: bare metal e RTOS](03-concorrenza-nei-sistemi-embedded.md) |
+| **Esempi** | [`01_led_sequenziale.ino`](esempi/01_led_sequenziale.ino) |
+| **Esercitazione** | [esercizi del capitolo](01-introduzione-alla-concorrenza.md#esercizi) · [quiz di autovalutazione](01-introduzione-alla-concorrenza.md#quiz-di-autovalutazione-1) · [ES01 – Approccio 1: codice sequenziale](esercizi/ES01-SistemaControlloLED/README.md#-approccio-1-codice-sequenziale-bloccante) |
+| **Materiale** | ESP32 DevKit V1 (o simulatore Wokwi), LED, resistenze da 220 Ω, pulsanti |
 
----
+## Obiettivi
 
-## Struttura della cartella
+- Capire che cosa significa “fare più cose insieme” e distinguere **concorrenza** e **parallelismo**.
+- Riconoscere i tre ambiti in cui si incontra la concorrenza: la **vita quotidiana**, i **sistemi embedded** (bare metal e RTOS) e i **sistemi con sistema operativo** (PC, server, Linux), fino ai **sistemi distribuiti** su più computer in rete.
+- Conoscere il lessico di base, i vantaggi della concorrenza e i problemi che introduce.
+- Costruire un’intuizione solida dei meccanismi concorrenti partendo da situazioni note.
+- Associare ogni situazione quotidiana al concetto informatico corrispondente.
+- Riconoscere perché il firmware di un microcontrollore è quasi sempre concorrente.
+- Conoscere i vincoli che rendono speciali i sistemi embedded.
+- Capire perché `delay()` è il primo ostacolo da superare.
+- Orientarsi tra le tecniche, dal bare metal all’RTOS, che i capitoli successivi trattano in dettaglio.
+- Sapere che le attività comunicano con memoria condivisa o con scambio di messaggi (approfondito nel [capitolo 5](../A.02-polling_e_super_loop/02-comunicazione-tra-task.md)).
 
-```
-A.01-introduzione_alla_programmazione_concorrente/
-├── README.md                 ← sei qui: indice del modulo
-├── 01-…md … 13-…md           ← GUIDA in 13 capitoli
-├── img/                      ← immagini usate nei capitoli
-├── esempi/                   ← sketch Arduino: 3 LED con i quattro approcci
-└── esercizi/                 ← esercitazioni di laboratorio con template e soluzioni
-```
+## Contenuti
 
----
+**[Capitolo 1 – Introduzione alla programmazione concorrente](01-introduzione-alla-concorrenza.md)**
 
-## 📘 Guida
+- [1.1 Fare più cose “insieme”](01-introduzione-alla-concorrenza.md#11-fare-più-cose-insieme)
+- [1.2 Concorrenza e parallelismo](01-introduzione-alla-concorrenza.md#12-concorrenza-e-parallelismo)
+- [1.3 Programmi sequenziali e programmi concorrenti](01-introduzione-alla-concorrenza.md#13-programmi-sequenziali-e-programmi-concorrenti)
+- [1.4 Dove si incontra la concorrenza: tre mondi](01-introduzione-alla-concorrenza.md#14-dove-si-incontra-la-concorrenza-tre-mondi)
+- [1.5 Perché conviene: vantaggi e costi](01-introduzione-alla-concorrenza.md#15-perché-conviene-vantaggi-e-costi)
+- [1.6 I problemi di sincronizzazione (cenni)](01-introduzione-alla-concorrenza.md#16-i-problemi-di-sincronizzazione-cenni)
+- [1.7 La comunicazione tra attività (cenni)](01-introduzione-alla-concorrenza.md#17-la-comunicazione-tra-attività-cenni)
+- [1.8 Lessico essenziale](01-introduzione-alla-concorrenza.md#18-lessico-essenziale)
+- [1.9 Il percorso della parte A](01-introduzione-alla-concorrenza.md#19-il-percorso-della-parte-a)
 
-### Parte 1 – Introduzione generale
+**[Capitolo 2 – Multitasking nella vita quotidiana](02-multitasking-vita-quotidiana.md)**
 
-| # | Capitolo | Argomenti principali | Esempi |
+- [2.1 Il cuoco sequenziale e il cuoco concorrente](02-multitasking-vita-quotidiana.md#21-il-cuoco-sequenziale-e-il-cuoco-concorrente)
+- [2.2 In cucina: preparare una cena](02-multitasking-vita-quotidiana.md#22-in-cucina-preparare-una-cena)
+- [2.3 Altri scenari quotidiani](02-multitasking-vita-quotidiana.md#23-altri-scenari-quotidiani)
+- [2.4 Multitasking umano e multitasking di un computer](02-multitasking-vita-quotidiana.md#24-multitasking-umano-e-multitasking-di-un-computer)
+- [2.5 Cosa insegnano queste analogie](02-multitasking-vita-quotidiana.md#25-cosa-insegnano-queste-analogie)
+
+**[Capitolo 3 – La concorrenza nei sistemi embedded: bare metal e RTOS](03-concorrenza-nei-sistemi-embedded.md)**
+
+- [3.1 Che cos’è un sistema embedded](03-concorrenza-nei-sistemi-embedded.md#31-che-cosè-un-sistema-embedded)
+- [3.2 Perché un firmware è concorrente](03-concorrenza-nei-sistemi-embedded.md#32-perché-un-firmware-è-concorrente)
+- [3.3 Che cosa rende speciali i sistemi embedded](03-concorrenza-nei-sistemi-embedded.md#33-che-cosa-rende-speciali-i-sistemi-embedded)
+- [3.4 Il primo problema: `delay()`](03-concorrenza-nei-sistemi-embedded.md#34-il-primo-problema-delay)
+- [3.5 Bare metal e RTOS](03-concorrenza-nei-sistemi-embedded.md#35-bare-metal-e-rtos)
+- [3.6 La mappa delle tecniche](03-concorrenza-nei-sistemi-embedded.md#36-la-mappa-delle-tecniche)
+
+
+## Esempi
+
+| Sketch | Che cosa mostra |
+| --- | --- |
+| [`01_led_sequenziale.ino`](esempi/01_led_sequenziale.ino) | Tre LED fatti lampeggiare uno dopo l’altro con `delay()`: il codice bloccante e i suoi limiti |
+
+Il circuito è lo stesso per tutti gli esempi della parte A: vedi il [setup del simulatore Wokwi](esempi/WOKWI_SETUP.md) e il [confronto tra i quattro approcci](esempi/README.md).
+
+## Come svolgere l’esercitazione
+
+1. Leggi il capitolo e prova gli esempi.
+2. Svolgi gli esercizi in ordine di difficoltà: ★ base, ★★ intermedio, ★★★ avanzato.
+3. Rispondi al quiz senza guardare il testo, poi controlla le soluzioni in fondo al capitolo.
+4. Realizza l’**approccio 1** (codice sequenziale) dell’esercitazione [ES01 – Sistema di controllo LED](esercizi/ES01-SistemaControlloLED/README.md).
+
+## La parte A del corso
+
+La parte A introduce la programmazione concorrente e la applica ai **sistemi embedded**, sia **bare metal** (polling, interrupt, macchine a stati) sia con un **RTOS** (FreeRTOS). Si usa sempre la stessa scheda, l’**ESP32 DevKit V1**. I sistemi con sistema operativo sono solo accennati: processi e thread sono l’argomento delle parti B e C.
+
+È divisa in undici moduli. Ogni modulo è un’**esercitazione di laboratorio**: un capitolo di teoria, esempi da provare, esercizi a difficoltà crescente e un quiz con le soluzioni.
+
+| Modulo | Capitolo | Argomenti | Come si usa l’ESP32 |
 | --- | --- | --- | --- |
-| 1 | [Introduzione alla programmazione concorrente](01-introduzione-alla-concorrenza.md) | Sequenziale e concorrente, concorrenza vs parallelismo, non determinismo, i tre mondi (vita quotidiana, embedded, sistemi operativi), vantaggi, cenni ai problemi di sincronizzazione, lessico | – |
-| 2 | [Multitasking nella vita quotidiana](02-multitasking-vita-quotidiana.md) | Cuoco sequenziale e concorrente, analogie per polling, interrupt, priorità, mutua esclusione, code; limiti del multitasking umano | – |
+| **A.01** – [Introduzione](README.md) | 1–3 | Concorrenza e parallelismo, vita quotidiana, sistemi embedded, il problema di `delay()` | bare metal |
+| **A.02** – [Super-loop e polling](../A.02-polling_e_super_loop/README.md) | 4–5 | Codice bloccante, `millis()`, debounce, latenza del ciclo; la comunicazione tra task e la sua realizzazione nel super-loop | bare metal |
+| **A.03** – [Interrupt](../A.03-interrupt/README.md) | 6 | ISR, `volatile`, sezioni critiche, interrupt da timer | bare metal |
+| **A.04** – [Macchine a stati e multitasking cooperativo](../A.04-FSM_e_multitasking_cooperativo/README.md) | 7 | FSM, scheduler a tabella, task come oggetti, TaskScheduler | bare metal |
+| **A.05** – [RTOS: FreeRTOS](../A.05-rtos/README.md) | 8 | Task, stati, priorità, tick, `vTaskDelayUntil` | FreeRTOS |
+| **A.06** – [Comunicazione tra task](../A.06-comunicazione_tra_task/README.md) | 9 | Code, semafori, mutex, notifiche | FreeRTOS |
+| **A.07** – [Problemi della concorrenza](../A.07-problemi_della_concorrenza/README.md) | 10 | Race condition, atomicità, deadlock, inversione di priorità, starvation | FreeRTOS |
+| **A.08** – [Problemi classici](../A.08-problemi_classici/README.md) | 11 | Produttore–consumatore, lettori–scrittori, filosofi, barbiere | FreeRTOS |
+| **A.09** – [Parallelismo reale](../A.09-parallelismo_reale/README.md) | 12 | Due core, spinlock, DMA, legge di Amdahl | FreeRTOS, due core |
+| **A.10** – [Progettazione, test e debug](../A.10-progettazione_test_e_debug/README.md) | 13 | Dai requisiti ai task, RMA, watchdog, tracing, test | FreeRTOS |
+| **A.11** – [Progetto finale](../A.11-progetto_finale/README.md) | 14 | Centralina di monitoraggio ambientale, riepilogo delle tecniche | FreeRTOS, due core |
 
-### Parte 2 – Sistemi embedded: bare metal e RTOS
+### Il filo conduttore: tre LED, quattro approcci
 
-| # | Capitolo | Argomenti principali | Esempi |
-| --- | --- | --- | --- |
-| 3 | [La concorrenza nei sistemi embedded](03-concorrenza-nei-sistemi-embedded.md) | Microcontrollori e firmware, vincoli dei sistemi embedded, il problema di `delay()`, bare metal e RTOS, mappa delle tecniche | [`01_led_sequenziale.ino`](esempi/01_led_sequenziale.ino) |
-| 4 | [Super-loop e polling](04-polling-e-super-loop.md) | `millis()` non bloccante, debounce, latenza del ciclo, responsività, caso di studio: irrigazione intelligente | [`02_led_polling.ino`](esempi/02_led_polling.ino) |
-| 5 | [Interrupt](05-interrupt.md) | Meccanismo, sorgenti su Arduino Uno, regole per le ISR, `volatile`, sezioni critiche, interrupt da timer, polling o interrupt | [`03_led_interrupt.ino`](esempi/03_led_interrupt.ino), [`03_led_interrupt_essenziale.ino`](esempi/03_led_interrupt_essenziale.ino), [`03_interrupt_task_separati.ino`](esempi/03_interrupt_task_separati.ino) |
-| 6 | [Multitasking cooperativo e macchine a stati](06-multitasking-cooperativo-fsm.md) | FSM, scheduler a tabella, task come oggetti, libreria TaskScheduler, cooperativo vs preemptive | – |
-| 7 | [Introduzione agli RTOS (FreeRTOS)](07-rtos-freertos.md) | Task, stati, priorità, tick, strategie di scheduling, `vTaskDelayUntil`, FreeRTOS su Uno ed ESP32 | [`04_led_rtos.ino`](esempi/04_led_rtos.ino) |
-| 8 | [Comunicazione e sincronizzazione tra task](08-comunicazione-sincronizzazione.md) | Code, semafori, mutex, notifiche, event group, pattern gatekeeper | – |
-| 9 | [I problemi della concorrenza](09-problemi-della-concorrenza.md) | Race condition, atomicità, deadlock e condizioni di Coffman, inversione di priorità, starvation, livelock; produttore–consumatore, lettori–scrittori, filosofi, barbiere con FreeRTOS; prevenzione e diagnosi | – |
-| 10 | [Parallelismo reale](10-parallelismo-reale.md) | Dual core ESP32, spinlock, DMA, double buffering, legge di Amdahl, cenni sul parallelismo nei PC | – |
-| 11 | [Progettare, testare e fare debug](11-progettazione-test-debug.md) | Dai requisiti ai task, Rate Monotonic Analysis, watchdog, tracing, test, consumi, checklist | – |
-| 12 | [Progetto finale](12-progetto-finale.md) | Centralina di monitoraggio ambientale con allarme su ESP32 | – |
-| 13 | [Soluzioni dei quiz](13-soluzioni-quiz.md) | Risposte e griglia di autovalutazione | – |
+Lo stesso compito, far lampeggiare tre LED con periodi diversi, è risolto con le quattro tecniche principali: sequenziale (A.01), polling (A.02), interrupt (A.03) e FreeRTOS (A.05). Gli esempi sono nelle cartelle `esempi/` dei moduli; il [confronto tra i quattro approcci](esempi/README.md) e il [setup del simulatore Wokwi](esempi/WOKWI_SETUP.md) sono qui in A.01.
 
-### Sistemi con sistema operativo
+L’esercitazione [ES01 – Sistema di controllo LED](esercizi/ES01-SistemaControlloLED/README.md), con template, soluzioni e test hardware, accompagna i moduli A.01, A.02, A.03 e A.05: ogni modulo ne svolge un approccio.
 
-Nel modulo ne trovi solo un cenno ([paragrafo 1.4](01-introduzione-alla-concorrenza.md#nei-sistemi-con-sistema-operativo-cenni), con richiami nei capitoli 7 e 10). Processi e thread su Linux, con i relativi strumenti di sincronizzazione, sono trattati in dettaglio nei moduli successivi del corso (vedi l’[indice del corso](../README.md)).
+### Hardware e strumenti
 
-### Come usare la guida
+- **ESP32 DevKit V1** (due core a 240 MHz, 520 KB di RAM, FreeRTOS integrato) per tutti i moduli, programmata con l’Arduino IDE e il core **Arduino-ESP32 3.x**. Nei moduli A.01–A.04 la usiamo come un microcontrollore semplice (*bare metal*), dal modulo A.05 con FreeRTOS.
+- In alternativa il simulatore online [Wokwi](https://wokwi.com): la [guida](esempi/WOKWI_SETUP.md) descrive il circuito comune e i pin da usare.
+- LED, pulsanti, resistenze, un potenziometro o una LDR, un buzzer, un display LCD 16×2 con interfaccia I²C.
 
-**Percorso consigliato**
-
-```
-Cap. 1–2   Introduzione generale e vita quotidiana  → che cos'è la concorrenza
-Cap. 3     Sistemi embedded                         → perché un firmware è concorrente
-Cap. 4–6   Bare metal                               → polling, interrupt, FSM (Arduino Uno)
-Cap. 7–9   RTOS                                     → task, sincronizzazione, problemi (ESP32)
-Cap. 10–11 Parallelismo e progettazione             → multicore, DMA, test, debug
-Cap. 12    Progetto finale                          → tutto insieme
-```
-
-1. Leggi i capitoli 1–2 per le idee di base.
-2. Studia il capitolo 3 e prova l’esempio `01`; poi studia il capitolo 4, prova l’esempio `02` e svolgi gli approcci 1 e 2 dell’esercitazione ES01.
-3. Studia i capitoli 5–6, prova gli esempi `03` e svolgi l’approccio 3 di ES01.
-4. Studia il capitolo 7, prova l’esempio `04` e svolgi l’approccio 4 di ES01.
-5. Prosegui con i capitoli 8–12.
-
-**Struttura di ogni capitolo**
-
-- **Obiettivi**: cosa saprai fare al termine.
-- **Contenuti ed esempi**: teoria breve, codice commentato, schemi.
-- **Best practice** e **Tip & trick**: regole d’oro e scorciatoie dell’esperienza.
-- **Esercizi**: a difficoltà crescente (★ base, ★★ intermedio, ★★★ avanzato).
-- **Quiz di autovalutazione**: quattro domande a scelta multipla; le risposte sono nel [capitolo 13](13-soluzioni-quiz.md).
-
-**Hardware e strumenti consigliati**
-
-- Arduino Uno (ATmega328P, 8 bit, un solo core) per i capitoli sul polling e sugli interrupt.
-- ESP32 classico o ESP32-S3 (due core, FreeRTOS integrato) per gli RTOS e il parallelismo reale.
-- In alternativa il simulatore online [Wokwi](https://wokwi.com) (vedi [guida al setup](esempi/WOKWI_SETUP.md)) o una scheda STM32 / Raspberry Pi Pico.
-- LED, pulsanti, resistenze, un sensore analogico (potenziometro o LDR), un buzzer, un display.
+| Componente | GPIO |
+| --- | --- |
+| LED rosso, verde, blu | 25, 26, 27 |
+| Pulsanti (verso GND, `INPUT_PULLUP`) | 18, 19 |
+| Potenziometro o LDR (ADC1) | 34 |
+| Buzzer | 23 |
+| Pompa o relè (simulati con un LED) | 4 |
+| LCD e sensori I²C | SDA 21, SCL 22 |
 
 **Prerequisiti**: linguaggio C/C++ di base, uso delle porte digitali e analogiche, conoscenza elementare di un’architettura a microprocessore.
-
----
-
-## 💻 Esempi ed esercitazioni
-
-- **[Esempi](esempi/README.md)**: lo stesso compito (tre LED con periodi diversi) risolto in quattro modi, più il [setup del simulatore Wokwi](esempi/WOKWI_SETUP.md).
-- **[ES01 – Sistema di controllo LED](esercizi/ES01-SistemaControlloLED/README.md)**: esercitazione guidata con template, soluzioni e test hardware per i quattro approcci (capitoli 3–7).
 
 ### Progetti Wokwi di riferimento
 
@@ -103,16 +124,14 @@ Cap. 12    Progetto finale                          → tutto insieme
 | [My_Led_Pulsanti_task](https://wokwi.com/projects/387463839792162817) | LED e pulsanti come task |
 | [GestioneParcheggio_Task_OOP](https://wokwi.com/projects/423301259081486337) | Caso di studio: gestione di un parcheggio |
 
----
-
-## Per approfondire
+### Per approfondire
 
 - *Mastering the FreeRTOS Real Time Kernel* (guida gratuita di Richard Barry, sul sito di FreeRTOS).
 - Documentazione ufficiale di **FreeRTOS** e di **ESP-IDF** (sezioni su task, code, semafori, SMP).
 - Qing Li, Caroline Yao, *Real-Time Concepts for Embedded Systems*.
 - Elecia White, *Making Embedded Systems*.
-- Per esperimenti senza hardware: simulatore **Wokwi** per Arduino, ESP32 e Raspberry Pi Pico.
+
 
 ---
 
-[⬅ Indice del corso](../README.md) · [Modulo 2 – Dal programma al processo ➡](../B.01-dal_programma_al_processo/)
+[⬅ Indice del corso](../README.md) · [A.02 – Super-loop e polling ➡](../A.02-polling_e_super_loop/README.md)

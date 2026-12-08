@@ -4,13 +4,17 @@
  * SOLUZIONE - Approccio 2: Polling (millis)
  * ============================================================================
  * 
+ * Scheda: ESP32 DevKit V1 (core Arduino-ESP32 3.x)
+ * BTN1 GPIO 18, BTN2 GPIO 19 (verso GND, INPUT_PULLUP: premuto = LOW)
+ * LED1 GPIO 25, LED2 GPIO 26
+ * 
  * Implementazione completa con millis() - codice non-bloccante
  */
 
-const int BTN1_PIN = 2;
-const int BTN2_PIN = 3;
-const int LED1_PIN = 8;
-const int LED2_PIN = 9;
+const int BTN1_PIN = 18;  // Pulsante 1 (verso GND, INPUT_PULLUP)
+const int BTN2_PIN = 19;  // Pulsante 2 (verso GND, INPUT_PULLUP)
+const int LED1_PIN = 25;  // LED rosso
+const int LED2_PIN = 26;  // LED verde
 
 const unsigned long BLINK_INTERVAL = 100;  // 100ms
 const unsigned long DEBOUNCE_DELAY = 50;   // 50ms
@@ -25,13 +29,13 @@ bool led2_state = LOW;
 bool led2_blinking = false;
 
 // Variabili debouncing BTN1
-int btn1_lastState = LOW;
-int btn1_currentState;
+int btn1_lastState = HIGH;     // a riposo il pull-up porta il pin a HIGH
+int btn1_currentState = HIGH;
 unsigned long btn1_lastDebounceTime = 0;
 
 // Variabili debouncing BTN2
-int btn2_lastState = LOW;
-int btn2_currentState;
+int btn2_lastState = HIGH;
+int btn2_currentState = HIGH;
 unsigned long btn2_lastDebounceTime = 0;
 
 // Statistiche
@@ -40,11 +44,11 @@ unsigned long btn2_pressCount = 0;
 unsigned long lastStatsTime = 0;
 
 void setup() {
-  Serial.begin(9600);
+  Serial.begin(115200);
   Serial.println("=== ES01 - Approccio 2: Polling ===\n");
   
-  pinMode(BTN1_PIN, INPUT);
-  pinMode(BTN2_PIN, INPUT);
+  pinMode(BTN1_PIN, INPUT_PULLUP);  // premuto = LOW
+  pinMode(BTN2_PIN, INPUT_PULLUP);
   pinMode(LED1_PIN, OUTPUT);
   pinMode(LED2_PIN, OUTPUT);
   
@@ -66,8 +70,8 @@ void loop() {
     if (reading1 != btn1_currentState) {
       btn1_currentState = reading1;
       
-      if (btn1_currentState == HIGH) {
-        // Premuto
+      if (btn1_currentState == LOW) {
+        // Premuto (INPUT_PULLUP: premuto = LOW)
         led1_blinking = true;
         btn1_pressCount++;
         Serial.println("[BTN1] Premuto");
@@ -94,7 +98,7 @@ void loop() {
     if (reading2 != btn2_currentState) {
       btn2_currentState = reading2;
       
-      if (btn2_currentState == HIGH) {
+      if (btn2_currentState == LOW) {
         // Premuto
         led2_blinking = true;
         btn2_pressCount++;

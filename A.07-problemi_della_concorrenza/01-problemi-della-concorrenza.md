@@ -1,12 +1,12 @@
-# Capitolo 9 – I problemi della concorrenza: race condition, deadlock, inversione di priorità, starvation
+# Capitolo 10 – I problemi della concorrenza: race condition, deadlock, inversione di priorità, starvation
 
-> [← Comunicazione e sincronizzazione tra task: code, semafori, mutex](08-comunicazione-sincronizzazione.md) · [Indice](README.md) · [Parallelismo reale: sistemi multicore, DMA e periferiche hardware →](10-parallelismo-reale.md)
+> [← Comunicazione e sincronizzazione tra task: code, semafori, mutex](../A.06-comunicazione_tra_task/01-comunicazione-sincronizzazione.md) · [Indice del modulo](README.md) · [I problemi classici di sincronizzazione →](../A.08-problemi_classici/01-problemi-classici.md)
 
 ## Obiettivi
 
 - Riconoscere e spiegare i difetti tipici dei sistemi concorrenti: race condition, deadlock, inversione di priorità, starvation e livelock.
 - Capire che cos’è un’operazione **atomica** e come la garantiscono l’hardware e il linguaggio.
-- Applicare le contromisure corrette e risolvere i problemi classici di sincronizzazione (produttore–consumatore, lettori–scrittori, filosofi, barbiere).
+- Applicare le contromisure corrette: mutex, ordine dei lock, timeout, priority inheritance.
 - Leggere i sintomi di un bug concorrente.
 
 I bug di concorrenza sono i più insidiosi perché:
@@ -16,9 +16,9 @@ I bug di concorrenza sono i più insidiosi perché:
 - **dipendono dai tempi**: carico della CPU, durata delle ISR, priorità, velocità delle periferiche;
 - **scompaiono quando li cerchi**: una `Serial.print()` o un breakpoint cambiano la temporizzazione e il bug sparisce (per questo si chiamano *heisenbug*).
 
-In questo capitolo i problemi, introdotti a grandi linee nel [paragrafo 1.6](01-introduzione-alla-concorrenza.md#16-i-problemi-di-sincronizzazione-cenni), sono studiati nel firmware, con gli interrupt e con i task di FreeRTOS. Gli stessi concetti valgono per processi e thread su Linux, dove saranno ripresi nei moduli successivi.
+In questo capitolo i problemi, introdotti a grandi linee nel [paragrafo 1.6](../A.01-introduzione_alla_programmazione_concorrente/01-introduzione-alla-concorrenza.md#16-i-problemi-di-sincronizzazione-cenni), sono studiati nel firmware, con gli interrupt e con i task di FreeRTOS. Gli stessi concetti valgono per processi e thread su Linux, dove saranno ripresi nelle parti B e C del corso.
 
-## 9.1 Race condition (corsa critica)
+## 10.1 Race condition (corsa critica)
 
 Si ha una race condition quando il risultato dipende dall’ordine in cui avvengono gli accessi a un dato condiviso: le attività “fanno a gara” e il risultato cambia a seconda di chi arriva prima.
 
@@ -37,7 +37,7 @@ ADD   R1, 1             ; 2) lo incrementa nel registro
 STORE [contatore], R1   ; 3) lo riscrive in memoria
 ```
 
-Tra il passo 1 e il passo 3 il kernel (o un’ISR) può togliere la CPU al task. Su un AVR a 8 bit è anche peggio: un `int` è di 16 bit e ogni passo richiede due istruzioni.
+Tra il passo 1 e il passo 3 il kernel (o un’ISR) può togliere la CPU al task. Sull’ESP32 c’è un rischio in più: i due task possono girare **nello stesso istante** sui due core e leggere entrambi il valore vecchio. Su un microcontrollore a 8 bit, come l’ATmega328P dell’Arduino Uno, è anche peggio: un `int` è di 16 bit e ogni passo richiede due istruzioni.
 
 | Passo | Task A | Task B | contatore in memoria |
 | --- | --- | --- | --- |
@@ -93,7 +93,7 @@ xSemaphoreGive(mutex);
 
 La soluzione migliore è spesso **non condividere**: ogni dato ha un solo proprietario e gli altri gli inviano messaggi.
 
-## 9.2 Atomicità
+## 10.2 Atomicità
 
 Un’operazione è **atomica** (dal greco *átomos*, indivisibile) se, vista dalle altre attività, avviene **tutta insieme o per niente**: nessuno può osservarne uno stato intermedio.
 
@@ -109,9 +109,9 @@ Le tre proprietà di un’operazione atomica:
 
 | Livello | Come | Esempi |
 | --- | --- | --- |
-| Singola lettura o scrittura | L’hardware trasferisce in un colpo solo un dato della larghezza nativa | Un byte su AVR; una parola a 32 bit allineata su ESP32 e Cortex-M |
+| Singola lettura o scrittura | L’hardware trasferisce in un colpo solo un dato della larghezza nativa | Una parola a 32 bit allineata su ESP32 e Cortex-M (un solo byte sui microcontrollori a 8 bit) |
 | Istruzioni atomiche speciali | Lettura, modifica e scrittura indivisibili | ARM Cortex-M `LDREX`/`STREX`; ESP32 (Xtensa) `S32C1I` |
-| Sezione critica | Si impedisce agli altri di intervenire | `noInterrupts()` su core singolo, spinlock su multicore, mutex |
+| Sezione critica | Si impedisce agli altri di intervenire | Spinlock con `portENTER_CRITICAL()` sull’ESP32 multicore, `noInterrupts()` sui microcontrollori a un core, mutex |
 | Linguaggio e librerie | Tipi atomici che usano le istruzioni speciali | C++ `std::atomic`, C11 `_Atomic` |
 
 ### Le primitive hardware: TAS, FAA, CAS
@@ -143,9 +143,9 @@ void incrementa() {
 
 Le strutture dati costruite così si dicono **lock-free**: nessun task resta bloccato in attesa di un lock.
 
-> ⚠️ Sull’Arduino Uno (AVR) la libreria standard non offre `<atomic>`. Per leggere o scrivere in modo atomico una variabile a 16 o 32 bit condivisa con un’ISR si usa una sezione critica: `noInterrupts()` / `interrupts()` (capitolo 5) oppure la macro `ATOMIC_BLOCK(ATOMIC_RESTORESTATE) { ... }` di `<util/atomic.h>`.
+> 💡 Sull’ESP32 `std::atomic` è disponibile (`#include <atomic>`) e va bene per contatori e flag condivisi tra task. Quando i dati condivisi sono **più di uno**, o sono condivisi con un’ISR, si usa una sezione critica: `portENTER_CRITICAL(&mux)` / `portEXIT_CRITICAL(&mux)` ([capitolo 6](../A.03-interrupt/01-interrupt.md#64-sezioni-critiche-e-dati-condivisi)). Su microcontrollori più semplici, come l’Arduino Uno, `<atomic>` non c’è e si usano `noInterrupts()` / `interrupts()`.
 
-## 9.3 Deadlock (stallo)
+## 10.3 Deadlock (stallo)
 
 Due o più task si bloccano per sempre perché ciascuno attende una risorsa trattenuta da un altro. A differenza di un rallentamento, un deadlock **non si risolve da solo**: le risorse coinvolte restano bloccate e il blocco può propagarsi agli altri task che le chiedono.
 
@@ -202,7 +202,7 @@ void usaI2CeSPI() {
       }
       xSemaphoreGive(mutexI2C);        // non trattengo I2C mentre aspetto SPI
     }
-    vTaskDelay(pdMS_TO_TICKS(random(1, 20)));   // attesa casuale prima di riprovare (par. 9.5)
+    vTaskDelay(pdMS_TO_TICKS(random(1, 20)));   // attesa casuale prima di riprovare (par. 10.5)
   }
 }
 ```
@@ -211,11 +211,11 @@ Altre regole utili:
 
 - **Un solo mutex** per più risorse sempre usate insieme, oppure un task *gatekeeper* per ciascuna.
 - Non chiamare funzioni sconosciute (callback, librerie) mentre si possiede un lock: potrebbero prenderne altri.
-- Rilevamento: il **watchdog** con supervisore (capitolo 11) riporta in vita il sistema e, se la causa del riavvio viene registrata, indica quale task si era bloccato.
+- Rilevamento: il **watchdog** con supervisore ([capitolo 13](../A.10-progettazione_test_e_debug/01-progettazione-test-debug.md)) riporta in vita il sistema e, se la causa del riavvio viene registrata, indica quale task si era bloccato.
 
-Un esempio didattico classico è la **cena dei filosofi**, che vedremo nel paragrafo 9.6.
+Un esempio didattico classico è la **cena dei filosofi**, che vedremo nel [capitolo 12](../A.09-parallelismo_reale/01-parallelismo-reale.md).
 
-## 9.4 Inversione di priorità
+## 10.4 Inversione di priorità
 
 Tre task: **H** (alta priorità), **M** (media), **L** (bassa). L prende un mutex. H diventa pronto, prelazione su L, poi tenta di prendere lo stesso mutex e si blocca. Ora M, che non usa il mutex, diventa pronto e prelaziona L: L non può finire e rilasciare il mutex, quindi **H attende M**, pur avendo priorità maggiore.
 
@@ -248,7 +248,7 @@ Contromisure:
 - **Priority ceiling**: il mutex ha una priorità “soffitto” pari a quella del task più prioritario che lo usa; chi lo prende sale subito a quella priorità.
 - Sezioni critiche brevissime e poche risorse condivise tra task di priorità molto diverse.
 
-## 9.5 Starvation e livelock
+## 10.5 Starvation e livelock
 
 ### Starvation (inedia)
 
@@ -256,7 +256,7 @@ Un task non ottiene mai, o per un tempo indefinitamente lungo, la CPU o una riso
 
 - **priorità fisse** con task prioritari che non si bloccano mai: quelli a priorità minore non girano;
 - **contesa su un lock** in cui alcuni task, più veloci o più fortunati, riprendono il lock prima degli altri;
-- **lettori–scrittori** con precedenza ai lettori: se arrivano sempre nuovi lettori, lo scrittore attende per sempre (paragrafo 9.6).
+- **lettori–scrittori** con precedenza ai lettori: se arrivano sempre nuovi lettori, lo scrittore attende per sempre ([capitolo 12](../A.09-parallelismo_reale/01-parallelismo-reale.md)).
 
 Contromisure: i task ad alta priorità devono **bloccarsi** su eventi; si può usare l’**aging**, cioè innalzare gradualmente la priorità di chi attende da molto; si preferiscono politiche eque (in FreeRTOS i task in attesa su una coda o un semaforo vengono serviti in ordine di priorità e, a pari priorità, in ordine di arrivo).
 
@@ -271,7 +271,7 @@ t2:  A ↓   ↓ B      entrambi si spostano a destra… di nuovo di fronte
 ...  all'infinito
 ```
 
-Succede, ad esempio, quando due task che usano la strategia del timeout (paragrafo 9.3) rilasciano e ritentano **dopo lo stesso tempo**: si ripresentano sempre insieme. Soluzione: tempi di ritentativo **casuali** (*random back-off*), come il `random(1, 20)` dell’esempio precedente.
+Succede, ad esempio, quando due task che usano la strategia del timeout ([paragrafo 10.3](#103-deadlock-stallo)) rilasciano e ritentano **dopo lo stesso tempo**: si ripresentano sempre insieme. Soluzione: tempi di ritentativo **casuali** (*random back-off*), come il `random(1, 20)` dell’esempio precedente.
 
 ### Deadlock, starvation e livelock a confronto
 
@@ -285,167 +285,7 @@ Succede, ad esempio, quando due task che usano la strategia del timeout (paragra
 | Rimedio | Ordine dei lock, timeout | Task prioritari che si bloccano, aging | Ritentativi con attesa casuale |
 | Analogia | Incrocio bloccato | Fila in cui qualcuno passa sempre davanti | Due persone che si scansano dalla stessa parte |
 
-## 9.6 I problemi classici di sincronizzazione
-
-Sono piccoli “modelli” proposti da Dijkstra e altri negli anni Sessanta e Settanta. Ognuno rappresenta una famiglia di situazioni reali e serve a mettere alla prova gli strumenti di sincronizzazione.
-
-| Problema | Situazione reale su MCU | Strumenti |
-| --- | --- | --- |
-| **Produttore–consumatore** | Sensore → elaborazione, ISR → task | Coda (capitolo 8) o due semafori contatori e un mutex |
-| **Lettori–scrittori** | Configurazione letta da molti task e modificata raramente | Contatore dei lettori, mutex, semaforo |
-| **Cena dei filosofi** | Task che hanno bisogno di due risorse insieme (I²C e SPI) | Ordine globale dei lock, “cameriere” |
-| **Barbiere addormentato** | Task di servizio con una coda di richieste di lunghezza limitata | Semafori contatori, scarto delle richieste in eccesso |
-
-> 📖 Gli stessi problemi, risolti con processi e thread su Linux, saranno ripresi nei moduli successivi del corso.
-
-### Produttore–consumatore (buffer limitato)
-
-Il produttore deve fermarsi quando il buffer è pieno, il consumatore quando è vuoto. Una coda FreeRTOS (paragrafo 8.2) risolve il problema da sola; ecco che cosa fa al suo interno, con due semafori contatori e un mutex:
-
-```cpp
-const int N = 5;
-int buffer[N];
-int in = 0, out = 0;
-SemaphoreHandle_t postiLiberi, elementiPronti, mutexBuf;
-
-// nel setup:
-//   postiLiberi    = xSemaphoreCreateCounting(N, N);   // all'inizio N posti liberi
-//   elementiPronti = xSemaphoreCreateCounting(N, 0);   // e nessun elemento
-//   mutexBuf       = xSemaphoreCreateMutex();
-
-void inserisci(int v) {                               // produttore
-  xSemaphoreTake(postiLiberi, portMAX_DELAY);         // attende un posto libero
-  xSemaphoreTake(mutexBuf, portMAX_DELAY);
-  buffer[in] = v;  in = (in + 1) % N;
-  xSemaphoreGive(mutexBuf);
-  xSemaphoreGive(elementiPronti);                     // un elemento in più
-}
-
-int preleva() {                                       // consumatore
-  xSemaphoreTake(elementiPronti, portMAX_DELAY);      // attende un elemento
-  xSemaphoreTake(mutexBuf, portMAX_DELAY);
-  int v = buffer[out];  out = (out + 1) % N;
-  xSemaphoreGive(mutexBuf);
-  xSemaphoreGive(postiLiberi);                        // un posto libero in più
-  return v;
-}
-```
-
-L’ordine conta: si attende il semaforo contatore **prima** di prendere il mutex. Al contrario, un produttore che prende il mutex e poi attende un posto libero bloccherebbe il consumatore, l’unico che può liberarlo: deadlock.
-
-### Lettori–scrittori
-
-Più lettori possono accedere insieme alla risorsa, perché non la modificano; uno scrittore deve averla in esclusiva.
-
-```cpp
-SemaphoreHandle_t mutexLettori;   // protegge il contatore 'lettori'
-SemaphoreHandle_t risorsa;        // semaforo binario: accesso alla risorsa
-int lettori = 0;
-
-// nel setup: mutexLettori = xSemaphoreCreateMutex();
-//            risorsa = xSemaphoreCreateBinary(); xSemaphoreGive(risorsa);  // nasce vuoto: lo rendo libero
-
-void iniziaLettura() {
-  xSemaphoreTake(mutexLettori, portMAX_DELAY);
-  if (++lettori == 1) xSemaphoreTake(risorsa, portMAX_DELAY);   // il primo lettore blocca gli scrittori
-  xSemaphoreGive(mutexLettori);
-}
-
-void fineLettura() {
-  xSemaphoreTake(mutexLettori, portMAX_DELAY);
-  if (--lettori == 0) xSemaphoreGive(risorsa);                  // l'ultimo lettore li sblocca
-  xSemaphoreGive(mutexLettori);
-}
-
-void scrivi() {
-  xSemaphoreTake(risorsa, portMAX_DELAY);
-  /* ... modifica della risorsa ... */
-  xSemaphoreGive(risorsa);
-}
-```
-
-Due osservazioni:
-
-- `risorsa` è un **semaforo binario**, non un mutex: viene preso dal primo lettore e rilasciato dall’ultimo, che può essere un task diverso. Un mutex invece deve essere rilasciato da chi lo ha preso (paragrafo 8.4).
-- Questa soluzione dà la precedenza ai lettori: se ne arrivano sempre di nuovi, il contatore non torna mai a zero e lo scrittore va in **starvation**. Le soluzioni eque fanno passare un nuovo lettore solo se nessuno scrittore è in attesa.
-
-### Cena dei filosofi
-
-Cinque filosofi siedono a un tavolo rotondo; tra ogni coppia di filosofi c’è una forchetta. Ogni filosofo alterna pensiero e pasto, e per mangiare gli servono **entrambe** le forchette vicine.
-
-```
-            F0
-       f0        f1
-    F4              F1
-       f4        f2
-         F3  f3  F2
-
-Il filosofo Fi usa le forchette fi (sinistra) e f(i+1) (destra)
-```
-
-Se tutti prendono nello stesso istante la forchetta di sinistra, ognuno attende quella di destra per sempre: valgono tutte e quattro le condizioni di Coffman. Tre soluzioni, ciascuna rompe una condizione diversa:
-
-- **Ordine globale**: ogni filosofo prende prima la forchetta con il numero più basso. L’ultimo filosofo prende quindi le forchette in ordine inverso rispetto agli altri e il ciclo si spezza (attesa circolare).
-- **Cameriere**: un semaforo contatore inizializzato a 4 lascia sedere al massimo quattro filosofi alla volta; almeno uno riesce sempre a mangiare.
-- **Timeout**: chi non ottiene la seconda forchetta entro un tempo massimo posa la prima e riprova dopo un’attesa casuale (nessun rilascio forzato).
-
-```cpp
-SemaphoreHandle_t forchetta[5];                      // un mutex per forchetta
-
-void filosofo(void *p) {
-  int i = (int)(intptr_t)p;
-  int sx = i, dx = (i + 1) % 5;
-  int prima = min(sx, dx), seconda = max(sx, dx);    // ordine globale delle risorse
-  for (;;) {
-    pensa();
-    xSemaphoreTake(forchetta[prima],   portMAX_DELAY);
-    xSemaphoreTake(forchetta[seconda], portMAX_DELAY);
-    mangia();
-    xSemaphoreGive(forchetta[seconda]);
-    xSemaphoreGive(forchetta[prima]);
-  }
-}
-```
-
-### Barbiere addormentato
-
-Un barbiere ha una poltrona e una sala d’attesa con N sedie. Se non ci sono clienti, dorme. Un cliente che arriva sveglia il barbiere, se sta dormendo, oppure si siede in sala d’attesa; se le sedie sono tutte occupate, se ne va. Su un microcontrollore è un task di servizio (ad esempio l’invio di messaggi MQTT) che riceve richieste in una coda limitata e **scarta** quelle in eccesso invece di bloccare chi le produce.
-
-```cpp
-const int SEDIE = 3;
-int inAttesa = 0;
-SemaphoreHandle_t mutexSala;   // protegge inAttesa
-SemaphoreHandle_t clienti;     // contatore: clienti in attesa (sveglia il barbiere)
-SemaphoreHandle_t barbiere;    // contatore: barbiere pronto a servire un cliente
-
-void taskBarbiere(void *p) {
-  for (;;) {
-    xSemaphoreTake(clienti, portMAX_DELAY);      // dorme finché non arriva un cliente
-    xSemaphoreTake(mutexSala, portMAX_DELAY);
-    inAttesa--;                                  // un cliente lascia la sala d'attesa
-    xSemaphoreGive(mutexSala);
-    xSemaphoreGive(barbiere);                    // e viene chiamato alla poltrona
-    taglia();
-  }
-}
-
-void arrivaCliente() {                           // chiamata dai task "cliente"
-  xSemaphoreTake(mutexSala, portMAX_DELAY);
-  if (inAttesa < SEDIE) {
-    inAttesa++;
-    xSemaphoreGive(clienti);                     // sveglia il barbiere, se dorme
-    xSemaphoreGive(mutexSala);
-    xSemaphoreTake(barbiere, portMAX_DELAY);     // attende il proprio turno
-    riceviTaglio();
-  } else {
-    xSemaphoreGive(mutexSala);                   // sala piena: il cliente rinuncia
-  }
-}
-```
-
-Con una coda FreeRTOS lo stesso comportamento si ottiene con `xQueueSend(coda, &richiesta, 0)`: timeout zero, e se la coda è piena la richiesta viene scartata.
-
-## 9.7 Altre insidie tipiche dei firmware concorrenti
+## 10.6 Altre insidie tipiche dei firmware concorrenti
 
 - **Funzioni non rientranti** (`strtok`, `printf` in alcune librerie, `malloc` non thread-safe): usa le versioni `_r` o proteggi con un mutex.
 - **Stack overflow**: causa comune di crash casuali; controlla con `uxTaskGetStackHighWaterMark()`.
@@ -453,7 +293,7 @@ Con una coda FreeRTOS lo stesso comportamento si ottiene con `xQueueSend(coda, &
 - **Allocazione dinamica** in task a lungo termine: frammentazione della memoria e comportamento non deterministico; preferisci allocazione statica (`xTaskCreateStatic`).
 - **Task che non cedono mai la CPU** (ciclo di polling in un task ad alta priorità).
 
-## 9.8 Tecniche di prevenzione
+## 10.7 Tecniche di prevenzione
 
 Il modo più sicuro per evitare i problemi di questo capitolo è **non crearli**:
 
@@ -479,7 +319,7 @@ Il modo più sicuro per evitare i problemi di questo capitolo è **non crearli**
 - **Ordine dei lock documentato** nel codice, ad esempio con un commento in testa al file: `// Ordine dei lock: mutexI2C -> mutexSPI -> mutexSD`.
 - **Timeout** su ogni attesa, con la gestione del fallimento.
 
-## 9.9 Sintomi e diagnosi
+## 10.8 Sintomi e diagnosi
 
 | Sintomo | Causa probabile | Primo controllo |
 | --- | --- | --- |
@@ -491,7 +331,7 @@ Il modo più sicuro per evitare i problemi di questo capitolo è **non crearli**
 | Riavvii casuali, `Guru Meditation` | Stack overflow, accessi invalidi | High water mark degli stack |
 | Il bug sparisce con i `print` | Problema di temporizzazione | Usa pin di debug e logic analyzer |
 
-Gli strumenti di osservazione e di test sono descritti nel [capitolo 11](11-progettazione-test-debug.md).
+Gli strumenti di osservazione e di test sono descritti nel [capitolo 13](../A.10-progettazione_test_e_debug/01-progettazione-test-debug.md).
 
 ## Best practice
 
@@ -503,52 +343,59 @@ Gli strumenti di osservazione e di test sono descritti nel [capitolo 11](11-prog
 
 ## Tip & trick
 
-- Aggiungi un **watchdog** hardware: se il sistema entra in deadlock, il reset lo riporta in vita (vedi capitolo 11).
+- Aggiungi un **watchdog** hardware: se il sistema entra in deadlock, il reset lo riporta in vita (vedi [capitolo 13](../A.10-progettazione_test_e_debug/01-progettazione-test-debug.md)).
 - Ricrea il bug *accelerando* il tempo: riduci i periodi dei task di un fattore 10 per far emergere le race condition.
 - Registra gli eventi su un buffer circolare con *timestamp* (tracing): è meno invasivo di `Serial.print`.
 - Quando un problema sembra nuovo, chiediti a quale problema classico somiglia: la soluzione è probabilmente già nota.
 
 ## Esercizi
 
-1. ★ Scrivi il programma del paragrafo 9.1 con due task, lascialo girare e confronta il valore finale con quello atteso. Poi correggilo con un mutex e con `std::atomic`.
-2. ★ Realizza il parcheggio a due ingressi del paragrafo 9.1 (due pulsanti come sensori di arrivo, un LED per sbarra) e fai emergere l’errore riducendo i ritardi. Poi correggilo.
-3. ★★ Riproduci il deadlock del paragrafo 9.3, osserva che il sistema si blocca e correggilo prima con un ordine globale dei lock, poi con i timeout.
-4. ★★ Simula la **cena dei filosofi** con cinque task e cinque mutex (paragrafo 9.6): verifica il deadlock, poi confronta la soluzione con l’ordine globale, quella con timeout e quella con un cameriere (semaforo contatore con valore 4).
-5. ★★ Implementa lettori–scrittori con tre task lettori e un task scrittore; misura quanto attende lo scrittore quando i lettori sono molto frequenti. Modifica la soluzione per dare la precedenza agli scrittori.
-6. ★★★ Costruisci uno scenario di inversione di priorità con tre task e un semaforo binario, misura il ritardo di H, poi sostituisci il semaforo con un mutex e confronta.
-7. ★★★ Implementa il barbiere addormentato con un task barbiere e un task che genera clienti a intervalli casuali; conta quanti clienti rinunciano al variare del numero di sedie.
-8. ★★★ Su ESP32 fai incrementare un contatore un milione di volte da due task, uno per core, in quattro versioni: senza protezione, con mutex, con spinlock, con `std::atomic` e `compare_exchange_weak`. Confronta risultati e tempi.
+1. ★ Scrivi il programma del [paragrafo 10.1](#101-race-condition-corsa-critica) con due task, lascialo girare e confronta il valore finale con quello atteso. Poi correggilo con un mutex e con `std::atomic`.
+2. ★ Realizza il parcheggio a due ingressi del [paragrafo 10.1](#101-race-condition-corsa-critica) (due pulsanti come sensori di arrivo, un LED per sbarra) e fai emergere l’errore riducendo i ritardi. Poi correggilo.
+3. ★★ Riproduci il deadlock del [paragrafo 10.3](#103-deadlock-stallo), osserva che il sistema si blocca e correggilo prima con un ordine globale dei lock, poi con i timeout.
+4. ★★★ Costruisci uno scenario di inversione di priorità con tre task e un semaforo binario, misura il ritardo di H, poi sostituisci il semaforo con un mutex e confronta.
+5. ★★★ Su ESP32 fai incrementare un contatore un milione di volte da due task, uno per core, in quattro versioni: senza protezione, con mutex, con spinlock, con `std::atomic` e `compare_exchange_weak`. Confronta risultati e tempi.
 
-## Quiz di autovalutazione 9
+## Quiz di autovalutazione 10
 
-**9.1** Perché `contatore++` non è sicuro se eseguito da due task?
+**10.1** Perché `contatore++` non è sicuro se eseguito da due task?
 
 - A) Perché le variabili globali non possono essere modificate dai task
 - B) Perché `volatile` blocca la scrittura
 - C) Perché si compone di lettura, modifica e scrittura, e un cambio di contesto può avvenire tra una fase e l’altra
 - D) Perché l’incremento richiede sempre un mutex nel compilatore
 
-**9.2** Quale delle seguenti è una condizione necessaria perché si verifichi un deadlock?
+**10.2** Quale delle seguenti è una condizione necessaria perché si verifichi un deadlock?
 
 - A) Un solo task in esecuzione
 - B) Attesa circolare tra task che trattengono risorse
 - C) Task con priorità uguali
 - D) Uso esclusivo di code
 
-**9.3** Quando si verifica un’inversione di priorità?
+**10.3** Quando si verifica un’inversione di priorità?
 
 - A) Quando due task hanno la stessa priorità
 - B) Quando la priorità di un task viene aumentata dal programmatore
 - C) Quando un task termina prima del previsto
 - D) Quando un task ad alta priorità è bloccato su una risorsa trattenuta da uno a bassa priorità, il quale a sua volta è ritardato da uno a priorità media
 
-**9.4** Che cosa fa la priority inheritance?
+**10.4** Che cosa fa la priority inheritance?
 
 - A) Il task che detiene il mutex eredita temporaneamente la priorità del task più prioritario in attesa
 - B) Aumenta la priorità di tutti i task
 - C) Impedisce a un task di prendere un mutex
 - D) Cancella i task a bassa priorità
 
+<details>
+<summary>Soluzioni del quiz</summary>
+
+- **10.1 – C)** Perché si compone di lettura, modifica e scrittura, e un cambio di contesto può avvenire tra una fase e l’altra.
+- **10.2 – B)** Attesa circolare tra task che trattengono risorse.
+- **10.3 – D)** Quando un task ad alta priorità è bloccato su una risorsa trattenuta da uno a bassa priorità, il quale a sua volta è ritardato da uno a priorità media.
+- **10.4 – A)** Il task che detiene il mutex eredita temporaneamente la priorità del task più prioritario in attesa.
+
+</details>
+
 ---
 
-[← Comunicazione e sincronizzazione tra task: code, semafori, mutex](08-comunicazione-sincronizzazione.md) · [Indice](README.md) · [Parallelismo reale: sistemi multicore, DMA e periferiche hardware →](10-parallelismo-reale.md)
+[← Comunicazione e sincronizzazione tra task: code, semafori, mutex](../A.06-comunicazione_tra_task/01-comunicazione-sincronizzazione.md) · [Indice del modulo](README.md) · [I problemi classici di sincronizzazione →](../A.08-problemi_classici/01-problemi-classici.md)

@@ -15,19 +15,22 @@
  * - Debouncing software implementato
  * 
  * VANTAGGI ATTESI:
- * - CPU sempre disponibile
+ * - loop() sempre disponibile
  * - Risposta simultanea a entrambi pulsanti
  * - LED lampeggiano indipendentemente
+ * 
+ * SCHEDA: ESP32 DevKit V1 (core Arduino-ESP32 3.x)
+ * BTN1 GPIO 18, BTN2 GPIO 19 (verso GND), LED1 GPIO 25, LED2 GPIO 26
  * 
  * TEMPO STIMATO: 45 minuti
  * ============================================================================
  */
 
 // ========== DEFINIZIONE PIN ==========
-const int BTN1_PIN = 2;
-const int BTN2_PIN = 3;
-const int LED1_PIN = 8;
-const int LED2_PIN = 9;
+const int BTN1_PIN = 18;  // Pulsante 1 (verso GND, INPUT_PULLUP)
+const int BTN2_PIN = 19;  // Pulsante 2 (verso GND, INPUT_PULLUP)
+const int LED1_PIN = 25;  // LED rosso
+const int LED2_PIN = 26;  // LED verde
 
 // ========== COSTANTI ==========
 const unsigned long BLINK_INTERVAL = 100;  // Intervallo lampeggio (ms)
@@ -61,14 +64,14 @@ bool btn1_active = false;                  // BTN1 attivo (dopo debounce)
 
 
 void setup() {
-  Serial.begin(9600);
+  Serial.begin(115200);
   Serial.println("=== ES01 - Approccio 2: Polling (millis) ===");
   Serial.println("CPU NON BLOCCANTE - Risposta simultanea!");
   Serial.println();
   
   // Configura pin
-  pinMode(BTN1_PIN, INPUT);
-  pinMode(BTN2_PIN, INPUT);
+  pinMode(BTN1_PIN, INPUT_PULLUP);  // premuto = LOW
+  pinMode(BTN2_PIN, INPUT_PULLUP);
   pinMode(LED1_PIN, OUTPUT);
   pinMode(LED2_PIN, OUTPUT);
   
@@ -85,7 +88,7 @@ void loop() {
   // ========== DEBOUNCING BTN1 ==========
   // TODO 3: Implementa debouncing per BTN1
   // ALGORITMO:
-  // 1. Leggi stato corrente pulsante
+  // 1. Leggi stato corrente pulsante (premuto = LOW con INPUT_PULLUP)
   // 2. Se diverso da ultimo stato, aggiorna lastDebounceTime
   // 3. Se stato stabile per DEBOUNCE_DELAY ms, aggiorna btn1_active
   
@@ -207,18 +210,18 @@ void loop() {
  * 
  * unsigned long btn1_pressCount = 0;
  * 
- * // Nel debouncing, quando rilevi transizione LOW→HIGH:
- * if (btn1_currentState == HIGH && btn1_lastState == LOW) {
+ * // Nel debouncing, quando rilevi la pressione (transizione HIGH→LOW):
+ * if (btn1_currentState == LOW && btn1_lastState == HIGH) {
  *   btn1_pressCount++;
  *   Serial.print("BTN1 premuto: ");
  *   Serial.println(btn1_pressCount);
  * }
  * 
  * BONUS 2: Frequenza variabile
- * Usa potenziometro su A0 per variare BLINK_INTERVAL (50-500ms):
+ * Usa potenziometro sul GPIO 34 per variare BLINK_INTERVAL (50-500ms):
  * 
- * int potValue = analogRead(A0);
- * unsigned long interval = map(potValue, 0, 1023, 50, 500);
+ * int potValue = analogRead(34);
+ * unsigned long interval = map(potValue, 0, 4095, 50, 500);
  * 
  * ============================================================================
  * NOTE IMPLEMENTATIVE

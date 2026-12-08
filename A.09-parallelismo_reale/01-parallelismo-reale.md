@@ -1,6 +1,6 @@
-# Capitolo 10 – Parallelismo reale: sistemi multicore, DMA e periferiche hardware
+# Capitolo 12 – Parallelismo reale: sistemi multicore, DMA e periferiche hardware
 
-> [← I problemi della concorrenza: race condition, deadlock, inversione di priorità, starvation](09-problemi-della-concorrenza.md) · [Indice](README.md) · [Progettare, testare e fare debug di sistemi concorrenti →](11-progettazione-test-debug.md)
+> [← I problemi classici di sincronizzazione](../A.08-problemi_classici/01-problemi-classici.md) · [Indice del modulo](README.md) · [Progettare, testare e fare debug di sistemi concorrenti →](../A.10-progettazione_test_e_debug/01-progettazione-test-debug.md)
 
 ## Obiettivi
 
@@ -9,7 +9,7 @@
 - Delegare lavoro all’hardware con DMA e periferiche dedicate.
 - Avere un’idea di come cambia il parallelismo nei processori dei PC (cenni).
 
-## 10.1 Dove c’è parallelismo vero in un microcontrollore
+## 12.1 Dove c’è parallelismo vero in un microcontrollore
 
 Su un MCU a core singolo un RTOS crea l’**illusione** del parallelismo alternando i task. Il parallelismo vero esiste invece a più livelli:
 
@@ -17,7 +17,7 @@ Su un MCU a core singolo un RTOS crea l’**illusione** del parallelismo alterna
 2. **DMA**: trasferisce dati tra periferiche e memoria senza usare la CPU.
 3. **Più core**: ESP32 (due core), Raspberry Pi Pico/RP2040 (due Cortex-M0+), alcune famiglie STM32 con doppio core.
 
-## 10.2 Due core su ESP32
+## 12.2 Due core su ESP32
 
 Sull’ESP32 FreeRTOS lavora in modalità **SMP** (*symmetric multiprocessing*): due core con la stessa memoria. Nel core Arduino, `setup()` e `loop()` girano sul **core 1**, mentre lo stack Wi-Fi e Bluetooth lavora sul **core 0**.
 
@@ -53,14 +53,14 @@ Con `xTaskCreate()` il kernel può eseguire il task su qualunque core; con `xTas
 
 **Uso tipico**: il core con le attività real-time critiche (acquisizione, controllo) è isolato da quello che gestisce rete, interfaccia e logging, che hanno tempi meno prevedibili.
 
-## 10.3 Nuovi rischi con il vero parallelismo
+## 12.3 Nuovi rischi con il vero parallelismo
 
 - Due task con **stessa priorità** ora girano *davvero insieme*: errori che prima comparivano raramente si manifestano spesso.
 - **Disabilitare gli interrupt non basta** a proteggere una sezione critica: l’altro core continua a eseguire. Servono **spinlock** (`portMUX_TYPE`, `portENTER_CRITICAL`) o mutex.
 - Gli accessi alle periferiche condivise vanno comunque serializzati.
 - La **priorità** non garantisce più l’esclusione: un task a priorità maggiore su un core non impedisce a uno a priorità minore di girare sull’altro.
 
-## 10.4 DMA: trasferimenti senza CPU
+## 12.4 DMA: trasferimenti senza CPU
 
 Il **Direct Memory Access** è un controller che sposta blocchi di dati tra memoria e periferiche (ADC, UART, SPI, I²S, display) senza passare per la CPU. Quest’ultima configura il trasferimento (sorgente, destinazione, lunghezza) e viene avvisata con un interrupt a fine trasferimento.
 
@@ -77,7 +77,7 @@ Il **Direct Memory Access** è un controller che sposta blocchi di dati tra memo
                  ^ half-transfer       ^ transfer complete
 ```
 
-## 10.5 Delegare all’hardware
+## 12.5 Delegare all’hardware
 
 Prima di scrivere codice che “fa” qualcosa nel tempo, chiediti se una periferica lo fa da sola:
 
@@ -86,7 +86,7 @@ Prima di scrivere codice che “fa” qualcosa nel tempo, chiediti se una perife
 - **Encoder in hardware** (PCNT su ESP32) per contare impulsi senza perderne.
 - **Watchdog** e **RTC** per reset di sicurezza e risveglio periodico a basso consumo.
 
-## 10.6 Quanto accelera un secondo core? La legge di Amdahl
+## 12.6 Quanto accelera un secondo core? La legge di Amdahl
 
 Se una frazione *p* del lavoro è parallelizzabile su *N* unità, il massimo guadagno di velocità è:
 
@@ -100,13 +100,13 @@ Con *p* = 0,8 e *N* = 2: S = 1 / (0,2 + 0,4) ≈ **1,67**. Con *N* = 4: S = 1 / 
 | 80% | 1,67 | 2,50 | 3,33 | 5 |
 | 95% | 1,90 | 3,48 | 5,93 | 20 |
 
-## 10.7 Il parallelismo nei PC (cenni)
+## 12.7 Il parallelismo nei PC (cenni)
 
 I microcontrollori hanno un’architettura semplice: pochi core, memoria interna con tempi di accesso quasi uniformi, nessuna cache per i dati in RAM. I processori dei PC e dei server, che incontrerai nei moduli su processi e thread, aggiungono alcuni livelli che è utile conoscere almeno per nome:
 
 - **core fisici e core logici**: con il *Simultaneous Multithreading* (l’*Hyper-Threading* di Intel) ogni core fisico appare al sistema operativo come due core logici, che ne condividono le unità di calcolo;
 - **cache**: ogni core tiene una copia dei dati in memorie piccole e velocissime; l’hardware le mantiene coerenti, ma due thread che scrivono variabili vicine possono rallentarsi a vicenda (*false sharing*);
-- **riordino della memoria**: compilatore e CPU possono riordinare letture e scritture, perciò per comunicare tra core si usano tipi atomici e primitive di sincronizzazione, mai semplici variabili `volatile`. Vale anche sull’ESP32 (paragrafo 10.3);
+- **riordino della memoria**: compilatore e CPU possono riordinare letture e scritture, perciò per comunicare tra core si usano tipi atomici e primitive di sincronizzazione, mai semplici variabili `volatile`. Vale anche sull’ESP32 ([paragrafo 12.3](#123-nuovi-rischi-con-il-vero-parallelismo));
 - **memoria distribuita**: oltre un certo numero di core si passa a più computer collegati in rete, che comunicano solo scambiando messaggi (cluster, MPI);
 - **GPU**: migliaia di core semplici che eseguono la stessa istruzione su dati diversi, ideali per grafica e machine learning.
 
@@ -130,36 +130,46 @@ I microcontrollori hanno un’architettura semplice: pochi core, memoria interna
 3. ★★ Acquisisci un segnale analogico a 10 kHz con ADC e DMA e invia un blocco di 512 campioni a un task di filtraggio tramite coda.
 4. ★★★ Progetta il partizionamento dei task di una **stazione meteo** (sensori, display, Wi-Fi/MQTT, logging su SD) sui due core, giustificando priorità e comunicazioni.
 
-## Quiz di autovalutazione 10
+## Quiz di autovalutazione 12
 
-**10.1** Quale delle seguenti realizza un vero parallelismo su un microcontrollore?
+**12.1** Quale delle seguenti realizza un vero parallelismo su un microcontrollore?
 
 - A) Due task che si alternano su un solo core
 - B) Un controller DMA che trasferisce dati mentre la CPU esegue altro codice
 - C) Due interrupt annidati
 - D) Un `delay()` seguito da un altro `delay()`
 
-**10.2** Perché, su un sistema dual-core, disabilitare gli interrupt non basta a proteggere una sezione critica?
+**12.2** Perché, su un sistema dual-core, disabilitare gli interrupt non basta a proteggere una sezione critica?
 
 - A) Perché gli interrupt sono sempre abilitati
 - B) Perché i core non condividono la memoria
 - C) Perché l’altro core continua a eseguire e può accedere agli stessi dati: serve uno spinlock o un mutex
 - D) Perché `volatile` lo impedisce
 
-**10.3** A che cosa serve il double buffering con il DMA?
+**12.3** A che cosa serve il double buffering con il DMA?
 
 - A) A elaborare un buffer mentre il DMA riempie l’altro
 - B) A raddoppiare la frequenza del clock
 - C) A evitare l’uso degli interrupt
 - D) A far girare i task su due core
 
-**10.4** Secondo la legge di Amdahl, se l’80% di un lavoro è parallelizzabile, con due core l’accelerazione massima è circa:
+**12.4** Secondo la legge di Amdahl, se l’80% di un lavoro è parallelizzabile, con due core l’accelerazione massima è circa:
 
 - A) 2,00
 - B) 1,25
 - C) 0,8
 - D) 1,67
 
+<details>
+<summary>Soluzioni del quiz</summary>
+
+- **12.1 – B)** Un controller DMA che trasferisce dati mentre la CPU esegue altro codice.
+- **12.2 – C)** Perché l’altro core continua a eseguire e può accedere agli stessi dati: serve uno spinlock o un mutex.
+- **12.3 – A)** A elaborare un buffer mentre il DMA riempie l’altro.
+- **12.4 – D)** 1,67 (S = 1 / (0,2 + 0,8/2)).
+
+</details>
+
 ---
 
-[← I problemi della concorrenza: race condition, deadlock, inversione di priorità, starvation](09-problemi-della-concorrenza.md) · [Indice](README.md) · [Progettare, testare e fare debug di sistemi concorrenti →](11-progettazione-test-debug.md)
+[← I problemi classici di sincronizzazione](../A.08-problemi_classici/01-problemi-classici.md) · [Indice del modulo](README.md) · [Progettare, testare e fare debug di sistemi concorrenti →](../A.10-progettazione_test_e_debug/01-progettazione-test-debug.md)

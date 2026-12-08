@@ -2,26 +2,22 @@
 
 ## 🌐 Testare l'Esercitazione su Wokwi
 
-Wokwi permette di testare tutto il codice **senza hardware fisico**!
+Wokwi permette di testare tutto il codice **senza hardware fisico**. Tutti e quattro gli approcci usano la stessa scheda, l'**ESP32 DevKit V1**, e lo stesso circuito.
 
 ### Quick Start
 
 1. **Vai su** https://wokwi.com
-2. **Nuovo progetto** → Arduino Uno
+2. **Nuovo progetto** → **ESP32**
 3. **Carica diagram.json:**
    - Click su "diagram.json" tab
    - Copia contenuto da `test/diagram.json`
-   - Salva
-
 4. **Carica sketch:**
-   - Scegli uno dei 4 approcci
-   - Copia codice nel tab "sketch.ino"
-   - Per Approccio 4: usa ESP32 invece di Uno!
-
+   - Prima `test/test_hardware.ino`, per verificare il circuito
+   - Poi uno dei 4 approcci: copia il codice nel tab "sketch.ino"
 5. **Simula:**
-   - Click ▶ **Start Simulation**
-   - Premi pulsanti virtuali BTN1 e BTN2
-   - Osserva LED lampeggiare!
+   - Click su **Start the simulation**
+   - Premi i pulsanti virtuali BTN1 e BTN2 con il mouse
+   - Osserva i LED e il monitor seriale (115200 baud)
 
 ---
 
@@ -30,12 +26,14 @@ Wokwi permette di testare tutto il codice **senza hardware fisico**!
 Il file `diagram.json` configura:
 
 ```
-Arduino Uno
-├── Pin 2  → BTN1 (rosso) con pull-down 10kΩ
-├── Pin 3  → BTN2 (verde) con pull-down 10kΩ
-├── Pin 8  → LED1 (rosso) con R 220Ω
-└── Pin 9  → LED2 (verde) con R 220Ω
+ESP32 DevKit V1
+├── GPIO 18 → BTN1 (rosso), verso GND, pull-up interno
+├── GPIO 19 → BTN2 (verde), verso GND, pull-up interno
+├── GPIO 25 → LED1 (rosso) con R 220Ω
+└── GPIO 26 → LED2 (verde) con R 220Ω
 ```
+
+Con `INPUT_PULLUP` il pin legge `HIGH` a riposo e `LOW` quando il pulsante è premuto.
 
 ---
 
@@ -46,7 +44,7 @@ Arduino Uno
 **Test:**
 1. Premi BTN1 → LED1 lampeggia
 2. **MENTRE BTN1 premuto**, premi BTN2
-3. **Risultato atteso:** BTN2 NON risponde (CPU bloccata!)
+3. **Risultato atteso:** BTN2 NON risponde (loop() bloccato!)
 
 **Osservazione chiave:**
 ```
@@ -63,17 +61,11 @@ Arduino Uno
 1. Premi BTN1 e BTN2 contemporaneamente
 2. **Risultato atteso:** Entrambi LED lampeggiano INSIEME!
 
-**Serial Monitor output:**
-```
-[1000ms] LED1 ON
-[1000ms] LED2 ON
-[1100ms] LED1 OFF
-[1100ms] LED2 OFF
-```
-
 **Test debouncing:**
 - Premi/rilascia pulsante rapidamente
 - LED dovrebbe rispondere in modo stabile (no flickering)
+
+Nel pannello del pulsante Wokwi puoi attivare l'opzione **bounce** per simulare i rimbalzi dei contatti.
 
 ---
 
@@ -81,80 +73,34 @@ Arduino Uno
 
 **Test precisione timing:**
 1. Premi BTN1
-2. Osserva Serial Monitor:
-   ```
-   [0ms] BTN1 premuto
-   [100ms] LED1 toggle
-   [200ms] LED1 toggle
-   [300ms] LED1 toggle
-   ```
-3. Intervalli dovrebbero essere ESATTAMENTE 100ms (±1ms)
+2. Il LED cambia stato ogni 100 ms, scandito dal timer hardware
+3. Gli intervalli devono restare di 100 ms anche se il `loop()` è occupato
 
 **Test interrupt:**
 - Nel `loop()`, aggiungi `delay(5000);`
-- LED continuano lampeggiare normalmente (interrupt!)
+- I LED continuano a lampeggiare normalmente (interrupt!)
 
 ---
 
 ### Approccio 4: RTOS
 
-**IMPORTANTE:** Usa **ESP32** su Wokwi, non Arduino Uno!
-
-**Setup ESP32:**
-1. Nuovo progetto ESP32
-2. Modifica pin:
-   ```cpp
-   const int BTN1_PIN = 15;  // ESP32
-   const int BTN2_PIN = 4;
-   const int LED1_PIN = 2;
-   const int LED2_PIN = 16;
-   ```
-3. Include corretto:
-   ```cpp
-   #include <freertos/FreeRTOS.h>
-   #include <freertos/task.h>
-   ```
-
 **Test task indipendenti:**
 - Serial Monitor mostra statistiche ogni 5s
-- Verifica stack usage: dovrebbe rimanere costante
+- Verifica lo stack libero dei task: deve restare costante
+- Verifica `Free Heap`: non deve diminuire nel tempo
 
 ---
 
 ## 🐛 Troubleshooting Wokwi
 
-### LED non lampeggiano
-
-**Soluzione:**
-- Verifica collegamenti in diagram.json
-- Reset simulation (Ctrl+R)
-- Controlla Serial Monitor per errori
-
-### Approccio 3: TimerOne non funziona
-
-**Problema:** Wokwi non simula TimerOne library
-
-**Soluzione:** Usa approccio alternativo con `millis()`:
-```cpp
-// Invece di Timer1.initialize()
-unsigned long lastToggle = 0;
-
-void loop() {
-  if (millis() - lastToggle >= 100) {
-    lastToggle = millis();
-    timerISR();  // Chiama ISR manualmente
-  }
-}
-```
-
-### Approccio 4: Errore compilazione
-
-**Errore:** `Arduino_FreeRTOS.h not found`
-
-**Soluzione:** 
-1. Wokwi Arduino Uno non supporta FreeRTOS nativamente
-2. Passa a **ESP32** (FreeRTOS integrato)
-3. Oppure usa approccio simulato con `millis()`
+| Problema | Causa probabile | Soluzione |
+| --- | --- | --- |
+| I LED non lampeggiano | Pin diversi tra sketch e `diagram.json` | Lo sketch deve usare GPIO 25 e 26 per i LED |
+| Il LED lampeggia quando il pulsante è **rilasciato** | Logica invertita | Con `INPUT_PULLUP` premuto = `LOW` |
+| Errore su `timerBegin()` o `timerAlarm()` | Codice scritto per il core 2.x | Usa l'API del core 3.x: `timerBegin(1000000)`, `timerAttachInterrupt()`, `timerAlarm()` |
+| Errore su `taskENTER_CRITICAL()` | Sull'ESP32 la macro vuole un argomento | Dichiara `portMUX_TYPE mux = portMUX_INITIALIZER_UNLOCKED;` e usa `taskENTER_CRITICAL(&mux)` |
+| La simulazione si riavvia di continuo | Stack di un task troppo piccolo | Usa almeno 2048 byte (4096 per i task che usano `Serial`) |
+| Il monitor seriale non mostra nulla | Velocità diversa | Usa `Serial.begin(115200)` |
 
 ---
 
@@ -162,12 +108,12 @@ void loop() {
 
 Compila questa tabella testando su Wokwi:
 
-| Approccio   | Risposta BTN (ms) | Precisione (±ms) | CPU Libera | Note |
-|-------------|-------------------|------------------|------------|------|
-| Sequenziale | _____             | _____            | NO         | ____ |
-| Polling     | _____             | _____            | SI         | ____ |
-| Interrupt   | _____             | _____            | SI         | ____ |
-| RTOS        | _____             | _____            | SI         | ____ |
+| Approccio   | Risposta BTN (ms) | Precisione (±ms) | loop() libero | Note |
+|-------------|-------------------|------------------|---------------|------|
+| Sequenziale | _____             | _____            | NO            | ____ |
+| Polling     | _____             | _____            | SI            | ____ |
+| Interrupt   | _____             | _____            | SI            | ____ |
+| RTOS        | _____             | _____            | SI            | ____ |
 
 ---
 
@@ -213,24 +159,8 @@ Quando BTN1 e BTN2 premuti insieme, LED lampeggiano sincronizzati.
 3. **Share** → Copia URL
 4. Incolla URL nella relazione!
 
-**Esempio URL:**
-```
-https://wokwi.com/projects/12345678901234567890
-```
-
----
-
-## 📱 Wokwi Mobile
-
-Funziona anche su **tablet/smartphone**!
-- Ideale per demo in classe
-- Touch per premere pulsanti virtuali
-
 ---
 
 **Buona simulazione! 🚀**
 
-Se hai problemi, verifica:
-- ✅ Browser aggiornato (Chrome/Firefox)
-- ✅ JavaScript abilitato
-- ✅ Diagram.json caricato correttamente
+Per il circuito comune della parte A e i pin da evitare, vedi la [guida generale a Wokwi](../../esempi/WOKWI_SETUP.md).

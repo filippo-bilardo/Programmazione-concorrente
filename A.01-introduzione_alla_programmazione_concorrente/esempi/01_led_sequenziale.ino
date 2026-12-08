@@ -1,22 +1,24 @@
 /**
- * Esempio 1: Lampeggio 3 LED - CODICE SEQUENZIALE
+ * Esempio 01: Lampeggio 3 LED - CODICE SEQUENZIALE (approccio 1 di 4)
  * https://wokwi.com/projects/445614989333189633
  * 
  * Questo esempio usa delay() per temporizzare il lampeggio.
- * PROBLEMA: Il microcontrollore è bloccato durante i delay,
+ * PROBLEMA: durante i delay il loop() è fermo e il programma
  * non può fare altro (polling sensori, rispondere a eventi, etc.)
  * 
+ * Scheda: ESP32 DevKit V1 (core Arduino-ESP32 3.x), anche nel simulatore Wokwi.
+ *
  * Hardware:
- * - LED1 connesso al pin 8 (lampeggia ogni 1000ms)
- * - LED2 connesso al pin 9 (lampeggia ogni 500ms)
- * - LED3 connesso al pin 10 (lampeggia ogni 200ms)
+ * - LED1 (rosso) collegato al GPIO 25 (lampeggia ogni 1000ms)
+ * - LED2 (verde) collegato al GPIO 26 (lampeggia ogni 500ms)
+ * - LED3 (blu) collegato al GPIO 27 (lampeggia ogni 200ms)
  * - Resistenze da 220Ω in serie ad ogni LED
  */
 
 // Pin dei LED
-const int LED1_PIN = 8;
-const int LED2_PIN = 9;
-const int LED3_PIN = 10;
+const int LED1_PIN = 25;
+const int LED2_PIN = 26;
+const int LED3_PIN = 27;
 
 // Intervalli di lampeggio (millisecondi)
 const int LED1_INTERVAL = 1000;
@@ -30,8 +32,8 @@ void setup() {
   pinMode(LED3_PIN, OUTPUT);
   
   // Inizializza la comunicazione seriale per debug
-  Serial.begin(9600);
-  Serial.println("=== Esempio 1: LED Sequenziale ===");
+  Serial.begin(115200);
+  Serial.println("=== Esempio 01: LED Sequenziale ===");
   Serial.println("ATTENZIONE: Il codice è BLOCCANTE durante i delay!");
   Serial.println();
 }
@@ -69,7 +71,9 @@ void loop() {
 /**
  * SVANTAGGI APPROCCIO SEQUENZIALE:
  * 
- * 1. CPU BLOCCATA: Durante delay(), il microcontrollore non può fare altro
+ * 1. LOOP BLOCCATO: durante delay() il loop() è fermo e non può fare altro
+ *    (sull'ESP32 delay() sospende il task del loop: la CPU è libera, ma il
+ *    resto del programma aspetta lo stesso)
  * 2. NESSUN PARALLELISMO: I LED non lampeggiano contemporaneamente
  * 3. TIMING RIGIDO: Impossibile avere intervalli diversi simultanei
  * 4. NON REATTIVO: Non può rispondere a eventi esterni (pulsanti, sensori)

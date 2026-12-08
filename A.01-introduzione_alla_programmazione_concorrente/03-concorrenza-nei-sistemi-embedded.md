@@ -1,6 +1,6 @@
 # Capitolo 3 – La concorrenza nei sistemi embedded: bare metal e RTOS
 
-> [← Multitasking nella vita quotidiana](02-multitasking-vita-quotidiana.md) · [Indice](README.md) · [Super-loop e polling →](04-polling-e-super-loop.md)
+> [← Multitasking nella vita quotidiana](02-multitasking-vita-quotidiana.md) · [Indice del modulo](README.md) · [Super-loop e polling →](../A.02-polling_e_super_loop/01-polling-e-super-loop.md)
 
 ## Obiettivi
 
@@ -18,10 +18,27 @@ Il suo cuore è un **microcontrollore** (MCU): un unico chip che contiene CPU, m
 | | PC con sistema operativo | Microcontrollore |
 | --- | --- | --- |
 | Programmi | Molti, installati e avviati dall’utente | Un solo firmware, sempre lo stesso |
-| Risorse | GB di RAM, più core a GHz | Da 2 KB a pochi MB di RAM, clock da 16 a 240 MHz |
+| Risorse | GB di RAM, più core a GHz | Da pochi KB a pochi MB di RAM, clock da 16 a 240 MHz |
 | Interfaccia | Schermo, tastiera, rete | Sensori, attuatori, pulsanti, LED, bus |
 | Gestione della concorrenza | Il sistema operativo | Il programmatore o un piccolo RTOS |
-| Esempi nel corso | Linux (moduli successivi) | Arduino Uno (ATmega328P), ESP32 |
+| Esempi nel corso | Linux (parti B e C) | ESP32 DevKit V1 (parte A) |
+
+### La scheda del corso: ESP32 DevKit V1
+
+Tutti gli esempi e le esercitazioni della parte A usano la scheda **ESP32 DevKit V1**, programmata con l’Arduino IDE (core Arduino-ESP32 3.x) o simulata con [Wokwi](esempi/WOKWI_SETUP.md).
+
+| Caratteristica | ESP32 DevKit V1 |
+| --- | --- |
+| Microcontrollore | ESP32 (Espressif), **due core** Xtensa a 32 bit fino a 240 MHz |
+| Memoria | 520 KB di RAM interna, 4 MB di flash |
+| Periferiche | GPIO, ADC a 12 bit (valori 0–4095), PWM, 4 timer hardware, UART, I²C, SPI |
+| Connettività | Wi-Fi e Bluetooth |
+| Tensione dei pin | **3,3 V** (non collegare mai i GPIO ai 5 V) |
+| Software | FreeRTOS già integrato: anche `setup()` e `loop()` girano dentro un task |
+
+La stessa scheda ci accompagna in tutto il percorso: all’inizio la useremo **bare metal**, come se avesse un solo core e nessun sistema operativo; poi ([A.05](../A.05-rtos/README.md)) useremo il suo FreeRTOS, e infine ([A.09](../A.09-parallelismo_reale/README.md)) anche il secondo core.
+
+Nel corso usiamo sempre gli stessi collegamenti: LED sui GPIO 25, 26 e 27, pulsanti sui GPIO 18 e 19, un potenziometro sul GPIO 34. Lo schema completo è nella [guida a Wokwi](esempi/WOKWI_SETUP.md#il-circuito-comune).
 
 ## 3.2 Perché un firmware è concorrente
 
@@ -56,17 +73,17 @@ Per questi motivi il multitasking su microcontrollore porta tre benefici concret
 Ecco il classico firmware “sequenziale”:
 
 ```cpp
-const int LED = 13;
-const int BTN = 2;
+const int LED = 25;
+const int BTN = 18;
 
 void setup() {
   pinMode(LED, OUTPUT);
-  pinMode(BTN, INPUT_PULLUP);
+  pinMode(BTN, INPUT_PULLUP);     // premuto = LOW
 }
 
 void loop() {
   digitalWrite(LED, HIGH);
-  delay(1000);                    // la CPU resta ferma 1 s
+  delay(1000);                    // il programma resta fermo 1 s
   digitalWrite(LED, LOW);
   delay(1000);                    // ...e altri 1000 ms
   if (digitalRead(BTN) == LOW) {  // letto solo una volta ogni 2 s!
@@ -75,7 +92,7 @@ void loop() {
 }
 ```
 
-Il pulsante viene controllato una volta ogni 2 secondi: una pressione breve va persa. La CPU non sta lavorando, **sta aspettando**. Questo è il problema che la programmazione concorrente risolve: *usare il tempo di attesa di un’attività per far progredire le altre* (paragrafo 1.3).
+Il pulsante viene controllato una volta ogni 2 secondi: una pressione breve va persa. Il programma non sta lavorando, **sta aspettando**. (Sull’ESP32 `delay()` sospende il task del `loop()` e lascia la CPU libera per altri task; ma il nostro programma, che ha un solo `loop()`, resta comunque fermo.) Questo è il problema che la programmazione concorrente risolve: *usare il tempo di attesa di un’attività per far progredire le altre* ([paragrafo 1.3](01-introduzione-alla-concorrenza.md#13-programmi-sequenziali-e-programmi-concorrenti)).
 
 > 💻 Prova: [`esempi/01_led_sequenziale.ino`](esempi/01_led_sequenziale.ino) fa lampeggiare tre LED con `delay()`. Osserva che i LED non lampeggiano in modo indipendente ma **a turno**: ciascuno si riaccende solo quando gli altri hanno finito, cioè ogni 1,7 s (la somma di tutte le attese).
 
@@ -98,22 +115,22 @@ Nei sistemi embedded la concorrenza si realizza in due modi.
 | Memoria | Minima: uno stack condiviso | Uno stack per ogni task, più il kernel |
 | Sincronizzazione | Variabili `volatile`, sezioni critiche | Code, semafori, mutex, notifiche |
 | Adatto a | Dispositivi semplici, poche attività, MCU piccoli | Molte attività con tempi diversi, protocolli di rete |
-| Nel corso | Arduino Uno, capitoli 4–6 | ESP32 (o Arduino Uno con FreeRTOS), capitoli 7–9 |
+| Nel corso | ESP32 usato come un MCU semplice, moduli A.02–A.04 | ESP32 con FreeRTOS, moduli A.05–A.08 |
 
 ## 3.6 La mappa delle tecniche
 
-Il modulo segue un percorso a difficoltà crescente. Ogni tecnica risolve un limite della precedente e ne introduce di nuovi. Lo stesso compito, far lampeggiare tre LED con periodi diversi, è risolto negli [esempi](esempi/README.md) con ciascuna tecnica.
+La parte A segue un percorso a difficoltà crescente. Ogni tecnica risolve un limite della precedente e ne introduce di nuovi. Lo stesso compito, far lampeggiare tre LED con periodi diversi, è risolto negli [esempi](esempi/README.md) con ciascuna tecnica.
 
-| Tecnica | Idea | Chi decide cosa eseguire | Capitolo | Esempio |
+| Tecnica | Idea | Chi decide cosa eseguire | Modulo | Esempio |
 | --- | --- | --- | --- | --- |
-| **Sequenziale** con `delay()` | Una cosa dopo l’altra | Nessuno: l’ordine è fisso | 3 | [`01_led_sequenziale.ino`](esempi/01_led_sequenziale.ino) |
-| **Polling / super-loop** con `millis()` | Controllo ciclico “è ora?” | Il `loop()` | 4 | [`02_led_polling.ino`](esempi/02_led_polling.ino) |
-| **Interrupt** | L’hardware avvisa quando succede qualcosa | L’hardware (controller degli interrupt) | 5 | [`03_led_interrupt.ino`](esempi/03_led_interrupt.ino) |
-| **Cooperativo / FSM** | Attività spezzate in stati, ciascuna cede il controllo | Uno scheduler a tabella | 6 | – |
-| **RTOS** (preemptive) | Task indipendenti con priorità | Il kernel | 7–9 | [`04_led_rtos.ino`](esempi/04_led_rtos.ino) |
-| **Parallelismo reale** | Più core, DMA, periferiche autonome | Hardware e kernel SMP | 10 | – |
+| **Sequenziale** con `delay()` | Una cosa dopo l’altra | Nessuno: l’ordine è fisso | A.01 | [`01_led_sequenziale.ino`](esempi/01_led_sequenziale.ino) |
+| **Polling / super-loop** con `millis()` | Controllo ciclico “è ora?” | Il `loop()` | [A.02](../A.02-polling_e_super_loop/README.md) | [`01_led_polling.ino`](../A.02-polling_e_super_loop/esempi/01_led_polling.ino) |
+| **Interrupt** | L’hardware avvisa quando succede qualcosa | L’hardware (controller degli interrupt) | [A.03](../A.03-interrupt/README.md) | [`02_led_interrupt.ino`](../A.03-interrupt/esempi/02_led_interrupt.ino) |
+| **Cooperativo / FSM** | Attività spezzate in stati, ciascuna cede il controllo | Uno scheduler a tabella | [A.04](../A.04-FSM_e_multitasking_cooperativo/README.md) | – |
+| **RTOS** (preemptive) | Task indipendenti con priorità | Il kernel | [A.05](../A.05-rtos/README.md)–[A.08](../A.08-problemi_classici/README.md) | [`01_led_rtos.ino`](../A.05-rtos/esempi/01_led_rtos.ino) |
+| **Parallelismo reale** | Più core, DMA, periferiche autonome | Hardware e kernel SMP | [A.09](../A.09-parallelismo_reale/README.md) | – |
 
-Le prime quattro tecniche sono **bare metal**; le ultime due richiedono un RTOS o hardware con più unità di calcolo. Il capitolo 11 raccoglie il metodo per progettare, provare e fare debug di un firmware concorrente e il capitolo 12 mette tutto insieme in un progetto.
+Le prime quattro tecniche sono **bare metal**; le ultime due richiedono un RTOS o hardware con più unità di calcolo. Il [capitolo 13](../A.10-progettazione_test_e_debug/01-progettazione-test-debug.md) raccoglie il metodo per progettare, provare e fare debug di un firmware concorrente e il [capitolo 14](../A.11-progetto_finale/01-progetto-finale.md) mette tutto insieme in un progetto.
 
 > 🛠 Esercitazione di laboratorio collegata: [ES01 – Sistema di controllo LED](esercizi/ES01-SistemaControlloLED/README.md) realizza lo stesso progetto con i quattro approcci.
 
@@ -132,7 +149,7 @@ Le prime quattro tecniche sono **bare metal**; le ultime due richiedono un RTOS 
 
 1. ★ Elenca almeno cinque attività concorrenti presenti in un distributore automatico di bevande e per ciascuna indica se è periodica o guidata da un evento.
 2. ★★ Classifica ciascuna delle attività dell’esercizio 1 come hard o soft real-time e motiva la scelta.
-3. ★★ Prendi il codice del paragrafo 3.4 e misura con l’oscilloscopio (o il monitor seriale) per quanto tempo una pressione del pulsante può restare non rilevata.
+3. ★★ Prendi il codice del [paragrafo 3.4](#34-il-primo-problema-delay) e misura con l’oscilloscopio (o il monitor seriale) per quanto tempo una pressione del pulsante può restare non rilevata.
 4. ★★ Per ciascuno dei seguenti dispositivi indica se sceglieresti un firmware bare metal o un RTOS, motivando: telecomando TV, termostato connesso al Wi-Fi, giocattolo con tre LED, stazione meteo che invia dati a un server, controllore di volo di un drone.
 
 ## Quiz di autovalutazione 3
@@ -165,6 +182,16 @@ Le prime quattro tecniche sono **bare metal**; le ultime due richiedono un RTOS 
 - C) Il controller degli interrupt
 - D) Lo scheduler del kernel, in base alle priorità dei task
 
+<details>
+<summary>Soluzioni del quiz</summary>
+
+- **3.1 – A)** Blocca la CPU in attesa e impedisce di servire le altre attività.
+- **3.2 – B)** Un firmware che gira direttamente sull’hardware, senza sistema operativo, con la concorrenza costruita dal programmatore.
+- **3.3 – C)** Risorse limitate e scadenze temporali da rispettare.
+- **3.4 – D)** Lo scheduler del kernel, in base alle priorità dei task.
+
+</details>
+
 ---
 
-[← Multitasking nella vita quotidiana](02-multitasking-vita-quotidiana.md) · [Indice](README.md) · [Super-loop e polling →](04-polling-e-super-loop.md)
+[← Multitasking nella vita quotidiana](02-multitasking-vita-quotidiana.md) · [Indice del modulo](README.md) · [Super-loop e polling →](../A.02-polling_e_super_loop/01-polling-e-super-loop.md)

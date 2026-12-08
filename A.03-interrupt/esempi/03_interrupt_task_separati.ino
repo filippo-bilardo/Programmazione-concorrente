@@ -1,18 +1,26 @@
 /*
- * Due task attivati da interrupt su Arduino Uno/Mega con TimerOne.
- * Il timer scandisce il lampeggio del LED integrato. Il pulsante
+ * Esempio 03 – Due task attivati da interrupt.
+ * Scheda: ESP32 DevKit V1 (core Arduino-ESP32 3.x), anche nel simulatore Wokwi.
+ *
+ * Il timer scandisce il lampeggio del LED integrato (GPIO 2). Il pulsante
  * controlla un secondo LED, che resta acceso finché lo tieni premuto.
  * Le routine di interrupt (ISR) segnalano gli eventi. Il loop()
  * esegue i task, uno alla volta, quando ricevono il loro evento.
  *
- * Collega il pulsante tra D2 e GND. Per il LED esterno collega
- * l'anodo a D8 attraverso una resistenza da 220 ohm e il catodo a GND.
+ * Collega il pulsante tra GPIO 18 e GND. Per il LED esterno collega
+ * l'anodo a GPIO 25 attraverso una resistenza da 220 ohm e il catodo a GND.
  */
-#include <TimerOne.h>
 
-const int PULSANTE = 2;
-const int LED_PULSANTE = 8;
+const int PULSANTE = 18;
+const int LED_PULSANTE = 25;
 const unsigned long ANTIRIMBALZO_MS = 30;
+
+hw_timer_t *timer = NULL;
+
+// Protegge i flag condivisi tra ISR e loop(). Sull'ESP32 la sezione
+// critica si ottiene con un "portMUX" (uno spinlock) invece che con
+// noInterrupts(): funziona anche quando i core sono due.
+portMUX_TYPE mux = portMUX_INITIALIZER_UNLOCKED;
 
 // Le ISR scrivono questi flag e il loop() li legge. Con volatile il
 // compilatore accede alla variabile ogni volta. Più eventi prima
@@ -21,12 +29,16 @@ volatile bool timerScattato = false;
 volatile bool pulsanteCambiato = false;
 
 // Le ISR tornano subito al codice interrotto dopo aver alzato un flag.
-void segnalaTimer() {
+void ARDUINO_ISR_ATTR segnalaTimer() {
+  portENTER_CRITICAL_ISR(&mux);
   timerScattato = true;
+  portEXIT_CRITICAL_ISR(&mux);
 }
 
-void segnalaPulsante() {
+void ARDUINO_ISR_ATTR segnalaPulsante() {
+  portENTER_CRITICAL_ISR(&mux);
   pulsanteCambiato = true;
+  portEXIT_CRITICAL_ISR(&mux);
 }
 
 void taskLampeggio() {
@@ -34,12 +46,12 @@ void taskLampeggio() {
 }
 
 void taskPulsante(int livelloPulsante) {
-  // Con INPUT_PULLUP, il pulsante premuto porta D2 a LOW.
+  // Con INPUT_PULLUP, il pulsante premuto porta GPIO 18 a LOW.
   digitalWrite(LED_PULSANTE, livelloPulsante == LOW ? HIGH : LOW);
 }
 
 void setup() {
-  pinMode(LED_BUILTIN, OUTPUT);
+  pinMode(LED_BUILTIN, OUTPUT);   // sul DevKit V1 il LED integrato è sul GPIO 2
   pinMode(LED_PULSANTE, OUTPUT);
   pinMode(PULSANTE, INPUT_PULLUP);
 
@@ -47,8 +59,10 @@ void setup() {
   // la ISR sia alla pressione sia al rilascio del pulsante.
   pulsanteCambiato = true;
   attachInterrupt(digitalPinToInterrupt(PULSANTE), segnalaPulsante, CHANGE);
-  Timer1.initialize(500000);  // Il periodo è in microsecondi (500 ms).
-  Timer1.attachInterrupt(segnalaTimer);
+
+  timer = timerBegin(1000000);                 // contatore a 1 MHz (1 tick = 1 µs)
+  timerAttachInterrupt(timer, &segnalaTimer);
+  timerAlarm(timer, 500000, true, 0);          // ogni 500 ms, per sempre
 }
 
 void loop() {
@@ -57,18 +71,19 @@ void loop() {
   static unsigned long ultimoCambio = 0;
   static int livelloPulsante = HIGH;
 
-  // Disattiva gli interrupt per il tempo necessario a copiare e azzerare
-  // i flag. Una ISR tra la lettura e l'azzeramento perderebbe il suo segnale.
-  noInterrupts();
+  // Sezione critica il più breve possibile: copia e azzera i flag.
+  // Una ISR tra la lettura e l'azzeramento perderebbe il suo segnale.
+  portENTER_CRITICAL(&mux);
   bool eseguiLampeggio = timerScattato;
   bool rilevatoCambio = pulsanteCambiato;
   timerScattato = false;
   pulsanteCambiato = false;
+  portEXIT_CRITICAL(&mux);
+
   if (rilevatoCambio) {
     // Acquisisci il livello da confermare dopo l'attesa antirimbalzo.
     livelloPulsante = digitalRead(PULSANTE);
   }
-  interrupts();
 
   // Il lampeggio può proseguire anche mentre il pulsante si stabilizza.
   if (eseguiLampeggio) {

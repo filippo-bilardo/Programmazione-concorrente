@@ -1,6 +1,6 @@
 # Capitolo 2 – Multitasking nella vita quotidiana
 
-> [← Introduzione alla programmazione concorrente](01-introduzione-alla-concorrenza.md) · [Indice](README.md) · [La concorrenza nei sistemi embedded: bare metal e RTOS →](03-concorrenza-nei-sistemi-embedded.md)
+> [← Introduzione alla programmazione concorrente](01-introduzione-alla-concorrenza.md) · [Indice del modulo](README.md) · [La concorrenza nei sistemi embedded: bare metal e RTOS →](03-concorrenza-nei-sistemi-embedded.md)
 
 ## Obiettivi
 
@@ -118,7 +118,7 @@ Le analogie aiutano, ma hanno dei limiti. Il cervello non esegue davvero due com
 ## Esercizi
 
 1. ★ Descrivi con un’analogia a tua scelta (non tra quelle viste) polling, interrupt e priorità.
-2. ★ Per la “cena” del paragrafo 2.2 disegna uno schema a corsie con tre attività: acqua, sugo, torta. Indica dove avviene polling e dove l’interrupt.
+2. ★ Per la “cena” del [paragrafo 2.2](#22-in-cucina-preparare-una-cena) disegna uno schema a corsie con tre attività: acqua, sugo, torta. Indica dove avviene polling e dove l’interrupt.
 3. ★★ Trova nella tua giornata scolastica un esempio di deadlock e proponi una regola per evitarlo.
 4. ★★ Spiega perché aggiungere più cuochi a una cucina con un solo fornello non migliora le prestazioni oltre un certo punto, collegando la risposta al concetto di risorsa condivisa.
 
@@ -152,6 +152,16 @@ Le analogie aiutano, ma hanno dei limiti. Il cervello non esegue davvero due com
 - C) un’inversione di priorità
 - D) parallelismo
 
+<details>
+<summary>Soluzioni del quiz</summary>
+
+- **2.1 – B)** Un interrupt.
+- **2.2 – A)** Una risorsa condivisa da proteggere con un mutex.
+- **2.3 – C)** Polling.
+- **2.4 – D)** Parallelismo.
+
+</details>
+
 ---
 
-[← Introduzione alla programmazione concorrente](01-introduzione-alla-concorrenza.md) · [Indice](README.md) · [La concorrenza nei sistemi embedded: bare metal e RTOS →](03-concorrenza-nei-sistemi-embedded.md)
+[← Introduzione alla programmazione concorrente](01-introduzione-alla-concorrenza.md) · [Indice del modulo](README.md) · [La concorrenza nei sistemi embedded: bare metal e RTOS →](03-concorrenza-nei-sistemi-embedded.md)

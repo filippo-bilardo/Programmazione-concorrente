@@ -1,30 +1,28 @@
 /**
- * Esempio 3: Lampeggio 3 LED - INTERRUPT HARDWARE (TIMER)
- * https://wokwi.com/projects/445615631754931201
- * 
- * Questo esempio usa Timer Interrupt per temporizzare in modo PRECISO.
- * Il Timer Hardware genera interrupt a intervalli regolari.
- * La CPU può andare in SLEEP tra gli interrupt (risparmio energia).
- * 
- * Richiede libreria: TimerOne
- * (Installare da Library Manager: Sketch -> Include Library -> Manage Libraries -> cerca "TimerOne")
- * 
+ * Esempio 02: Lampeggio 3 LED - INTERRUPT HARDWARE (TIMER) (approccio 3 di 4)
+ * Scheda: ESP32 DevKit V1 (core Arduino-ESP32 3.x), anche nel simulatore Wokwi.
+ *
+ * Questo esempio usa un interrupt da timer per temporizzare in modo PRECISO.
+ * Uno dei quattro timer hardware dell'ESP32 genera un interrupt ogni 1 ms;
+ * la ISR conta i tick e cambia lo stato dei LED.
+ * Non servono librerie: il timer si configura con le funzioni del core
+ * (timerBegin, timerAttachInterrupt, timerAlarm).
+ *
  * Hardware:
- * - LED1 connesso al pin 8 (lampeggia ogni 1000ms)
- * - LED2 connesso al pin 9 (lampeggia ogni 500ms)
- * - LED3 connesso al pin 10 (lampeggia ogni 200ms)
+ * - LED1 (rosso) collegato al GPIO 25 (lampeggia ogni 1000ms)
+ * - LED2 (verde) collegato al GPIO 26 (lampeggia ogni 500ms)
+ * - LED3 (blu) collegato al GPIO 27 (lampeggia ogni 200ms)
  * - Resistenze da 220Ω in serie ad ogni LED
- * 
- * NOTA: Questo esempio è specifico per Arduino Uno/Mega (ATmega328P/2560)
- * Per altri board, adattare il timer usato.
  */
 
-#include <TimerOne.h>  // Timer1 (16-bit)
-
 // Pin dei LED
-const int LED1_PIN = 8;
-const int LED2_PIN = 9;
-const int LED3_PIN = 10;
+const int LED1_PIN = 25;
+const int LED2_PIN = 26;
+const int LED3_PIN = 27;
+
+// Timer hardware e spinlock che protegge i dati condivisi con la ISR
+hw_timer_t *timer = NULL;
+portMUX_TYPE mux = portMUX_INITIALIZER_UNLOCKED;
 
 // Intervalli di lampeggio (millisecondi)
 const unsigned long LED1_INTERVAL = 1000;
@@ -63,10 +61,10 @@ void setup() {
   pinMode(LED3_PIN, OUTPUT);
   
   // Inizializza la comunicazione seriale
-  Serial.begin(9600);
-  Serial.println("=== Esempio 3: LED con Timer Interrupt ===");
+  Serial.begin(115200);
+  Serial.println("=== Esempio 02: LED con Timer Interrupt ===");
   Serial.println("Timer Hardware controlla i LED!");
-  Serial.println("MASSIMA PRECISIONE - CPU può dormire.\n");
+  Serial.println("Il periodo non dipende da quanto dura il loop().\n");
   
   // Mostra configurazione
   Serial.print("ISR period: ");
@@ -82,9 +80,10 @@ void setup() {
   Serial.print(LED3_TICKS);
   Serial.println(" tick\n");
   
-  // Inizializza Timer1
-  Timer1.initialize(ISR_PERIOD_US);  // 1ms
-  Timer1.attachInterrupt(timerISR);  // Associa ISR
+  // Configura il timer hardware
+  timer = timerBegin(1000000);               // contatore a 1 MHz: 1 tick = 1 µs
+  timerAttachInterrupt(timer, &timerISR);    // ISR da chiamare
+  timerAlarm(timer, ISR_PERIOD_US, true, 0); // allarme ogni 1000 µs, ripetuto per sempre
   
   Serial.println("Timer interrupt attivo!\n");
 }
@@ -94,9 +93,11 @@ void setup() {
  * 
  * Chiamata automaticamente ogni 1ms dal Timer Hardware.
  * ATTENZIONE: Deve essere VELOCE! No delay(), no Serial.print() (lento).
- * Usare solo operazioni atomiche e veloci.
+ * ARDUINO_ISR_ATTR la mette nella RAM interna (IRAM), come richiesto
+ * dall'ESP32 per le routine di interrupt.
  */
-void timerISR() {
+void ARDUINO_ISR_ATTR timerISR() {
+  portENTER_CRITICAL_ISR(&mux);
   isr_count++;
   
   // ========== GESTIONE LED1 ==========
@@ -125,6 +126,7 @@ void timerISR() {
     digitalWrite(LED3_PIN, led3_state);
     led3_toggles++;
   }
+  portEXIT_CRITICAL_ISR(&mux);
 }
 
 void loop() {
@@ -138,13 +140,14 @@ void loop() {
   if (currentMillis - lastStatsTime >= 10000) {
     lastStatsTime = currentMillis;
     
-    // Disabilita interrupt durante lettura (atomic read)
-    noInterrupts();
+    // Copia i contatori in una sezione critica: i quattro valori
+    // devono riferirsi allo stesso istante
+    portENTER_CRITICAL(&mux);
     unsigned long isr_copy = isr_count;
     unsigned long led1_copy = led1_toggles;
     unsigned long led2_copy = led2_toggles;
     unsigned long led3_copy = led3_toggles;
-    interrupts();
+    portEXIT_CRITICAL(&mux);
     
     Serial.println("\n=== STATISTICHE (10s) ===");
     Serial.print("ISR chiamate: ");
@@ -158,13 +161,8 @@ void loop() {
     Serial.println("Loop: CPU LIBERA per altri task!\n");
   }
   
-  // Simula altro lavoro (o vai in sleep per risparmiare energia)
+  // Simula altro lavoro
   simulaAltroLavoro();
-  
-  // OPZIONALE: Abilita sleep mode per risparmio energetico
-  // #include <avr/sleep.h>
-  // set_sleep_mode(SLEEP_MODE_IDLE);
-  // sleep_mode();  // CPU dorme fino al prossimo interrupt
 }
 
 void simulaAltroLavoro() {
@@ -198,7 +196,7 @@ void simulaAltroLavoro() {
  * 
  * 1. PRECISIONE MASSIMA: Timer hardware è preciso al microsecondo
  * 2. NON BLOCCANTE: ISR esegue indipendentemente dal loop()
- * 3. RISPARMIO ENERGIA: CPU può andare in sleep tra interrupt
+ * 3. LOOP LIBERO: il loop() può fare lavoro lento senza alterare i tempi
  * 4. DETERMINISMO: Timing garantito anche con loop() lento
  * 5. PRIORITÀ: Interrupt ha priorità su codice normale
  * 
@@ -213,7 +211,6 @@ void simulaAltroLavoro() {
  * QUANDO USARLO:
  * - Quando serve timing PRECISO
  * - Per applicazioni real-time hard
- * - Quando serve risparmio energetico (sleep mode)
  * - Per sistemi embedded professionali
  * - Quando il polling non basta
  * 
@@ -223,19 +220,20 @@ void simulaAltroLavoro() {
  * 2. NO delay() in ISR
  * 3. NO Serial.print() in ISR (troppo lento)
  * 4. Variabili condivise DEVONO essere volatile
- * 5. Usa noInterrupts()/interrupts() per accesso atomico
- * 6. Minimizza operazioni in ISR (solo essenziale)
+ * 5. Usa portENTER_CRITICAL()/portEXIT_CRITICAL() per i dati condivisi
+ * 6. Dichiara la ISR con ARDUINO_ISR_ATTR (o IRAM_ATTR)
+ * 7. Minimizza operazioni in ISR (solo essenziale)
  * 
- * TIMER DISPONIBILI (Arduino Uno):
- * - Timer0: 8-bit, usato da millis()/delay() - NON TOCCARE!
- * - Timer1: 16-bit, libero (usato qui con TimerOne library)
- * - Timer2: 8-bit, libero
- * 
+ * TIMER DISPONIBILI (ESP32):
+ * - 4 timer hardware a 64 bit, con divisore programmabile
+ * - timerBegin(frequenza) ne prende uno libero e restituisce un puntatore
+ * - millis() e delay() NON usano questi timer: si possono usare tutti
+ *
  * ALTERNATIVE:
- * - MsTimer2 library (usa Timer2)
- * - FlexiTimer2 library
- * - Direct register manipulation (avanzato)
- * 
+ * - Ticker (libreria inclusa nel core): timer software, esegue la funzione
+ *   in un task, non in una ISR; più semplice ma meno preciso
+ * - esp_timer (API di ESP-IDF): timer ad alta risoluzione
+ *
  * NOTA ARCHITETTURALE:
  * Questo esempio dimostra programmazione INTERRUPT-DRIVEN,
  * paradigma fondamentale nei sistemi embedded real-time.
@@ -250,7 +248,6 @@ void simulaAltroLavoro() {
  * | Precisione       | Bassa       | Media      | Alta         |
  * | CPU Libera       | NO          | Parziale   | SI           |
  * | Complessità      | Bassa       | Media      | Alta         |
- * | Risparmio Energia| NO          | NO         | SI (sleep)   |
  * | Scalabilità      | Pessima     | Buona      | Ottima       |
  * | Debug            | Facile      | Medio      | Difficile    |
  * | Uso Risorse      | Minimo      | Minimo     | Timer HW     |
@@ -258,5 +255,5 @@ void simulaAltroLavoro() {
  * SCELTA APPROCCIO:
  * - Sequenziale: Solo per sketch semplicissimi
  * - Polling: Per la maggior parte delle applicazioni hobbistiche
- * - Interrupt: Per applicazioni professionali, real-time, low-power
+ * - Interrupt: Per applicazioni professionali e real-time
  */

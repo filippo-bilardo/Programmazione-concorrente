@@ -8,19 +8,20 @@
  * Implementare controllo di 2 LED tramite 2 pulsanti usando delay().
  * 
  * SPECIFICHE:
- * - BTN1 (pin 2) controlla LED1 (pin 8 - rosso)
- * - BTN2 (pin 3) controlla LED2 (pin 9 - verde)
+ * - BTN1 (GPIO 18) controlla LED1 (GPIO 25 - rosso)
+ * - BTN2 (GPIO 19) controlla LED2 (GPIO 26 - verde)
  * - Quando pulsante premuto: LED lampeggia (100ms ON, 100ms OFF)
  * - Quando pulsante rilasciato: LED spento
  * 
  * HARDWARE:
- * - Pin 2: BTN1 (con pull-down 10kΩ)
- * - Pin 3: BTN2 (con pull-down 10kΩ)
- * - Pin 8: LED1 rosso (con resistenza 220Ω)
- * - Pin 9: LED2 verde (con resistenza 220Ω)
+ * - Scheda: ESP32 DevKit V1 (core Arduino-ESP32 3.x)
+ * - GPIO 18: BTN1 verso GND (pull-up interno: premuto = LOW)
+ * - GPIO 19: BTN2 verso GND (pull-up interno: premuto = LOW)
+ * - GPIO 25: LED1 rosso (con resistenza 220Ω)
+ * - GPIO 26: LED2 verde (con resistenza 220Ω)
  * 
  * LIMITAZIONI ATTESE:
- * - CPU bloccata durante delay
+ * - loop() fermo durante delay
  * - Se BTN1 premuto, BTN2 non risponde
  * - LED non lampeggiano contemporaneamente
  * 
@@ -29,10 +30,10 @@
  */
 
 // ========== DEFINIZIONE PIN ==========
-const int BTN1_PIN = 2;   // Pulsante 1
-const int BTN2_PIN = 3;   // Pulsante 2
-const int LED1_PIN = 8;   // LED rosso
-const int LED2_PIN = 9;   // LED verde
+const int BTN1_PIN = 18;  // Pulsante 1 (verso GND, INPUT_PULLUP)
+const int BTN2_PIN = 19;  // Pulsante 2 (verso GND, INPUT_PULLUP)
+const int LED1_PIN = 25;  // LED rosso
+const int LED2_PIN = 26;  // LED verde
 
 // ========== COSTANTI ==========
 const int BLINK_INTERVAL = 100;   // Intervallo lampeggio (ms)
@@ -40,14 +41,14 @@ const int DEBOUNCE_DELAY = 50;    // Delay debouncing (ms)
 
 void setup() {
   // Inizializza Serial Monitor
-  Serial.begin(9600);
+  Serial.begin(115200);
   Serial.println("=== ES01 - Approccio 1: Sequenziale ===");
   Serial.println("ATTENZIONE: Codice BLOCCANTE!");
   Serial.println();
   
   // Configura pin pulsanti come INPUT
-  pinMode(BTN1_PIN, INPUT);
-  pinMode(BTN2_PIN, INPUT);
+  pinMode(BTN1_PIN, INPUT_PULLUP);  // premuto = LOW
+  pinMode(BTN2_PIN, INPUT_PULLUP);
   
   // Configura pin LED come OUTPUT
   pinMode(LED1_PIN, OUTPUT);
@@ -65,7 +66,8 @@ void loop() {
   // ========== GESTIONE BTN1 e LED1 ==========
   
   // TODO 1: Leggi stato BTN1
-  // SUGGERIMENTO: usa digitalRead(BTN1_PIN)
+  // SUGGERIMENTO: usa digitalRead(BTN1_PIN). Con INPUT_PULLUP il pulsante
+  // premuto legge LOW, quindi: digitalRead(BTN1_PIN) == LOW
   bool btn1_pressed = /* COMPLETA QUI */;
   
   if (btn1_pressed) {
@@ -150,9 +152,9 @@ void loop() {
  * NOTE IMPLEMENTATIVE
  * ============================================================================
  * 
- * PROBLEMA PRINCIPALE: CPU BLOCCATA
+ * PROBLEMA PRINCIPALE: LOOP BLOCCATO
  * 
- * Durante delay(), il microcontrollore NON PUÒ:
+ * Durante delay(), il loop() NON PUÒ:
  * - Leggere altri pulsanti
  * - Rispondere a eventi
  * - Eseguire altre operazioni
@@ -170,10 +172,10 @@ void loop() {
  * 
  * Implementa debouncing semplice:
  * 
- * bool btn1_pressed = digitalRead(BTN1_PIN);
+ * bool btn1_pressed = (digitalRead(BTN1_PIN) == LOW);
  * if (btn1_pressed) {
  *   delay(50);  // Attendi stabilizzazione
- *   if (digitalRead(BTN1_PIN)) {  // Ricontrolla
+ *   if (digitalRead(BTN1_PIN) == LOW) {  // Ricontrolla
  *     // Pulsante veramente premuto
  *   }
  * }

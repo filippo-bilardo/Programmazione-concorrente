@@ -1,6 +1,6 @@
-# Capitolo 8 – Comunicazione e sincronizzazione tra task: code, semafori, mutex
+# Capitolo 9 – Comunicazione e sincronizzazione tra task: code, semafori, mutex
 
-> [← Introduzione agli RTOS (FreeRTOS)](07-rtos-freertos.md) · [Indice](README.md) · [I problemi della concorrenza: race condition, deadlock, inversione di priorità, starvation →](09-problemi-della-concorrenza.md)
+> [← Introduzione agli RTOS (FreeRTOS)](../A.05-rtos/01-rtos-freertos.md) · [Indice del modulo](README.md) · [I problemi della concorrenza: race condition, deadlock, inversione di priorità, starvation →](../A.07-problemi_della_concorrenza/01-problemi-della-concorrenza.md)
 
 ## Obiettivi
 
@@ -8,9 +8,11 @@
 - Usare code, semafori, mutex e notifiche di FreeRTOS.
 - Collegare ISR e task con il pattern dell’elaborazione differita.
 
-## 8.1 Perché servono strumenti dedicati
+## 9.1 Perché servono strumenti dedicati
 
-Più task che condividono dati o risorse non possono limitarsi a leggere e scrivere variabili globali: il kernel può togliere la CPU in qualsiasi punto (capitolo 9 mostrerà i danni). Servono strumenti che garantiscano **ordine** e **atomicità**.
+Più task che condividono dati o risorse non possono limitarsi a leggere e scrivere variabili globali: il kernel può togliere la CPU in qualsiasi punto ([capitolo 10](../A.07-problemi_della_concorrenza/01-problemi-della-concorrenza.md) mostrerà i danni). Servono strumenti che garantiscano **ordine** e **atomicità**.
+
+I concetti generali (comunicazione, sincronizzazione e mutua esclusione, memoria condivisa e messaggi, produttore–consumatore) sono introdotti nel [capitolo 5](../A.02-polling_e_super_loop/02-comunicazione-tra-task.md): qui li realizziamo con gli strumenti di FreeRTOS.
 
 | Esigenza | Strumento | Esempio |
 | --- | --- | --- |
@@ -20,7 +22,7 @@ Più task che condividono dati o risorse non possono limitarsi a leggere e scriv
 | Accesso esclusivo a una risorsa | **Mutex** | Bus I²C, seriale, EEPROM |
 | Attendere più condizioni | **Event group** | “Wi-Fi connesso E sensore pronto” |
 
-## 8.2 Code: il pattern produttore–consumatore
+## 9.2 Code: il pattern produttore–consumatore
 
 Una coda è un buffer FIFO thread-safe che **copia** i dati inseriti. Il produttore non conosce il consumatore e viceversa: i due task restano disaccoppiati.
 
@@ -29,7 +31,7 @@ QueueHandle_t codaMisure;
 
 void taskSensore(void *p) {             // produttore
   for (;;) {
-    int valore = analogRead(34);
+    int valore = analogRead(34);           // potenziometro: 0–4095
     xQueueSend(codaMisure, &valore, pdMS_TO_TICKS(10));   // attende max 10 ms se piena
     vTaskDelay(pdMS_TO_TICKS(100));
   }
@@ -54,13 +56,13 @@ void setup() {
 void loop() { vTaskDelay(pdMS_TO_TICKS(1000)); }
 ```
 
-Il consumatore resta **Blocked** su `xQueueReceive()` finché non arriva un dato: nessuno spreco di CPU, nessun polling. È la soluzione “pronta” di uno dei problemi classici della concorrenza; nel [paragrafo 9.6](09-problemi-della-concorrenza.md#96-i-problemi-classici-di-sincronizzazione) vedrai come si costruisce con i semafori.
+Il consumatore resta **Blocked** su `xQueueReceive()` finché non arriva un dato: nessuno spreco di CPU, nessun polling. È la soluzione “pronta” di uno dei problemi classici della concorrenza; nel [capitolo 11](../A.08-problemi_classici/01-problemi-classici.md) vedrai come si costruisce con i semafori.
 
 Per strutture più grandi di pochi byte si inviano **puntatori** a buffer allocati in precedenza, facendo attenzione a chi li possiede e li libera.
 
-## 8.3 Semaforo binario: dall’ISR al task
+## 9.3 Semaforo binario: dall’ISR al task
 
-Il pattern “ISR breve + elaborazione differita” (capitolo 5) diventa elegante con un semaforo: l’ISR lo “dà”, il task lo “prende”.
+Il pattern “ISR breve + elaborazione differita” ([capitolo 6](../A.03-interrupt/01-interrupt.md)) diventa elegante con un semaforo: l’ISR lo “dà”, il task lo “prende”.
 
 ```cpp
 SemaphoreHandle_t semPulsante;
@@ -83,8 +85,8 @@ void taskPulsante(void *p) {
 void setup() {
   Serial.begin(115200);
   semPulsante = xSemaphoreCreateBinary();
-  pinMode(4, INPUT_PULLUP);
-  attachInterrupt(digitalPinToInterrupt(4), isrPulsante, FALLING);
+  pinMode(18, INPUT_PULLUP);                       // pulsante BTN1
+  attachInterrupt(digitalPinToInterrupt(18), isrPulsante, FALLING);
   xTaskCreate(taskPulsante, "Pulsante", 2048, NULL, 3, NULL);
 }
 ```
@@ -93,7 +95,7 @@ Su FreeRTOS “vanilla” l’ultima chiamata si scrive `portYIELD_FROM_ISR(sveg
 
 Un **semaforo contatore** (`xSemaphoreCreateCounting(max, iniziale)`) conta eventi accumulati o risorse disponibili (ad esempio 3 buffer liberi).
 
-## 8.4 Mutex: mutua esclusione
+## 9.4 Mutex: mutua esclusione
 
 Se due task usano contemporaneamente la stessa periferica (la seriale, il bus I²C) l’output si mescola o la comunicazione si corrompe. Il **mutex** garantisce che un solo task alla volta entri nella **sezione critica**.
 
@@ -113,10 +115,10 @@ void stampa(const char *msg) {
 Differenze con un semaforo binario:
 
 - il mutex ha un **proprietario**: solo il task che lo ha preso deve rilasciarlo;
-- il mutex di FreeRTOS implementa l’**ereditarietà di priorità** (capitolo 9);
+- il mutex di FreeRTOS implementa l’**ereditarietà di priorità** ([capitolo 10](../A.07-problemi_della_concorrenza/01-problemi-della-concorrenza.md));
 - non va usato dalle ISR.
 
-## 8.5 Notifiche dirette ai task
+## 9.5 Notifiche dirette ai task
 
 Più leggere e veloci dei semafori: ogni task ha un valore di notifica integrato.
 
@@ -135,7 +137,7 @@ void taskElabora(void *p) {
 
 Ottime per il caso “un evento, un task destinatario”. Gli **event group** estendono l’idea a più bit di stato, utili per attendere combinazioni di condizioni, mentre i **software timer** eseguono funzioni periodiche o one-shot in un task del kernel senza creare task dedicati.
 
-## 8.6 Quale strumento scelgo?
+## 9.6 Quale strumento scelgo?
 
 - Devo trasferire **dati**? → coda.
 - Devo **segnalare** un evento a un task noto? → notifica diretta.
@@ -163,36 +165,46 @@ Ottime per il caso “un evento, un task destinatario”. Gli **event group** es
 3. ★★ Collega un pulsante con ISR e semaforo binario; il task conta le pressioni e le accende su un display, includendo il debounce.
 4. ★★★ Progetta un sistema con tre task (acquisizione, filtro, comunicazione) collegati da due code. Quali priorità scegli e perché?
 
-## Quiz di autovalutazione 8
+## Quiz di autovalutazione 9
 
-**8.1** Quale strumento usi per passare una sequenza di misure da un task a un altro?
+**9.1** Quale strumento usi per passare una sequenza di misure da un task a un altro?
 
 - A) Una variabile globale
 - B) Una coda (queue)
 - C) Un event group
 - D) Un software timer
 
-**8.2** Che cosa distingue un mutex da un semaforo binario?
+**9.2** Che cosa distingue un mutex da un semaforo binario?
 
 - A) Il mutex può essere usato solo nelle ISR
 - B) Il mutex non può essere preso da più task
 - C) Ha il concetto di proprietario e supporta l’ereditarietà di priorità
 - D) Non ha un timeout
 
-**8.3** Perché dentro un’ISR si usano le funzioni con suffisso `FromISR`?
+**9.3** Perché dentro un’ISR si usano le funzioni con suffisso `FromISR`?
 
 - A) Perché le API standard possono bloccare, e in un’ISR non è consentito bloccarsi
 - B) Perché sono più lente e quindi più sicure
 - C) Perché funzionano solo con ESP32
 - D) Perché non richiedono un kernel
 
-**8.4** Che cosa significa chiamare `xQueueReceive()` con `portMAX_DELAY`?
+**9.4** Che cosa significa chiamare `xQueueReceive()` con `portMAX_DELAY`?
 
 - A) Il task legge solo se c’è un dato, altrimenti prosegue
 - B) Il task legge e cancella la coda
 - C) Il task attende al massimo un tick
 - D) Il task resta Blocked finché non arriva un dato, senza consumare CPU
 
+<details>
+<summary>Soluzioni del quiz</summary>
+
+- **9.1 – B)** Una coda (queue).
+- **9.2 – C)** Ha il concetto di proprietario e supporta l’ereditarietà di priorità.
+- **9.3 – A)** Perché le API standard possono bloccare, e in un’ISR non è consentito bloccarsi.
+- **9.4 – D)** Il task resta Blocked finché non arriva un dato, senza consumare CPU.
+
+</details>
+
 ---
 
-[← Introduzione agli RTOS (FreeRTOS)](07-rtos-freertos.md) · [Indice](README.md) · [I problemi della concorrenza: race condition, deadlock, inversione di priorità, starvation →](09-problemi-della-concorrenza.md)
+[← Introduzione agli RTOS (FreeRTOS)](../A.05-rtos/01-rtos-freertos.md) · [Indice del modulo](README.md) · [I problemi della concorrenza: race condition, deadlock, inversione di priorità, starvation →](../A.07-problemi_della_concorrenza/01-problemi-della-concorrenza.md)
