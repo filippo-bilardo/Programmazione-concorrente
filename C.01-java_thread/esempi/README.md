@@ -36,7 +36,7 @@ Molti esempi danno risultati **diversi a ogni esecuzione**: è il comportamento 
 | 05 | [`05-implementare_runnable.java`](05-implementare_runnable.java) | `Runnable`, lambda, method reference, un compito eseguito da due thread |
 | 06 | [`06-start_vs_run.java`](06-start_vs_run.java) | `run()` è sequenziale, `start()` crea un thread; un thread non riparte |
 
-## Capitolo 3 – Gestire i thread
+## Capitolo 3 – Il ciclo di vita di un thread
 
 | N. | File | Che cosa mostra |
 | --- | --- | --- |

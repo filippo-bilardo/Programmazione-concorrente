@@ -1,6 +1,6 @@
 # Capitolo 2 – Creare i thread
 
-> [← Dai processi ai thread](01-dai_processi_ai_thread.md) · [Indice](README.md) · [Gestire i thread →](03-gestire_i_thread.md)
+> [← Dai processi ai thread](01-dai_processi_ai_thread.md) · [Indice](README.md) · [Il ciclo di vita di un thread →](03-ciclo_di_vita_di_un_thread.md)
 
 ## Obiettivi
 
@@ -334,8 +334,8 @@ Gli esercizi di questo capitolo sono nella cartella [`esercizi/`](esercizi/READM
 
 ## Conclusione
 
-Ora sai creare e avviare un thread in quattro modi diversi. Nel [capitolo 3](03-gestire_i_thread.md) vedremo come aspettarlo, sospenderlo, fermarlo e osservarne gli stati.
+Ora sai creare e avviare un thread in quattro modi diversi. Nel [capitolo 3](03-ciclo_di_vita_di_un_thread.md) seguiremo un thread lungo tutto il suo ciclo di vita, dalla creazione alla terminazione: vedremo i suoi stati e come aspettarlo, sospenderlo e fermarlo.
 
 ---
 
-[← Dai processi ai thread](01-dai_processi_ai_thread.md) · [Indice](README.md) · [Gestire i thread →](03-gestire_i_thread.md)
+[← Dai processi ai thread](01-dai_processi_ai_thread.md) · [Indice](README.md) · [Il ciclo di vita di un thread →](03-ciclo_di_vita_di_un_thread.md)

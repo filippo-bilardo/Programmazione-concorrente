@@ -30,7 +30,7 @@ Gli esercizi sono numerati da 01 a 16 nell’ordine dei capitoli e sono raccolti
 | 07 | [Saluti](01-base.md#esercizio-07--saluti) | ★ | Codice |
 | 08 | [Un sensore è già un dispositivo](01-base.md#esercizio-08--un-sensore-è-già-un-dispositivo) | ★ | Codice |
 
-### Capitolo 3 – Gestire i thread
+### Capitolo 3 – Il ciclo di vita di un thread
 
 | N. | Esercizio | Livello | Tipo |
 | --- | --- | --- | --- |

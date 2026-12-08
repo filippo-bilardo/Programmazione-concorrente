@@ -52,7 +52,7 @@ C.01-java_thread/
 | --- | --- | --- | --- | --- |
 | 1 | [Dai processi ai thread](01-dai_processi_ai_thread.md) | Che cos’è un thread, memoria condivisa (heap) e privata (stack), thread vs processi, perché usare i thread e quanto costano, i thread della JVM | 01–03 | 01–06 |
 | 2 | [Creare i thread](02-creare_i_thread.md) | `Thread`, `Runnable`, classe anonima, lambda e method reference: vantaggi e svantaggi; `start()` vs `run()` | 04–06 | 07–08 |
-| 3 | [Gestire i thread](03-gestire_i_thread.md) | `join()`, `sleep()`, `interrupt()`; stati di un thread; nomi, priorità, daemon; eccezioni; virtual thread (Java 21) | 07–13 | 09–16 |
+| 3 | [Il ciclo di vita di un thread](03-ciclo_di_vita_di_un_thread.md) | I sei stati e le transizioni: `NEW` e configurazione (nomi, priorità, daemon), `start()`, `sleep()`, `join()`, `BLOCKED`, `interrupt()`, `TERMINATED` ed eccezioni; virtual thread (Java 21) | 07–13 | 09–16 |
 
 **Struttura di ogni capitolo**: obiettivi, teoria con esempi di codice commentati, best practice, errori frequenti, elenco degli esercizi del capitolo e domande di verifica con le risposte. Il testo completo degli esercizi è nella cartella `esercizi/`, diviso per livello (★ base, ★★ intermedio, ★★★ avanzato).
 
@@ -64,7 +64,7 @@ C.01-java_thread/
 
 1. Studia il capitolo 1 ed esegui gli esempi 01–03.
 2. Con il capitolo 2 prova gli esempi 04–06: esegui più volte lo stesso programma e osserva che l’ordine dell’output cambia. Poi risolvi gli esercizi 07 e 08.
-3. Con il capitolo 3 prova l’esempio 07 (`join()`) e risolvi gli esercizi 09 e 11; poi, con gli esempi 08 e 09, studia l’interruzione e gli stati di un thread e risolvi gli esercizi 10, 12 e 13.
+3. Con il capitolo 3 esegui prima l’esempio 09, che mostra tutti gli stati del ciclo di vita; quindi prova l’esempio 07 (`join()`) e risolvi gli esercizi 09 e 11; infine, con l’esempio 08, studia l’interruzione e risolvi gli esercizi 10, 12 e 13.
 4. Esegui l’esempio 12 per vedere i virtual thread all’opera e, se vuoi una sfida, risolvi gli esercizi 15 e 16.
 5. Prosegui con il [modulo 9](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md), dove si impara a proteggere i dati condivisi.
 

@@ -101,7 +101,7 @@ I thread non sono gratis:
 - il programma diventa **non deterministico**: lo stesso codice può produrre output in ordine diverso a ogni esecuzione, e gli errori possono comparire una volta su mille;
 - i dati condivisi vanno **sincronizzati**, e una sincronizzazione sbagliata porta a race condition o a blocchi (deadlock, [modulo 10](../C.03-sincronizzazione_avanzata_in_java/README.md)).
 
-Per questo non si crea un thread per ogni piccola operazione: per molti compiti brevi si usano i *thread pool* ([modulo 11](../C.04-java_util_concurrent/README.md)) o, da Java 21, i *virtual thread* ([capitolo 3](03-gestire_i_thread.md#38-i-virtual-thread-java-21)).
+Per questo non si crea un thread per ogni piccola operazione: per molti compiti brevi si usano i *thread pool* ([modulo 11](../C.04-java_util_concurrent/README.md)) o, da Java 21, i *virtual thread* ([capitolo 3](03-ciclo_di_vita_di_un_thread.md#39-i-virtual-thread-java-21)).
 
 ## 1.6 La JVM è già multithread
 
