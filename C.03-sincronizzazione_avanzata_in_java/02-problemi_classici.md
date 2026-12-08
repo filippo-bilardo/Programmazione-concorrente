@@ -138,7 +138,7 @@ Soluzioni:
 | Soluzione | Condizione di Coffman rotta | Idea |
 | --- | --- | --- |
 | **Ordine delle risorse** | Attesa circolare | Ognuno prende prima la forchetta con il numero minore: l’ultimo filosofo prende prima la destra |
-| **Cameriere** | Attesa circolare | Al massimo N−1 filosofi possono sedersi insieme (un semaforo con N−1 permessi): almeno uno trova entrambe le forchette |
+| **Cameriere** | Attesa circolare | Al massimo N−1 filosofi possono sedersi insieme (un [semaforo](04-semafori.md) con N−1 permessi): almeno uno trova entrambe le forchette |
 | **Tutte o nessuna** | Possesso e attesa | Il filosofo prende le due forchette in un’unica operazione atomica, oppure con `tryLock` rilascia la prima se la seconda è occupata |
 
 > 💻 **Esempio 11** – [`11-filosofi_a_cena.java`](esempi/11-filosofi_a_cena.java): la versione ingenua si blocca con 0 pasti; con l’ordine delle risorse tutti mangiano.

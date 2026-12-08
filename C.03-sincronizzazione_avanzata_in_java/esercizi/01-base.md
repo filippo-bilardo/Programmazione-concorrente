@@ -11,6 +11,7 @@ Esercizi per verificare di aver capito i concetti fondamentali del modulo: visib
 | 06 | [Un deadlock a tre](#esercizio-06--un-deadlock-a-tre) | 2 | Codice |
 | 07 | [Le condizioni di Coffman](#esercizio-07--le-condizioni-di-coffman) | 2 | Teoria |
 | 12 | [Il parcheggio con pazienza](#esercizio-12--il-parcheggio-con-pazienza) | 3 | Codice |
+| 18 | [Il laboratorio con `Semaphore`](#esercizio-18--il-laboratorio-con-semaphore) | 4 | Codice |
 
 **Come consegnare**: per gli esercizi di codice un file `NN-nome_esercizio.java` che si esegue con `java NN-nome_esercizio.java` (vedi [come eseguire gli esempi](../../C.01-java_thread/README.md#come-compilare-ed-eseguire-gli-esempi)); per quelli di teoria un breve testo con le risposte motivate.
 
@@ -229,6 +230,56 @@ Parcheggiate: 9, rinunce: 1, massimo occupati: 3 (≤ 3)
 1. Perché in `esci()` basta `signal()` e non serve `signalAll()`?
 2. Perché si usa il valore restituito da `awaitNanos()` invece di chiamare ogni volta `await(300, MILLISECONDS)`?
 3. Come faresti la stessa cosa con `synchronized` e `wait(ms)`? Che cosa diventa più scomodo?
+
+---
+
+## Esercizio 18 – Il laboratorio con `Semaphore`
+
+**Capitolo 4** · Codice · *Concetti: semaforo contatore, `acquire`/`release`, `tryAcquire` con timeout*
+
+Nel modulo 9 ([esercizio 13](../../C.02-comunicazione_e_sincronizzazione_tra_thread/esercizi/02-intermedio.md#esercizio-13--semaforo-fatto-a-mano)) hai costruito a mano un semaforo con `wait()` e `notifyAll()` per simulare un laboratorio con 3 PC e 10 studenti. Ora usa la classe pronta `java.util.concurrent.Semaphore`.
+
+1. Simula il laboratorio con un `Semaphore` da **3 permessi** e **10 studenti** (thread): ogni studente entra, lavora per un tempo casuale tra 200 e 600 ms ed esce. Usa lo schema `acquire()` / `try` / `finally` / `release()`.
+2. Tieni con un `AtomicInteger` il numero di studenti presenti e il **massimo** contemporaneo, che non deve mai superare 3.
+3. Aggiungi la **pazienza**: ogni studente aspetta un PC al massimo **400 ms** con `tryAcquire(400, TimeUnit.MILLISECONDS)`; se non lo ottiene, stampa che rinuncia e termina.
+4. Alla fine stampa quanti studenti hanno lavorato e quanti hanno rinunciato.
+
+```java
+static final Semaphore pc = new Semaphore(3);
+
+static void studente(int id) throws InterruptedException {
+    if (!pc.tryAcquire(400, TimeUnit.MILLISECONDS)) {
+        // rinuncia
+        return;
+    }
+    try {
+        // entra, lavora, esce
+    } finally {
+        pc.release();
+    }
+}
+```
+
+Output possibile:
+
+```
+Studente 1 entra   (dentro: 1)
+Studente 2 entra   (dentro: 2)
+Studente 5 entra   (dentro: 3)
+Studente 2 esce
+Studente 3 entra   (dentro: 3)
+...
+Studente 9 ha aspettato troppo e rinuncia
+...
+Hanno lavorato: 8, hanno rinunciato: 2, massimo contemporaneo: 3 ✔
+```
+
+**Domande**:
+
+1. Confronta il tuo codice con il semaforo fatto a mano del modulo 9: quali righe non servono più?
+2. Perché `release()` va nel `finally`? Che cosa succederebbe al laboratorio se il lavoro di uno studente lanciasse un’eccezione e il `release()` fosse fuori dal `finally`?
+3. Perché nel ramo della rinuncia **non** si deve chiamare `release()`?
+4. Con `new Semaphore(3, true)` (semaforo equo) cambia qualcosa nell’ordine in cui gli studenti in coda entrano?
 
 ---
 

@@ -2,7 +2,7 @@
 
 *`synchronized` è semplice ma rigido: non permette di rinunciare a un lock, di interrompere un’attesa o di avere più code di attesa. Il capitolo presenta i lock espliciti di `java.util.concurrent.locks` e le variabili atomiche basate sul Compare-And-Swap, e aiuta a scegliere lo strumento giusto per ogni situazione.*
 
-> [← I problemi classici della concorrenza](02-problemi_classici.md) · [Indice](README.md)
+> [← I problemi classici della concorrenza](02-problemi_classici.md) · [Indice](README.md) · [I semafori →](04-semafori.md)
 
 ## Obiettivi
 
@@ -299,6 +299,7 @@ Quando molti thread incrementano lo stesso `AtomicLong`, i CAS falliscono spesso
 | Un contatore, un identificativo, un massimo | `AtomicInteger` / `AtomicLong` |
 | Contatore di statistiche aggiornato da moltissimi thread | `LongAdder` |
 | Un flag da cambiare una sola volta | `AtomicBoolean.compareAndSet` |
+| Al massimo N thread insieme; segnalare un evento a un altro thread | `Semaphore` ([capitolo 4](04-semafori.md)) |
 | Uno stato composto che cambia di rado | Oggetto immutabile in un `volatile` o in un `AtomicReference` |
 | Code, mappe e sincronizzatori pronti | `java.util.concurrent` (modulo 11) |
 
@@ -370,12 +371,4 @@ Gli esercizi di questo capitolo sono nella cartella [`esercizi/`](esercizi/READM
 
 ---
 
-## Conclusione del modulo
-
-Ora conosci le garanzie del Java Memory Model, i problemi di vitalità e gli strumenti di sincronizzazione di basso livello di Java. Prima di proseguire prova il [progetto di fine modulo](esercizi/03-avanzato.md#progetto-di-fine-modulo-il-magazzino-automatizzato).
-
-Nel [modulo 11](../C.04-java_util_concurrent/README.md) vedremo la libreria `java.util.concurrent`. Thread pool, collezioni concorrenti e sincronizzatori sono costruiti proprio con questi strumenti, e permettono di scrivere programmi concorrenti senza gestire lock e thread a mano.
-
----
-
-[← I problemi classici della concorrenza](02-problemi_classici.md) · [Indice](README.md) · [Modulo 11 →](../C.04-java_util_concurrent/README.md)
+[← I problemi classici della concorrenza](02-problemi_classici.md) · [Indice](README.md) · [I semafori →](04-semafori.md)

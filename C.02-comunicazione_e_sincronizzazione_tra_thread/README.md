@@ -15,8 +15,8 @@ Lo studio dei thread Java è diviso in quattro moduli:
 | --- | --- |
 | [8 – I thread in Java: le basi](../C.01-java_thread/README.md) | Processi e thread, creazione e gestione dei thread, stati, interruzione, virtual thread |
 | **9 – Comunicazione e sincronizzazione di base nei thread** (questo modulo) | Race condition, `synchronized`, classi thread-safe, `wait()`/`notify()`, produttore-consumatore |
-| [10 – Sincronizzazione avanzata in Java](../C.03-sincronizzazione_avanzata_in_java/README.md) | Java Memory Model e `volatile`, problemi classici (deadlock, starvation…), lock espliciti e variabili atomiche |
-| [11 – La libreria `java.util.concurrent`](../C.04-java_util_concurrent/README.md) | Thread pool ed Executor, collezioni concorrenti, sincronizzatori |
+| [10 – Sincronizzazione avanzata in Java](../C.03-sincronizzazione_avanzata_in_java/README.md) | Java Memory Model e `volatile`, problemi classici (deadlock, starvation…), lock espliciti, variabili atomiche e semafori |
+| [11 – La libreria `java.util.concurrent`](../C.04-java_util_concurrent/README.md) | Thread pool ed Executor, `CompletableFuture` e Fork/Join, collezioni concorrenti, sincronizzatori |
 
 ---
 

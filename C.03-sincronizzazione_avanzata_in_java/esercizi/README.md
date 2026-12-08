@@ -1,12 +1,12 @@
 # Modulo 10 – Esercizi
 
-Gli esercizi sono numerati da 01 a 17 nell’ordine dei capitoli e sono raccolti in tre file, uno per livello di difficoltà. Ogni esercizio contiene il contesto, i requisiti, il codice di partenza o il codice da analizzare, un esempio dell’output atteso e le domande a cui rispondere.
+Gli esercizi sono numerati da 01 a 21 nell’ordine dei capitoli e sono raccolti in tre file, uno per livello di difficoltà. Ogni esercizio contiene il contesto, i requisiti, il codice di partenza o il codice da analizzare, un esempio dell’output atteso e le domande a cui rispondere.
 
 | Livello | File | Esercizi | Impegno |
 | --- | --- | --- | --- |
-| ★ Base | [`01-base.md`](01-base.md) | 01, 02, 06, 07, 12 | 15–45 minuti ciascuno: un concetto alla volta |
-| ★★ Intermedio | [`02-intermedio.md`](02-intermedio.md) | 03, 04, 08, 09, 13, 14, 15 | 30–90 minuti ciascuno: più concetti insieme |
-| ★★★ Avanzato | [`03-avanzato.md`](03-avanzato.md) | 05, 10, 11, 16, 17 e progetto finale | 1–2 ore ciascuno: progettazione, misure e relazione |
+| ★ Base | [`01-base.md`](01-base.md) | 01, 02, 06, 07, 12, 18 | 15–45 minuti ciascuno: un concetto alla volta |
+| ★★ Intermedio | [`02-intermedio.md`](02-intermedio.md) | 03, 04, 08, 09, 13, 14, 15, 19, 20 | 30–90 minuti ciascuno: più concetti insieme |
+| ★★★ Avanzato | [`03-avanzato.md`](03-avanzato.md) | 05, 10, 11, 16, 17, 21 e progetto finale | 1–2 ore ciascuno: progettazione, misure e relazione |
 
 ---
 
@@ -43,6 +43,15 @@ Gli esercizi sono numerati da 01 a 17 nell’ordine dei capitoli e sono raccolti
 | 15 | [Generatore di identificativi e statistiche](02-intermedio.md#esercizio-15--generatore-di-identificativi-e-statistiche) | ★★ | Codice |
 | 16 | [Trasferimenti con `tryLock`](03-avanzato.md#esercizio-16--trasferimenti-con-trylock) | ★★★ | Codice e misure |
 | 17 | [Uno stack lock-free](03-avanzato.md#esercizio-17--uno-stack-lock-free) | ★★★ | Codice |
+
+### Capitolo 4 – I semafori
+
+| N. | Esercizio | Livello | Tipo |
+| --- | --- | --- | --- |
+| 18 | [Il laboratorio con `Semaphore`](01-base.md#esercizio-18--il-laboratorio-con-semaphore) | ★ | Codice |
+| 19 | [Trova l’errore: semafori](02-intermedio.md#esercizio-19--trova-lerrore-semafori) | ★★ | Teoria |
+| 20 | [Ping, pong e tre giocatori](02-intermedio.md#esercizio-20--ping-pong-e-tre-giocatori) | ★★ | Codice |
+| 21 | [Il barbiere addormentato con i semafori](03-avanzato.md#esercizio-21--il-barbiere-addormentato-con-i-semafori) | ★★★ | Codice |
 
 ### Progetto di fine modulo
 

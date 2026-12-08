@@ -12,8 +12,8 @@ Lo studio dei thread Java è diviso in quattro moduli:
 | --- | --- |
 | **8 – I thread in Java: le basi** (questo modulo) | Processi e thread, creazione e gestione dei thread, stati, interruzione, virtual thread |
 | [9 – Comunicazione e sincronizzazione di base nei thread](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md) | Race condition, `synchronized`, classi thread-safe, `wait()`/`notify()`, produttore-consumatore |
-| [10 – Sincronizzazione avanzata in Java](../C.03-sincronizzazione_avanzata_in_java/README.md) | Java Memory Model e `volatile`, problemi classici (deadlock, starvation…), lock espliciti e variabili atomiche |
-| [11 – La libreria `java.util.concurrent`](../C.04-java_util_concurrent/README.md) | Thread pool ed Executor, collezioni concorrenti, sincronizzatori |
+| [10 – Sincronizzazione avanzata in Java](../C.03-sincronizzazione_avanzata_in_java/README.md) | Java Memory Model e `volatile`, problemi classici (deadlock, starvation…), lock espliciti, variabili atomiche e semafori |
+| [11 – La libreria `java.util.concurrent`](../C.04-java_util_concurrent/README.md) | Thread pool ed Executor, `CompletableFuture` e Fork/Join, collezioni concorrenti, sincronizzatori |
 
 
 ---
@@ -83,7 +83,7 @@ Molti concetti del modulo 1 (sistemi embedded con FreeRTOS) ritornano identici i
 | Mutex con timeout | `ReentrantLock.tryLock()` | Modulo 10 |
 | Sezione critica, operazioni atomiche | `AtomicInteger` | Modulo 10 |
 | Coda (`xQueueSend` / `xQueueReceive`) | `BlockingQueue` (`put` / `take`) | Modulo 11 |
-| Semaforo contatore | `Semaphore` | Modulo 11 |
+| Semaforo contatore | `Semaphore` | Modulo 10 |
 | Event group | `CountDownLatch`, `CyclicBarrier` | Modulo 11 |
 
 I problemi sono gli stessi: race condition, deadlock, inversione di priorità e starvation. Cambiano gli strumenti per evitarli.

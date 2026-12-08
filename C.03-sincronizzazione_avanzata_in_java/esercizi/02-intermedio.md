@@ -13,6 +13,8 @@ Esercizi in cui bisogna riconoscere errori sottili e scegliere lo strumento di s
 | 13 | [Trova l’errore: lock e variabili atomiche](#esercizio-13--trova-lerrore-lock-e-variabili-atomiche) | 3 | Teoria |
 | 14 | [Una cache con `ReadWriteLock`](#esercizio-14--una-cache-con-readwritelock) | 3 | Codice |
 | 15 | [Generatore di identificativi e statistiche](#esercizio-15--generatore-di-identificativi-e-statistiche) | 3 | Codice |
+| 19 | [Trova l’errore: semafori](#esercizio-19--trova-lerrore-semafori) | 4 | Teoria |
+| 20 | [Ping, pong e tre giocatori](#esercizio-20--ping-pong-e-tre-giocatori) | 4 | Codice |
 
 
 > 🔒 Le soluzioni (file `.java` e risposte agli esercizi di teoria) si trovano nella cartella `soluzioni/`, che **non viene pubblicata** nel repository perché è elencata nel file `.gitignore`: il docente le mette a disposizione dopo la consegna. Prova sempre a risolvere l’esercizio da solo prima di confrontarti con la soluzione.
@@ -376,6 +378,123 @@ Richieste 400000, tempo medio 252.0 ms, minimo 5 ms, massimo 499 ms
 1. Scrivi il metodo `long prossimoId()` usando **solo** `get()` e `compareAndSet()` (un ciclo CAS).
 2. Perché per gli identificativi non si può usare `LongAdder`?
 3. Il tempo medio è calcolato come `somma.sum() / richieste.sum()`. Se lo calcolassi **mentre** i thread lavorano, sarebbe esatto? Perché?
+
+---
+
+## Esercizio 19 – Trova l’errore: semafori
+
+**Capitolo 4** · Teoria · *Concetti: schema acquire/release, permessi, ordine delle acquire, rientranza*
+
+Ogni frammento contiene un errore nell’uso dei semafori. Per ciascuno spiega che cosa succede durante l’esecuzione e scrivi la versione corretta.
+
+```java
+// A – al massimo 5 download contemporanei
+Semaphore download = new Semaphore(5);
+void scarica(String url) throws Exception {
+    download.acquire();
+    salvaSuDisco(leggi(url));            // può lanciare IOException
+    download.release();
+}
+
+// B – un thread aspetta che la configurazione sia caricata
+Semaphore caricata = new Semaphore(1);
+// thread di caricamento:   carica(); caricata.release();
+// thread di lavoro:        caricata.acquire(); usaConfigurazione();
+
+// C – mutua esclusione con un semaforo binario
+Semaphore mutex = new Semaphore(1);
+void aggiungi(Nodo n) throws InterruptedException {
+    mutex.acquire();
+    try {
+        lista.add(n);
+        if (n.haFigli()) for (Nodo f : n.figli()) aggiungi(f);
+    } finally {
+        mutex.release();
+    }
+}
+
+// D – buffer limitato
+void inserisci(int x) throws InterruptedException {
+    mutex.acquire();
+    postiLiberi.acquire();
+    buffer.add(x);
+    mutex.release();
+    elementi.release();
+}
+
+// E – tentativo con timeout
+if (!permessi.tryAcquire(1, TimeUnit.SECONDS)) {
+    System.out.println("occupato");
+}
+try {
+    usaLaRisorsa();
+} finally {
+    permessi.release();
+}
+```
+
+<details>
+<summary>Suggerimenti</summary>
+
+- A: che cosa succede ai permessi dopo cinque eccezioni?
+- B: il thread di lavoro aspetta davvero il caricamento?
+- C: il semaforo sa chi lo ha preso?
+- D: che cosa succede quando il buffer è pieno?
+- E: quanti permessi ci sono dopo un tentativo fallito?
+
+</details>
+
+---
+
+## Esercizio 20 – Ping, pong e tre giocatori
+
+**Capitolo 4** · Codice · *Concetti: semafori di segnalazione, turni, ordine imposto*
+
+Due thread devono stampare `ping` e `pong` **alternati**, 10 volte ciascuno, cominciando sempre da `ping`, qualunque sia l’ordine in cui vengono avviati.
+
+1. Risolvi il problema con **due semafori**, `turnoPing` e `turnoPong`. Scegli con attenzione i valori iniziali.
+2. Avvia i thread in ordine inverso (prima `pong`, poi `ping`) e aggiungi una pausa casuale di 0–50 ms prima di ogni stampa: l’output deve restare identico.
+3. Estendi a **tre giocatori**, `ping`, `pong` e `pang`, sempre in quest’ordine.
+4. Ora cambia regola: `ping` e `pong` possono essere stampati in qualunque ordine, ma **dopo ogni coppia** deve comparire `---`, stampato da un terzo thread arbitro. Usa i semafori per far aspettare all’arbitro **entrambi** i giocatori e ai giocatori l’arbitro.
+
+```java
+Semaphore turnoPing = new Semaphore(?);
+Semaphore turnoPong = new Semaphore(?);
+
+Thread ping = new Thread(() -> {
+    for (int i = 0; i < 10; i++) {
+        // aspetta il proprio turno, stampa, passa il turno
+    }
+});
+```
+
+Output atteso (punto 1):
+
+```
+ping
+pong
+ping
+pong
+...
+```
+
+Output possibile (punto 4):
+
+```
+pong
+ping
+---
+ping
+pong
+---
+...
+```
+
+**Domande**:
+
+1. Quali valori iniziali hai dato ai semafori? Che cosa succede se li inizializzi entrambi a 1? E entrambi a 0?
+2. Perché con un `ReentrantLock` non si potrebbe risolvere il punto 1 nello stesso modo?
+3. Nel punto 4, come fa l’arbitro ad aspettare **due** segnali? Si potrebbe usare un solo semaforo con `acquire(2)`?
 
 ---
 

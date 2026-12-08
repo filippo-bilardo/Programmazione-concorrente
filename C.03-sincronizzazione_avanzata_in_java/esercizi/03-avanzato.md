@@ -11,6 +11,7 @@ Esercizi che richiedono di progettare la sincronizzazione, fare misure e interpr
 | 11 | [L’incrocio a quattro quadranti](#esercizio-11--lincrocio-a-quattro-quadranti) | 2 | Codice |
 | 16 | [Trasferimenti con `tryLock`](#esercizio-16--trasferimenti-con-trylock) | 3 | Codice e misure |
 | 17 | [Uno stack lock-free](#esercizio-17--uno-stack-lock-free) | 3 | Codice |
+| 21 | [Il barbiere addormentato con i semafori](#esercizio-21--il-barbiere-addormentato-con-i-semafori) | 4 | Codice |
 | – | [Progetto di fine modulo: il magazzino automatizzato](#progetto-di-fine-modulo-il-magazzino-automatizzato) | 1–3 | Progetto |
 
 
@@ -256,6 +257,61 @@ CAS falliti e ripetuti: 109,196
 1. Perché il nodo ha campi `final`? Che cosa potrebbe succedere se `successivo` venisse modificato dopo la creazione?
 2. Descrivi il **problema ABA** per questo stack. Perché in Java, grazie al garbage collector, non si presenta in questo programma, mentre in C sì?
 3. Confronta i tempi con una pila protetta da `synchronized` (`ArrayDeque` + metodi `synchronized`). Quale è più veloce sulla tua macchina?
+
+---
+
+## Esercizio 21 – Il barbiere addormentato con i semafori
+
+**Capitolo 4** · Codice · *Concetti: soluzione di Dijkstra con tre semafori, rinuncia, sezione critica breve*
+
+Nel [capitolo 2](../02-problemi_classici.md#211-il-barbiere-addormentato) hai visto il problema del barbiere addormentato, e l’[esempio 15](../esempi/15-barbiere_addormentato.java) lo risolve con un monitor. La soluzione originale di Dijkstra usa invece **tre semafori** e un contatore:
+
+| Nome | Tipo | Valore iniziale | Significato |
+| --- | --- | --- | --- |
+| `clienti` | `Semaphore` | 0 | Clienti in attesa: il barbiere dorme in `clienti.acquire()` |
+| `barbiere` | `Semaphore` | 0 | Il barbiere è pronto: il cliente aspetta in `barbiere.acquire()` |
+| `mutex` | `Semaphore` | 1 | Protegge il contatore `inAttesa` |
+| `inAttesa` | `int` | 0 | Clienti seduti in sala d’attesa |
+
+```
+barbiere, all'infinito:               cliente:
+  clienti.acquire()   // dorme          mutex.acquire()
+  mutex.acquire()                       if (inAttesa < SEDIE) {
+  inAttesa--                                inAttesa++
+  barbiere.release()  // "tocca a te"       clienti.release()     // sveglia il barbiere
+  mutex.release()                           mutex.release()
+  taglia()                                  barbiere.acquire()    // aspetta il suo turno
+                                            fattiTagliare()
+                                        } else {
+                                            mutex.release()
+                                            vaiVia()
+                                        }
+```
+
+1. Realizza la soluzione con **3 sedie** e **15 clienti** che arrivano a 50–150 ms l’uno dall’altro; un taglio dura 200–400 ms.
+2. Conta (in modo thread-safe) i clienti serviti e quelli che sono andati via, e verifica che la somma sia 15.
+3. Quando tutti i clienti sono stati gestiti, ferma il barbiere in modo pulito con `interrupt()`: il programma deve terminare.
+4. Aggiungi **un secondo barbiere**: quali parti del codice devi cambiare?
+
+Output possibile:
+
+```
+Cliente 1 si siede (in attesa: 1)
+Barbiere: taglio il cliente 1
+Cliente 2 si siede (in attesa: 1)
+Cliente 3 si siede (in attesa: 2)
+Cliente 4 si siede (in attesa: 3)
+Cliente 5 trova la sala piena e se ne va
+...
+Serviti: 11, andati via: 4, totale: 15 ✔
+```
+
+**Domande**:
+
+1. Perché nel cliente `mutex.release()` deve venire **prima** di `barbiere.acquire()`? Che cosa succederebbe invertendo le due righe?
+2. Perché il barbiere fa `clienti.acquire()` **fuori** dal mutex?
+3. Il valore del semaforo `clienti` è sempre uguale a `inAttesa`? Motiva la risposta.
+4. Confronta questa soluzione con quella con il monitor dell’esempio 15: quale trovi più leggibile? Quale è più facile da sbagliare?
 
 ---
 

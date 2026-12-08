@@ -53,6 +53,14 @@ Valgono le istruzioni del [modulo 8](../../C.01-java_thread/README.md#come-compi
 | 24 | [`24-cas_a_mano.java`](24-cas_a_mano.java) | Un ciclo Compare-And-Swap scritto a mano |
 | 25 | [`25-confronto_contatori.java`](25-confronto_contatori.java) | `synchronized`, `ReentrantLock`, `AtomicLong` e `LongAdder` a confronto |
 
+## Capitolo 4 – I semafori
+
+| N. | File | Che cosa mostra |
+| --- | --- | --- |
+| 26 | [`26-semaforo_contatore.java`](26-semaforo_contatore.java) | 8 studenti e 3 PC: al massimo 3 thread insieme |
+| 27 | [`27-semaforo_segnalazione.java`](27-semaforo_segnalazione.java) | Semaforo a 0 per “prima A, poi B”; turni `tic tac toc` |
+| 28 | [`28-produttore_consumatore_semafori.java`](28-produttore_consumatore_semafori.java) | Buffer limitato con tre semafori; deadlock con l’ordine sbagliato |
+
 ---
 
 [⬅ Indice del modulo](../README.md)

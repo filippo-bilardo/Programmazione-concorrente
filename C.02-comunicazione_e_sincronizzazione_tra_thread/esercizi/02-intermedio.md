@@ -266,7 +266,7 @@ Consumati: 30000 numeri, somma 150015000
 
 **Capitolo 2** · Codice · *Concetti: semaforo contatore, monitor*
 
-Un **semaforo contatore** gestisce N permessi: `acquire()` prende un permesso (aspettando se non ce ne sono), `release()` lo restituisce. È lo stesso strumento dei semafori di FreeRTOS e di `java.util.concurrent.Semaphore` (modulo 11).
+Un **semaforo contatore** gestisce N permessi: `acquire()` prende un permesso (aspettando se non ce ne sono), `release()` lo restituisce. È lo stesso strumento dei semafori di FreeRTOS e di `java.util.concurrent.Semaphore`, che userai nel [modulo 10](../../C.03-sincronizzazione_avanzata_in_java/04-semafori.md).
 
 1. Realizza la classe:
 

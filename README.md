@@ -143,14 +143,24 @@ Undici moduli, ognuno pensato come un’esercitazione di laboratorio: un capitol
 1. [Visibilità e Java Memory Model](C.03-sincronizzazione_avanzata_in_java/01-java_memory_model.md)
 2. [I problemi classici della concorrenza](C.03-sincronizzazione_avanzata_in_java/02-problemi_classici.md)
 3. [Lock espliciti e variabili atomiche](C.03-sincronizzazione_avanzata_in_java/03-lock_e_variabili_atomiche.md)
+4. [I semafori](C.03-sincronizzazione_avanzata_in_java/04-semafori.md)
 
-💻 **Esempi:** [25 programmi Java](C.03-sincronizzazione_avanzata_in_java/esempi/README.md) · 🛠 **Esercizi:** [17 esercizi su tre livelli](C.03-sincronizzazione_avanzata_in_java/esercizi/README.md) · 🏭 **Progetto:** [il magazzino automatizzato](C.03-sincronizzazione_avanzata_in_java/esercizi/03-avanzato.md#progetto-di-fine-modulo-il-magazzino-automatizzato)
+💻 **Esempi:** [28 programmi Java](C.03-sincronizzazione_avanzata_in_java/esempi/README.md) · 🛠 **Esercizi:** [21 esercizi su tre livelli](C.03-sincronizzazione_avanzata_in_java/esercizi/README.md) · 🏭 **Progetto:** [il magazzino automatizzato](C.03-sincronizzazione_avanzata_in_java/esercizi/03-avanzato.md#progetto-di-fine-modulo-il-magazzino-automatizzato)
 
 ---
 
 ### C.04 – La libreria `java.util.concurrent`
 
-📂 **Cartella del modulo:** [C.04-java_util_concurrent](C.04-java_util_concurrent/README.md) – 🚧 in preparazione (indice pronto): thread pool ed Executor, collezioni concorrenti, sincronizzatori.
+📂 **Cartella del modulo:** [C.04-java_util_concurrent](C.04-java_util_concurrent/README.md)
+
+📘 **Guida del modulo** ([indice](C.04-java_util_concurrent/README.md))
+
+1. [Thread pool ed Executor](C.04-java_util_concurrent/01-executor_framework.md)
+2. [Programmazione asincrona e parallela](C.04-java_util_concurrent/02-completable_future_e_fork_join.md)
+3. [Collezioni concorrenti](C.04-java_util_concurrent/03-collezioni_concorrenti.md)
+4. [Sincronizzatori](C.04-java_util_concurrent/04-sincronizzatori.md)
+
+💻 **Esempi:** [19 programmi Java](C.04-java_util_concurrent/esempi/README.md) · 🛠 **Esercizi:** [11 esercizi su tre livelli](C.04-java_util_concurrent/esercizi/README.md) · 📚 **Progetto:** [il motore di ricerca della biblioteca](C.04-java_util_concurrent/esercizi/03-avanzato.md#progetto-di-fine-modulo-il-motore-di-ricerca-della-biblioteca)
 
 ---
 
