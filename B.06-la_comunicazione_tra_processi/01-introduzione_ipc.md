@@ -44,7 +44,7 @@ I segnali del modulo 6 sono un primo canale, ma trasportano solo un **numero** (
 ```
 
 
-Con i **thread** (moduli 8–11) il problema non c’è: i thread dello stesso processo condividono la memoria. Ma, come vedremo, condividere la memoria porta altri problemi, e infatti anche tra processi la memoria condivisa (capitolo 4) richiede la sincronizzazione.
+Con i **thread** (moduli 8–12) il problema non c’è: i thread dello stesso processo condividono la memoria. Ma, come vedremo, condividere la memoria porta altri problemi, e infatti anche tra processi la memoria condivisa (capitolo 4) richiede la sincronizzazione.
 
 ## 1.2 Panoramica dei meccanismi IPC
 

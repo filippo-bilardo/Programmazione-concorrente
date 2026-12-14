@@ -1,11 +1,15 @@
-prompt.md
-
 # File prodotto della compilazione di file sorgenti in c e c++
 *.o
 *.a
 *.so
 *.out
 
+# ignora i file di java compilati
+*.class
+
+
+# Cartella contenente file temporanei
 tmp/
+
 # Soluzioni degli esercizi: riservate al docente, non pubblicate
 /*/esercizi/soluzioni/

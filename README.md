@@ -115,52 +115,63 @@ Undici moduli, ognuno pensato come un’esercitazione di laboratorio: un capitol
 
 1. [Dai processi ai thread](C.01-java_thread/01-dai_processi_ai_thread.md)
 2. [Creare i thread](C.01-java_thread/02-creare_i_thread.md)
-3. [Il ciclo di vita di un thread](C.01-java_thread/03-ciclo_di_vita_di_un_thread.md)
 
-💻 **Esempi:** [13 programmi Java](C.01-java_thread/esempi/README.md) · 🛠 **Esercizi:** [16 esercizi su tre livelli](C.01-java_thread/esercizi/README.md)
-
----
-
-### C.02 – Comunicazione e sincronizzazione di base nei thread
-
-📂 **Cartella del modulo:** [C.02-comunicazione_e_sincronizzazione_tra_thread](C.02-comunicazione_e_sincronizzazione_tra_thread/README.md)
-
-📘 **Guida del modulo** ([indice](C.02-comunicazione_e_sincronizzazione_tra_thread/README.md))
-
-1. [Race condition e `synchronized`](C.02-comunicazione_e_sincronizzazione_tra_thread/01-race_condition_e_synchronized.md)
-2. [Comunicazione tra thread: `wait()` e `notify()`](C.02-comunicazione_e_sincronizzazione_tra_thread/02-comunicazione_tra_thread.md)
-
-💻 **Esempi:** [14 programmi Java](C.02-comunicazione_e_sincronizzazione_tra_thread/esempi/README.md) · 🛠 **Esercizi:** [16 esercizi su tre livelli](C.02-comunicazione_e_sincronizzazione_tra_thread/esercizi/README.md) · 🍕 **Progetto:** [la pizzeria](C.02-comunicazione_e_sincronizzazione_tra_thread/esercizi/03-avanzato.md#progetto-di-fine-modulo-la-pizzeria)
+💻 **Esempi:** [8 programmi Java](C.01-java_thread/esempi/README.md) · 🛠 **Esercizi:** [8 esercizi su tre livelli](C.01-java_thread/esercizi/README.md)
 
 ---
 
-### C.03 – Sincronizzazione avanzata in Java
+### C.02 – Il ciclo di vita dei thread
 
-📂 **Cartella del modulo:** [C.03-sincronizzazione_avanzata_in_java](C.03-sincronizzazione_avanzata_in_java/README.md)
+📂 **Cartella del modulo:** [C.02-ciclo_di_vita_dei_thread](C.02-ciclo_di_vita_dei_thread/README.md)
 
-📘 **Guida del modulo** ([indice](C.03-sincronizzazione_avanzata_in_java/README.md))
+📘 **Guida del modulo** ([indice](C.02-ciclo_di_vita_dei_thread/README.md))
 
-1. [Visibilità e Java Memory Model](C.03-sincronizzazione_avanzata_in_java/01-java_memory_model.md)
-2. [I problemi classici della concorrenza](C.03-sincronizzazione_avanzata_in_java/02-problemi_classici.md)
-3. [Lock espliciti e variabili atomiche](C.03-sincronizzazione_avanzata_in_java/03-lock_e_variabili_atomiche.md)
-4. [I semafori](C.03-sincronizzazione_avanzata_in_java/04-semafori.md)
+1. [Il ciclo di vita di un thread](C.02-ciclo_di_vita_dei_thread/01-ciclo_di_vita_di_un_thread.md)
 
-💻 **Esempi:** [28 programmi Java](C.03-sincronizzazione_avanzata_in_java/esempi/README.md) · 🛠 **Esercizi:** [21 esercizi su tre livelli](C.03-sincronizzazione_avanzata_in_java/esercizi/README.md) · 🏭 **Progetto:** [il magazzino automatizzato](C.03-sincronizzazione_avanzata_in_java/esercizi/03-avanzato.md#progetto-di-fine-modulo-il-magazzino-automatizzato)
+💻 **Esempi:** [7 programmi Java](C.02-ciclo_di_vita_dei_thread/esempi/README.md) · 🛠 **Esercizi:** [8 esercizi su tre livelli](C.02-ciclo_di_vita_dei_thread/esercizi/README.md)
 
 ---
 
-### C.04 – La libreria `java.util.concurrent`
+### C.03 – Comunicazione e sincronizzazione di base nei thread
 
-📂 **Cartella del modulo:** [C.04-java_util_concurrent](C.04-java_util_concurrent/README.md)
+📂 **Cartella del modulo:** [C.03-comunicazione_e_sincronizzazione_tra_thread](C.03-comunicazione_e_sincronizzazione_tra_thread/README.md)
 
-📘 **Guida del modulo** ([indice](C.04-java_util_concurrent/README.md))
+📘 **Guida del modulo** ([indice](C.03-comunicazione_e_sincronizzazione_tra_thread/README.md))
 
-1. [Thread pool ed Executor](C.04-java_util_concurrent/01-executor_framework.md)
-2. [Programmazione asincrona e parallela](C.04-java_util_concurrent/02-completable_future_e_fork_join.md)
-3. [Collezioni concorrenti](C.04-java_util_concurrent/03-collezioni_concorrenti.md)
-4. [Sincronizzatori](C.04-java_util_concurrent/04-sincronizzatori.md)
+1. [Race condition e `synchronized`](C.03-comunicazione_e_sincronizzazione_tra_thread/01-race_condition_e_synchronized.md)
+2. [Comunicazione tra thread: `wait()` e `notify()`](C.03-comunicazione_e_sincronizzazione_tra_thread/02-comunicazione_tra_thread.md)
 
-💻 **Esempi:** [19 programmi Java](C.04-java_util_concurrent/esempi/README.md) · 🛠 **Esercizi:** [11 esercizi su tre livelli](C.04-java_util_concurrent/esercizi/README.md) · 📚 **Progetto:** [il motore di ricerca della biblioteca](C.04-java_util_concurrent/esercizi/03-avanzato.md#progetto-di-fine-modulo-il-motore-di-ricerca-della-biblioteca)
+💻 **Esempi:** [14 programmi Java](C.03-comunicazione_e_sincronizzazione_tra_thread/esempi/README.md) · 🛠 **Esercizi:** [16 esercizi su tre livelli](C.03-comunicazione_e_sincronizzazione_tra_thread/esercizi/README.md) · 🍕 **Progetto:** [la pizzeria](C.03-comunicazione_e_sincronizzazione_tra_thread/esercizi/03-avanzato.md#progetto-di-fine-modulo-la-pizzeria)
+
+---
+
+### C.04 – Sincronizzazione avanzata in Java
+
+📂 **Cartella del modulo:** [C.04-sincronizzazione_avanzata_in_java](C.04-sincronizzazione_avanzata_in_java/README.md)
+
+📘 **Guida del modulo** ([indice](C.04-sincronizzazione_avanzata_in_java/README.md))
+
+1. [Visibilità e Java Memory Model](C.04-sincronizzazione_avanzata_in_java/01-java_memory_model.md)
+2. [I problemi classici della concorrenza](C.04-sincronizzazione_avanzata_in_java/02-problemi_classici.md)
+3. [Lock espliciti e variabili atomiche](C.04-sincronizzazione_avanzata_in_java/03-lock_e_variabili_atomiche.md)
+4. [I semafori](C.04-sincronizzazione_avanzata_in_java/04-semafori.md)
+
+💻 **Esempi:** [28 programmi Java](C.04-sincronizzazione_avanzata_in_java/esempi/README.md) · 🛠 **Esercizi:** [21 esercizi su tre livelli](C.04-sincronizzazione_avanzata_in_java/esercizi/README.md) · 🏭 **Progetto:** [il magazzino automatizzato](C.04-sincronizzazione_avanzata_in_java/esercizi/03-avanzato.md#progetto-di-fine-modulo-il-magazzino-automatizzato)
+
+---
+
+### C.05 – La libreria `java.util.concurrent`
+
+📂 **Cartella del modulo:** [C.05-java_util_concurrent](C.05-java_util_concurrent/README.md)
+
+📘 **Guida del modulo** ([indice](C.05-java_util_concurrent/README.md))
+
+1. [Thread pool ed Executor](C.05-java_util_concurrent/01-executor_framework.md)
+2. [Programmazione asincrona e parallela](C.05-java_util_concurrent/02-completable_future_e_fork_join.md)
+3. [Collezioni concorrenti](C.05-java_util_concurrent/03-collezioni_concorrenti.md)
+4. [Sincronizzatori](C.05-java_util_concurrent/04-sincronizzatori.md)
+
+💻 **Esempi:** [19 programmi Java](C.05-java_util_concurrent/esempi/README.md) · 🛠 **Esercizi:** [11 esercizi su tre livelli](C.05-java_util_concurrent/esercizi/README.md) · 📚 **Progetto:** [il motore di ricerca della biblioteca](C.05-java_util_concurrent/esercizi/03-avanzato.md#progetto-di-fine-modulo-il-motore-di-ricerca-della-biblioteca)
 
 ---
 

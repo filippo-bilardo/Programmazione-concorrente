@@ -2,12 +2,13 @@
 
 *In Java il codice di un thread si può scrivere in quattro modi: estendendo `Thread`, implementando `Runnable`, con una classe anonima o con una lambda. Il capitolo li presenta uno alla volta, con esempi, vantaggi e svantaggi, e chiarisce la differenza fondamentale tra `start()` e `run()`.*
 
-> [← Dai processi ai thread](01-dai_processi_ai_thread.md) · [Indice](README.md) · [Il ciclo di vita di un thread →](03-ciclo_di_vita_di_un_thread.md)
+> [← Dai processi ai thread](01-dai_processi_ai_thread.md) · [Indice](README.md) · [Modulo 9 – Il ciclo di vita dei thread →](../C.02-ciclo_di_vita_dei_thread/README.md)
 
 ## Obiettivi
 
 - Creare thread estendendo `Thread`, implementando `Runnable`, con una classe anonima e con le lambda.
 - Confrontare i quattro modi e scegliere quello adatto.
+- Spiegare perché l’output di più thread cambia da un’esecuzione all’altra.
 - Spiegare la differenza tra `start()` e `run()`.
 
 ---
@@ -90,14 +91,74 @@ A conta 4
 A conta 5
 ```
 
-Con cicli così brevi capita spesso che un thread finisca prima che l’altro cominci, e a volte parte per primo `B` anche se è stato avviato dopo `A`. Con più giri, o con una pausa dentro il ciclo, le righe dei due thread si mescolano (guarda l’output dell’esempio 04).
-
 Dopo `start()` ci sono **tre** thread che avanzano insieme: `main`, `A` e `B`. L’ordine delle righe stampate cambia da un’esecuzione all’altra: lo decide lo scheduler.
 
-> 💻 **Esempio 04** – [`04-estendere_thread.java`](esempi/04-estendere_thread.java)
+### Output a blocchi o alternato?
+
+Gli esempi 04 e 05 sono lo stesso programma con una sola differenza: nel secondo, dopo ogni stampa, ciascun thread esegue un ciclo vuoto di circa un miliardo di giri.
+
+```java
+// esempio 04                                   // esempio 05
+for (int i = 1; i <= max; i++) {                for (int i = 1; i <= max; i++) {
+    System.out.println(nome + ": " + i);            System.out.println(nome + ": " + i);
+}                                                   for (int j = 1; j <= 999888999; j++) {;}
+                                                }
+```
+
+> 💻 **Esempio 04** – [`04-esempio_base_a.java`](esempi/04-esempio_base_a.java): due thread contano da 1 a 5 senza pause.
+>
+> 💻 **Esempio 05** – [`05-esempio_base_b.java`](esempi/05-esempio_base_b.java): gli stessi due thread, con un ciclo vuoto dopo ogni stampa.
+
+<table>
+<tr><th>Output possibile dell’esempio 04</th><th>Output possibile dell’esempio 05</th></tr>
+<tr><td>
+
+```
+A: 1
+A: 2
+A: 3
+A: 4
+A: 5
+B: 1
+B: 2
+B: 3
+B: 4
+B: 5
+```
+
+</td><td>
+
+```
+B: 1
+A: 1
+A: 2
+B: 2
+A: 3
+B: 3
+A: 4
+B: 4
+A: 5
+B: 5
+```
+
+</td></tr>
+<tr><td>Le righe escono <b>a blocchi</b>: prima tutte quelle di un thread, poi tutte quelle dell’altro. A volte parte per primo <code>B</code>, a volte un blocco si spezza in un punto qualsiasi. Il programma termina subito.</td>
+<td>Le righe si <b>alternano</b>: un numero di <code>A</code>, uno di <code>B</code>, e così via; dentro ogni coppia l’ordine cambia da un’esecuzione all’altra. Il programma impiega qualche secondo.</td></tr>
+</table>
+
+**Perché l’output è diverso?** Il codice dei due thread è identico; cambia **quanto dura** il lavoro di ciascuno rispetto ai tempi dello scheduler.
+
+- **Esempio 04: il lavoro è troppo breve per sovrapporsi.** Cinque `println` richiedono pochi microsecondi, mentre `start()` deve chiedere al sistema operativo di creare un nuovo thread e attendere che lo scheduler lo metta in esecuzione: un’operazione molto più lenta. Così, quando `B` comincia a lavorare, spesso `A` ha già finito (o viceversa, se lo scheduler fa partire prima `B`). I thread sono davvero concorrenti, ma le loro vite **non si sovrappongono** quasi mai.
+- **Esempio 05: il lavoro dura abbastanza da sovrapporsi.** Il ciclo vuoto tiene ogni thread occupato per qualche decimo di secondo dopo ogni stampa, un tempo enorme rispetto all’avvio di un thread. Ora `A` e `B` sono in esecuzione **nello stesso momento**: su un computer con più core girano davvero in parallelo, uno per core; con un solo core lo scheduler li alterna, dando a ciascuno un quanto di tempo di pochi millisecondi. In entrambi i casi procedono più o meno alla stessa velocità, quindi le stampe si intrecciano: `A: 1`, `B: 1`, `A: 2`, `B: 2`…
+
+La lezione: **l’ordine delle istruzioni di thread diversi non è garantito**. Dipende dalla durata del lavoro, dal numero di core, dal carico del computer e dalle decisioni dello scheduler. Un programma concorrente corretto non deve mai contare su un ordine particolare: se l’ordine conta va imposto esplicitamente, con gli strumenti dei moduli 9 e 10 (per esempio `join()`).
+
+Il ciclo vuoto dell’esempio 05 serve solo a “perdere tempo” e lo fa nel modo peggiore: consuma il 100% di un core senza fare nulla di utile (**attesa attiva**), e la sua durata cambia da un computer all’altro. Inoltre il compilatore JIT della JVM potrebbe accorgersi che il ciclo non fa niente ed eliminarlo. Per mettere in pausa un thread si usa `Thread.sleep()`, che non consuma CPU: è quello che fa l’esempio 06, dove le righe si alternano anche con pause di soli 100 ms.
+
+> 💻 **Esempio 06** – [`06-estendere_thread.java`](esempi/06-estendere_thread.java): la versione completa dell’altro esempio, con il `main` che aspetta `A` e `B` e una pausa di 100 ms (`Thread.sleep()`) dopo ogni stampa.
 
 <details>
-<summary>Output possibile dell’esempio 04</summary>
+<summary>Output possibile dell’esempio 06</summary>
 
 ```
 main: ho avviato A e B e continuo per conto mio
@@ -189,7 +250,7 @@ Dentro un `Runnable` non si può chiamare `getName()` direttamente: per sapere q
 È il modo **consigliato**:
 
 - la classe resta libera di estendere un’altra classe (Java non ha l’ereditarietà multipla): lo vedi in pratica nell’[esercizio 08](esercizi/01-base.md#esercizio-08--un-sensore-è-già-un-dispositivo);
-- lo stesso compito può essere eseguito da più thread, oppure passato a un *thread pool* ([modulo 11](../C.04-java_util_concurrent/README.md)) senza modifiche;
+- lo stesso compito può essere eseguito da più thread, oppure passato a un *thread pool* ([modulo 12](../C.05-java_util_concurrent/README.md)) senza modifiche;
 - separa *che cosa* fare da *come* eseguirlo.
 
 ### Vantaggi
@@ -336,10 +397,10 @@ sono il thread 0
 
 I tre thread partono in ordine 0, 1, 2, ma l’ordine delle stampe non è garantito.
 
-> 💻 **Esempio 05** – [`05-implementare_runnable.java`](esempi/05-implementare_runnable.java): classe `Runnable`, lambda, method reference e lo stesso `Runnable` eseguito da due thread.
+> 💻 **Esempio 07** – [`07-implementare_runnable.java`](esempi/07-implementare_runnable.java): classe `Runnable`, lambda, method reference e lo stesso `Runnable` eseguito da due thread.
 
 <details>
-<summary>Output possibile dell’esempio 05</summary>
+<summary>Output possibile dell’esempio 07</summary>
 
 ```
 Ciao dal metodo saluta() [t3]
@@ -393,10 +454,10 @@ t.start();    // GIUSTO: nuovo thread
 
 Inoltre un thread si può avviare **una sola volta**: un secondo `start()` lancia `IllegalThreadStateException`. Per ripetere un lavoro si crea un nuovo `Thread`.
 
-> 💻 **Esempio 06** – [`06-start_vs_run.java`](esempi/06-start_vs_run.java): con `run()` due lavori da 500 ms durano 1 s ed eseguono nel thread `main`; con `start()` durano 0,5 s.
+> 💻 **Esempio 08** – [`08-start_vs_run.java`](esempi/08-start_vs_run.java): con `run()` due lavori da 500 ms durano 1 s ed eseguono nel thread `main`; con `start()` durano 0,5 s.
 
 <details>
-<summary>Output possibile dell’esempio 06</summary>
+<summary>Output possibile dell’esempio 08</summary>
 
 ```
 1) Chiamo run() due volte:
@@ -459,10 +520,10 @@ Gli esercizi di questo capitolo sono nella cartella [`esercizi/`](esercizi/READM
 
 ---
 
-## Conclusione
+## Conclusione del modulo
 
-Ora sai creare e avviare un thread in quattro modi diversi. Nel [capitolo 3](03-ciclo_di_vita_di_un_thread.md) seguiremo un thread lungo tutto il suo ciclo di vita, dalla creazione alla terminazione: vedremo i suoi stati e come aspettarlo, sospenderlo e fermarlo.
+Ora sai che cos’è un thread e sai crearlo e avviarlo in quattro modi diversi; hai visto anche che l’ordine in cui lavorano più thread non è prevedibile. Nel [modulo 9](../C.02-ciclo_di_vita_dei_thread/README.md) seguiremo un thread lungo tutto il suo ciclo di vita, dalla creazione alla terminazione: vedremo i suoi stati e come aspettarlo, sospenderlo e fermarlo.
 
 ---
 
-[← Dai processi ai thread](01-dai_processi_ai_thread.md) · [Indice](README.md) · [Il ciclo di vita di un thread →](03-ciclo_di_vita_di_un_thread.md)
+[← Dai processi ai thread](01-dai_processi_ai_thread.md) · [Indice](README.md) · [Modulo 9 – Il ciclo di vita dei thread →](../C.02-ciclo_di_vita_dei_thread/README.md)

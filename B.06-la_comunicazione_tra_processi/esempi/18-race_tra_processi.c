@@ -4,7 +4,7 @@
  * N processi figli incrementano 1.000.000 di volte lo stesso contatore in
  * memoria condivisa. Il risultato atteso è N × 1.000.000, ma "contatore++"
  * è lettura + somma + scrittura: se due processi leggono lo stesso valore,
- * un incremento va perso. È la stessa race condition dei thread (modulo 9),
+ * un incremento va perso. È la stessa race condition dei thread (modulo 10),
  * ma tra processi.
  *
  * Il contatore è "volatile" solo per impedire al compilatore di tenerlo in

@@ -88,7 +88,7 @@ Il comportamento di `read()` e `write()` su una pipe è la base di tutta la sinc
 | Pipe vuota, **nessuno** scrittore aperto | Restituisce **0**: fine dei dati (EOF) | – |
 | **Nessun** lettore aperto | – | Il processo riceve **`SIGPIPE`** (o errore `EPIPE`) |
 
-È la stessa logica del produttore-consumatore che vedrete con i thread (modulo 9). Qui il buffer e le attese li gestisce il kernel.
+È la stessa logica del produttore-consumatore che vedrete con i thread (modulo 10). Qui il buffer e le attese li gestisce il kernel.
 
 ## 2.3 Chiudere le estremità inutilizzate
 

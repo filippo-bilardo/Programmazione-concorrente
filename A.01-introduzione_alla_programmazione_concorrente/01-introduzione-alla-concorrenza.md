@@ -198,7 +198,7 @@ Altre due distinzioni servono per descrivere uno scambio:
 
 Lo schema più frequente è quello **produttore–consumatore**: un’attività produce dati (il cameriere scrive le comande), un’altra li consuma (il cuoco le prepara). Tra i due c’è un **buffer** di capienza limitata, come il gancio delle comande sopra il bancone: se il cuoco è più lento le comande si accumulano, se è più veloce aspetta la prossima. Il buffer permette ai due di lavorare a velocità diverse senza perdere nulla.
 
-Le stesse idee valgono nei tre mondi del [paragrafo 1.4](#14-dove-si-incontra-la-concorrenza-tre-mondi): cambiano solo gli strumenti. Il [capitolo 5](../A.02-polling_e_super_loop/02-comunicazione-tra-task.md) le approfondisce per i task dei sistemi embedded, il [capitolo 9](../A.06-comunicazione_tra_task/01-comunicazione-sincronizzazione.md) le realizza con le code e i semafori di FreeRTOS. Nelle parti B e C ritroverai gli stessi modelli con la [comunicazione tra processi](../B.06-la_comunicazione_tra_processi/README.md) e la [comunicazione tra thread](../C.02-comunicazione_e_sincronizzazione_tra_thread/README.md).
+Le stesse idee valgono nei tre mondi del [paragrafo 1.4](#14-dove-si-incontra-la-concorrenza-tre-mondi): cambiano solo gli strumenti. Il [capitolo 5](../A.02-polling_e_super_loop/02-comunicazione-tra-task.md) le approfondisce per i task dei sistemi embedded, il [capitolo 9](../A.06-comunicazione_tra_task/01-comunicazione-sincronizzazione.md) le realizza con le code e i semafori di FreeRTOS. Nelle parti B e C ritroverai gli stessi modelli con la [comunicazione tra processi](../B.06-la_comunicazione_tra_processi/README.md) e la [comunicazione tra thread](../C.03-comunicazione_e_sincronizzazione_tra_thread/README.md).
 
 ## 1.8 Lessico essenziale
 

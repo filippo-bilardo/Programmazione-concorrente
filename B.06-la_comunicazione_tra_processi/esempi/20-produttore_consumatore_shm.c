@@ -2,7 +2,7 @@
  * Esempio 20 – Produttore-consumatore tra processi (capitolo 4)
  *
  * Un processo produttore e due consumatori condividono un buffer circolare
- * di 5 posizioni in memoria condivisa. Come nel modulo 9, servono:
+ * di 5 posizioni in memoria condivisa. Come nel modulo 10, servono:
  *     vuoti   semaforo che conta le posizioni libere   (valore iniziale 5)
  *     pieni   semaforo che conta le posizioni occupate (valore iniziale 0)
  *     mutex   semaforo binario che protegge gli indici (valore iniziale 1)

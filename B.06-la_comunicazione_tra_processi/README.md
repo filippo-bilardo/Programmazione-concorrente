@@ -67,7 +67,7 @@ B.06-la_comunicazione_tra_processi/
 1. Con il capitolo 1 esegui l’esempio 01 e osserva i file descriptor di un processo con `ls -l /proc/<PID>/fd`. Risolvi l’esercizio 01.
 2. Con il capitolo 2 parti dalla pipe più semplice (esempio 03), poi prova l’esempio 05: dimenticare una `close()` fa restare il lettore in attesa per sempre. Ricostruisci `ls | wc -l` con l’esempio 08 e risolvi gli esercizi 02, 03 e 06.
 3. Con il capitolo 3 apri **due terminali**: in uno esegui il lettore della FIFO, nell’altro lo scrittore. Poi prova server e client (esempi 13 e 14) e risolvi l’esercizio 07.
-4. Con il capitolo 4 esegui l’esempio 18 (contatore condiviso che perde incrementi, come i thread del modulo 9) e poi la versione corretta con un semaforo (esempio 19). Risolvi l’esercizio 09.
+4. Con il capitolo 4 esegui l’esempio 18 (contatore condiviso che perde incrementi, come i thread del modulo 10) e poi la versione corretta con un semaforo (esempio 19). Risolvi l’esercizio 09.
 5. Con il capitolo 5 confronta le code di messaggi con le pipe, prova il server a socket con più client e misura le prestazioni dei meccanismi (esempio 26). Risolvi gli esercizi 11 e 12.
 6. Concludi con il progetto della mini shell e prosegui con il [modulo 8](../C.01-java_thread/README.md), dove i **thread** condividono la memoria senza bisogno di IPC.
 
@@ -120,7 +120,7 @@ Strumenti utili per osservare l’IPC:
 
 Gli stessi meccanismi si usano da Python con i moduli `os`, `socket`, `mmap` e `multiprocessing`: le versioni `.py` degli esempi li mostrano tutti. Nei moduli successivi ritornano anche tra i thread Java, dove la memoria è già condivisa:
 
-| C (questo modulo) | Python | Thread Java (moduli 8–11) |
+| C (questo modulo) | Python | Thread Java (moduli 8–12) |
 | --- | --- | --- |
 | `pipe()`, `read()`, `write()` | `os.pipe()`, `multiprocessing.Pipe()` | Un oggetto condiviso con `wait()`/`notify()` |
 | `mkfifo()` | `os.mkfifo()` | – |

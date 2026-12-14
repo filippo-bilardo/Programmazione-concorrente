@@ -26,7 +26,7 @@ Pipe e FIFO **copiano** i dati: dal mittente al kernel e dal kernel al destinata
                         └─────────────────┘
 ```
 
-È il meccanismo **più veloce** (lo misureremo nel capitolo 5), ma ha un prezzo: il kernel **non sincronizza** niente. Non c’è un `read()` che aspetta i dati, né un EOF. Se due processi scrivono nello stesso momento, si ha una race condition, esattamente come con i thread del modulo 9. Per questo la memoria condivisa si usa quasi sempre insieme ai **semafori**.
+È il meccanismo **più veloce** (lo misureremo nel capitolo 5), ma ha un prezzo: il kernel **non sincronizza** niente. Non c’è un `read()` che aspetta i dati, né un EOF. Se due processi scrivono nello stesso momento, si ha una race condition, esattamente come con i thread del modulo 10. Per questo la memoria condivisa si usa quasi sempre insieme ai **semafori**.
 
 ## 4.2 `mmap()` anonima tra padre e figlio
 
@@ -97,7 +97,7 @@ for (long k = 0; k < 1000000; k++)
 
 > 💻 **Esempio 18** – [`18-race_tra_processi.c`](esempi/18-race_tra_processi.c) ([versione Python](esempi/18-race_tra_processi.py)): con 4 processi da un milione di incrementi ciascuno si ottiene spesso circa la metà del risultato atteso.
 
-È la stessa race condition dei thread (modulo 9). Anche la soluzione è la stessa: rendere la sezione critica **mutuamente esclusiva**. Tra processi non si può usare `synchronized` di Java, ma il kernel offre i **semafori**.
+È la stessa race condition dei thread (modulo 10). Anche la soluzione è la stessa: rendere la sezione critica **mutuamente esclusiva**. Tra processi non si può usare `synchronized` di Java, ma il kernel offre i **semafori**.
 
 > Il contatore dell’esempio è dichiarato `volatile` solo per impedire al compilatore di tenerlo in un registro e scriverlo in memoria una volta sola alla fine. `volatile` **non** rende atomico l’incremento.
 
@@ -163,7 +163,7 @@ Il secondo argomento di `sem_init()` è fondamentale: con 0 il semaforo funziona
 
 ## 4.6 Produttore-consumatore tra processi
 
-Il problema del **produttore-consumatore** (o del buffer limitato) l’abbiamo già risolto con i thread e `wait()`/`notify()` nel modulo 9. Tra processi la soluzione classica usa un buffer circolare in memoria condivisa e **tre semafori**:
+Il problema del **produttore-consumatore** (o del buffer limitato) l’abbiamo già risolto con i thread e `wait()`/`notify()` nel modulo 10. Tra processi la soluzione classica usa un buffer circolare in memoria condivisa e **tre semafori**:
 
 | Semaforo | Valore iniziale | Significato |
 | --- | --- | --- |

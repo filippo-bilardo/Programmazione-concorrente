@@ -2,7 +2,7 @@
 
 > [Elenco degli esercizi](README.md) · [Intermedio ★★ →](02-intermedio.md)
 
-Esercizi per prendere confidenza con i thread: crearli, avviarli, attenderli e osservare che l’ordine di esecuzione non è prevedibile. Ognuno richiede da 15 a 40 minuti.
+Esercizi per prendere confidenza con i thread: riconoscere quando usarli, crearli, avviarli e osservare che l’ordine di esecuzione non è prevedibile. Ognuno richiede da 15 a 40 minuti.
 
 | N. | Esercizio | Capitolo | Tipo |
 | --- | --- | --- | --- |
@@ -11,8 +11,6 @@ Esercizi per prendere confidenza con i thread: crearli, avviarli, attenderli e o
 | 03 | [Elenco dei thread](#esercizio-03--elenco-dei-thread) | 1 | Codice |
 | 07 | [Saluti](#esercizio-07--saluti) | 2 | Codice |
 | 08 | [Un sensore è già un dispositivo](#esercizio-08--un-sensore-è-già-un-dispositivo) | 2 | Codice |
-| 09 | [Conto alla rovescia](#esercizio-09--conto-alla-rovescia) | 3 | Codice |
-| 10 | [Trova l’errore](#esercizio-10--trova-lerrore) | 3 | Teoria |
 
 **Come consegnare**: per gli esercizi di codice un file `NN-nome_esercizio.java` che si esegue con `java NN-nome_esercizio.java` (vedi [come eseguire gli esempi](../README.md#come-compilare-ed-eseguire-gli-esempi)); per quelli di teoria un breve testo con le risposte motivate.
 
@@ -269,92 +267,6 @@ Output possibile (l’ordine delle misure cambia a ogni esecuzione):
 2. Un compagno propone di risolvere facendo estendere `Thread` alla classe `Dispositivo`. Perché è una cattiva idea? (Pensa alla `Lampada` e alle altre classi che derivano da `Dispositivo`.)
 3. Nel log compaiono due nomi: quello del dispositivo (`getNome()`) e quello del thread (`Thread.currentThread().getName()`). Perché sono due cose diverse? Perché dentro `Sensore` non puoi scrivere semplicemente `getName()`?
 4. Che cosa succede se avvii **due** thread con lo **stesso** oggetto `cucina`? Con `extends Thread` avresti potuto farlo?
-
----
-
-## Esercizio 09 – Conto alla rovescia
-
-**Capitolo 3** · Codice · *Concetti: `sleep()`, `join()`*
-
-Un thread `conta` stampa i numeri da 10 a 0, uno al secondo. Il `main` deve stampare `Decollo!` **solo dopo** che il conteggio è finito.
-
-```java
-Thread conta = new Thread(() -> {
-    for (int i = 10; i >= 0; i--) {
-        System.out.println(i);
-        // attendi un secondo
-    }
-}, "conto-alla-rovescia");
-
-conta.start();
-// ??? che cosa serve qui?
-System.out.println("Decollo!");
-```
-
-1. Completa il programma.
-2. Poi prova a togliere l’istruzione che hai aggiunto al posto di `???` ed esegui di nuovo.
-
-Output atteso:
-
-```
-10
-9
-...
-0
-Decollo!
-```
-
-**Domande**:
-
-1. Che cosa stampa il programma senza `join()`? Perché?
-2. Mentre aspetta in `join()`, il `main` consuma CPU? In quale stato si trova?
-
-**Variante**: fai stampare al `main` `Ultimi controlli...` *mentre* il conto alla rovescia procede, e `Decollo!` solo alla fine.
-
----
-
-## Esercizio 10 – Trova l’errore
-
-**Capitolo 3** · Teoria · *Concetti: `start()` e `run()`, `join()`, lambda e variabili locali, `InterruptedException`*
-
-Ciascuno dei quattro frammenti contiene un errore tipico. Per ognuno:
-
-1. spiega **che cosa succede** quando il codice viene compilato o eseguito;
-2. spiega **perché** è sbagliato;
-3. scrivi la **versione corretta**.
-
-```java
-// A – il calcolo dovrebbe avvenire in un altro thread
-Thread t = new Thread(() -> calcola());
-t.run();
-
-// B – si vuole stampare il risultato del calcolo
-Thread t = new Thread(() -> risultato = calcola());
-t.start();
-System.out.println(risultato);
-
-// C – quattro thread, ognuno lavora sulla parte i
-for (int i = 0; i < 4; i++) {
-    Thread t = new Thread(() -> lavora(i));
-    t.start();
-}
-
-// D – una pausa di un secondo
-try {
-    Thread.sleep(1000);
-} catch (InterruptedException e) {
-}
-```
-
-<details>
-<summary>Suggerimenti</summary>
-
-- A: in quale thread viene eseguito `calcola()`? Prova a stampare `Thread.currentThread().getName()` dentro `calcola()`.
-- B: quando viene eseguita la `println`, il calcolo è finito?
-- C: prova a compilare il frammento: che errore dà `javac`?
-- D: che cosa voleva comunicare chi ha chiamato `interrupt()`?
-
-</details>
 
 ---
 

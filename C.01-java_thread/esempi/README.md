@@ -4,7 +4,7 @@ Programmi Java completi e commentati, uno per concetto, numerati nell’ordine d
 
 ## Come eseguire un esempio
 
-Serve un JDK 21 o successivo (l’esempio 12 usa i virtual thread, introdotti in Java 21).
+Serve un JDK 21 o successivo (consigliato per tutti i moduli sui thread Java).
 
 ```bash
 cd esempi
@@ -32,21 +32,13 @@ Molti esempi danno risultati **diversi a ogni esecuzione**: è il comportamento 
 
 | N. | File | Che cosa mostra |
 | --- | --- | --- |
-| 04 | [`04-estendere_thread.java`](04-estendere_thread.java) | Sottoclasse di `Thread` con `run()` ridefinito |
-| 05 | [`05-implementare_runnable.java`](05-implementare_runnable.java) | `Runnable`, lambda, method reference, un compito eseguito da due thread |
-| 06 | [`06-start_vs_run.java`](06-start_vs_run.java) | `run()` è sequenziale, `start()` crea un thread; un thread non riparte |
+| 04 | [`04-esempio_base_a.java`](04-esempio_base_a.java) | Due thread che contano da 1 a 5: l’output esce a blocchi |
+| 05 | [`05-esempio_base_b.java`](05-esempio_base_b.java) | Gli stessi thread con un ciclo vuoto dopo ogni stampa: l’output si alterna |
+| 06 | [`06-estendere_thread.java`](06-estendere_thread.java) | Sottoclasse di `Thread` con `run()` ridefinito |
+| 07 | [`07-implementare_runnable.java`](07-implementare_runnable.java) | `Runnable`, lambda, method reference, un compito eseguito da due thread |
+| 08 | [`08-start_vs_run.java`](08-start_vs_run.java) | `run()` è sequenziale, `start()` crea un thread; un thread non riparte |
 
-## Capitolo 3 – Il ciclo di vita di un thread
-
-| N. | File | Che cosa mostra |
-| --- | --- | --- |
-| 07 | [`07-join.java`](07-join.java) | Somma parallela con raccolta dei risultati dopo `join()`; `join` con timeout |
-| 08 | [`08-sleep_e_interrupt.java`](08-sleep_e_interrupt.java) | Fermare in modo pulito thread che dormono, calcolano o alternano le due cose |
-| 09 | [`09-stati_del_thread.java`](09-stati_del_thread.java) | `NEW`, `RUNNABLE`, `TIMED_WAITING`, `WAITING`, `BLOCKED`, `TERMINATED` |
-| 10 | [`10-thread_daemon.java`](10-thread_daemon.java) | Un thread daemon che non tiene in vita il programma |
-| 11 | [`11-nomi_e_priorita.java`](11-nomi_e_priorita.java) | Le priorità sono solo un suggerimento |
-| 12 | [`12-virtual_thread.java`](12-virtual_thread.java) | 100.000 virtual thread contro 2.000 platform thread (Java 21) |
-| 13 | [`13-eccezioni_nei_thread.java`](13-eccezioni_nei_thread.java) | Un’eccezione termina solo il suo thread; `UncaughtExceptionHandler` |
+Gli esempi sul ciclo di vita dei thread (`join()`, `sleep()`, `interrupt()`, stati, daemon, virtual thread) sono nel [modulo 9](../../C.02-ciclo_di_vita_dei_thread/esempi/README.md).
 
 ---
 

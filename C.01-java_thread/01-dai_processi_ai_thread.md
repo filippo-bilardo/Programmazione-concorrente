@@ -73,7 +73,7 @@ Il main legge la lavagna condivisa: 5, 10, 15
 
 </details>
 
-La condivisione della memoria è il **punto di forza** dei thread (comunicano semplicemente leggendo e scrivendo gli stessi oggetti) ed è anche la loro **principale fonte di errori**: se due thread modificano lo stesso dato nello stesso momento il risultato può essere sbagliato. È l’argomento del [modulo 9](../C.02-comunicazione_e_sincronizzazione_tra_thread/01-race_condition_e_synchronized.md).
+La condivisione della memoria è il **punto di forza** dei thread (comunicano semplicemente leggendo e scrivendo gli stessi oggetti) ed è anche la loro **principale fonte di errori**: se due thread modificano lo stesso dato nello stesso momento il risultato può essere sbagliato. È l’argomento del [modulo 10](../C.03-comunicazione_e_sincronizzazione_tra_thread/01-race_condition_e_synchronized.md).
 
 ## 1.3 Processi e thread a confronto
 
@@ -142,9 +142,9 @@ I thread non sono gratis:
 - ogni thread occupa memoria (lo stack, di solito fino a 1 MB di spazio riservato) e la sua creazione richiede una chiamata al sistema operativo;
 - se i thread sono più dei core, il sistema li alterna con **cambi di contesto** che consumano tempo;
 - il programma diventa **non deterministico**: lo stesso codice può produrre output in ordine diverso a ogni esecuzione, e gli errori possono comparire una volta su mille;
-- i dati condivisi vanno **sincronizzati**, e una sincronizzazione sbagliata porta a race condition o a blocchi (deadlock, [modulo 10](../C.03-sincronizzazione_avanzata_in_java/README.md)).
+- i dati condivisi vanno **sincronizzati**, e una sincronizzazione sbagliata porta a race condition o a blocchi (deadlock, [modulo 11](../C.04-sincronizzazione_avanzata_in_java/README.md)).
 
-Per questo non si crea un thread per ogni piccola operazione: per molti compiti brevi si usano i *thread pool* ([modulo 11](../C.04-java_util_concurrent/README.md)) o, da Java 21, i *virtual thread* ([capitolo 3](03-ciclo_di_vita_di_un_thread.md#39-i-virtual-thread-java-21)).
+Per questo non si crea un thread per ogni piccola operazione: per molti compiti brevi si usano i *thread pool* ([modulo 12](../C.05-java_util_concurrent/README.md)) o, da Java 21, i *virtual thread* ([modulo 9, § 1.9](../C.02-ciclo_di_vita_dei_thread/01-ciclo_di_vita_di_un_thread.md#19-i-virtual-thread-java-21)).
 
 ## 1.6 La JVM è già multithread
 
@@ -198,7 +198,7 @@ Il programmatore Java non sceglie su quale core gira un thread: lo decide lo sch
 - Usa i thread per attività **indipendenti** o che passano molto tempo ad **aspettare**.
 - Riduci al minimo i dati condivisi: ciò che è locale a un thread non ha bisogno di sincronizzazione.
 - Dai sempre un **nome** ai thread: rende leggibili log, messaggi di errore e strumenti di monitoraggio.
-- Non dare per scontato l’ordine di esecuzione: se l’ordine conta, va imposto esplicitamente (capitolo 3 e modulo 9).
+- Non dare per scontato l’ordine di esecuzione: se l’ordine conta, va imposto esplicitamente (moduli 9 e 10).
 
 ## Errori frequenti
 

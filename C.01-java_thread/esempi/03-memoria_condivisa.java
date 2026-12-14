@@ -32,6 +32,6 @@ class MemoriaCondivisa {
         System.out.println("Il main legge la lavagna condivisa: "
                 + lavagna[0] + ", " + lavagna[1] + ", " + lavagna[2]);
         // Ogni thread scrive in una cella DIVERSA: nessun conflitto.
-        // Se scrivessero tutti nella STESSA cella servirebbe la sincronizzazione (modulo 9).
+        // Se scrivessero tutti nella STESSA cella servirebbe la sincronizzazione (modulo 10).
     }
 }
