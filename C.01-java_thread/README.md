@@ -1,6 +1,6 @@
 # Modulo 8 – I thread in Java: le basi
 
-*Guida al modulo: che cos’è un thread, in che cosa differisce da un processo, come si crea e si avvia in Java e perché l’ordine in cui lavorano più thread non è prevedibile. Con esempi, best practice, esercizi e domande di verifica.*
+*Guida al modulo: che cos’è un thread, in che cosa differisce da un processo, come si crea e si avvia in Java e perché l’ordine in cui lavorano più thread non è prevedibile. Con esempi, best practice, esercizi, domande di verifica e un quiz finale.*
 
 Nei moduli precedenti abbiamo visto i **processi**: programmi in esecuzione, ciascuno con la propria memoria, che comunicano tramite il sistema operativo (segnali, pipe, IPC). Un **thread** è un flusso di esecuzione *dentro* un processo: più thread condividono la stessa memoria, quindi comunicano in modo semplice e veloce, ma devono **sincronizzarsi** per non corrompere i dati condivisi.
 
@@ -41,6 +41,7 @@ Il ciclo di vita di un thread (stati, `sleep()`, `join()`, `interrupt()`, daemon
 C.01-java_thread/
 ├── README.md        ← sei qui: indice del modulo
 ├── 01-…md, 02-…md  ← GUIDA in 2 capitoli
+├── quiz.md          ← 30 domande a scelta multipla con le soluzioni
 ├── esempi/          ← 8 programmi Java commentati, numerati 01-…java … 08-…java
 └── esercizi/        ← 8 esercizi in tre file (base, intermedio, avanzato)
     └── soluzioni/   ← soluzioni per il docente: escluse dal repository con .gitignore
@@ -57,7 +58,7 @@ C.01-java_thread/
 
 **Struttura di ogni capitolo**: obiettivi, teoria con esempi di codice commentati, best practice, errori frequenti, elenco degli esercizi del capitolo e domande di verifica con le risposte. Il testo completo degli esercizi è nella cartella `esercizi/`, diviso per livello (★ base, ★★ intermedio, ★★★ avanzato).
 
-📂 **[Esempi](esempi/README.md)** · 🛠 **[Esercizi](esercizi/README.md)**: [★ base](esercizi/01-base.md) · [★★ intermedio](esercizi/02-intermedio.md) · [★★★ avanzato](esercizi/03-avanzato.md)
+📂 **[Esempi](esempi/README.md)** · 🛠 **[Esercizi](esercizi/README.md)**: [★ base](esercizi/01-base.md) · [★★ intermedio](esercizi/02-intermedio.md) · [★★★ avanzato](esercizi/03-avanzato.md) · ❓ **[Quiz](quiz.md)**: 30 domande a scelta multipla (1–15 sul capitolo 1, 16–30 sul capitolo 2)
 
 ---
 
@@ -65,7 +66,8 @@ C.01-java_thread/
 
 1. Studia il capitolo 1 ed esegui gli esempi 01–03.
 2. Con il capitolo 2 esegui gli esempi 04 e 05, più volte ciascuno: lo stesso codice produce un output a blocchi o alternato a seconda di quanto dura il lavoro dei thread. Poi prova gli esempi 06–08 e risolvi gli esercizi 07 e 08.
-3. Prosegui con il [modulo 9](../C.02-ciclo_di_vita_dei_thread/README.md), dove si segue un thread lungo tutto il suo ciclo di vita.
+3. Verifica la preparazione con il [quiz](quiz.md): rispondi senza guardare il testo, poi controlla le soluzioni e ripassa i paragrafi indicati per le risposte sbagliate.
+4. Prosegui con il [modulo 9](../C.02-ciclo_di_vita_dei_thread/README.md), dove si segue un thread lungo tutto il suo ciclo di vita.
 
 ---
 

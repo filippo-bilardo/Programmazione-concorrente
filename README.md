@@ -116,7 +116,7 @@ Undici moduli, ognuno pensato come un’esercitazione di laboratorio: un capitol
 1. [Dai processi ai thread](C.01-java_thread/01-dai_processi_ai_thread.md)
 2. [Creare i thread](C.01-java_thread/02-creare_i_thread.md)
 
-💻 **Esempi:** [8 programmi Java](C.01-java_thread/esempi/README.md) · 🛠 **Esercizi:** [8 esercizi su tre livelli](C.01-java_thread/esercizi/README.md)
+💻 **Esempi:** [8 programmi Java](C.01-java_thread/esempi/README.md) · 🛠 **Esercizi:** [8 esercizi su tre livelli](C.01-java_thread/esercizi/README.md) · ❓ **Quiz:** [30 domande a scelta multipla](C.01-java_thread/quiz.md)
 
 ---
 

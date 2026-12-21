@@ -2,7 +2,7 @@
 
 *In Java il codice di un thread si può scrivere in quattro modi: estendendo `Thread`, implementando `Runnable`, con una classe anonima o con una lambda. Il capitolo li presenta uno alla volta, con esempi, vantaggi e svantaggi, e chiarisce la differenza fondamentale tra `start()` e `run()`.*
 
-> [← Dai processi ai thread](01-dai_processi_ai_thread.md) · [Indice](README.md) · [Modulo 9 – Il ciclo di vita dei thread →](../C.02-ciclo_di_vita_dei_thread/README.md)
+> [← Dai processi ai thread](01-dai_processi_ai_thread.md) · [Indice](README.md) · [Quiz →](quiz.md)
 
 ## Obiettivi
 
@@ -524,6 +524,8 @@ Gli esercizi di questo capitolo sono nella cartella [`esercizi/`](esercizi/READM
 
 Ora sai che cos’è un thread e sai crearlo e avviarlo in quattro modi diversi; hai visto anche che l’ordine in cui lavorano più thread non è prevedibile. Nel [modulo 9](../C.02-ciclo_di_vita_dei_thread/README.md) seguiremo un thread lungo tutto il suo ciclo di vita, dalla creazione alla terminazione: vedremo i suoi stati e come aspettarlo, sospenderlo e fermarlo.
 
+Prima di proseguire, mettiti alla prova con il [quiz del modulo](quiz.md): 30 domande a scelta multipla sui capitoli 1 e 2, con le soluzioni.
+
 ---
 
-[← Dai processi ai thread](01-dai_processi_ai_thread.md) · [Indice](README.md) · [Modulo 9 – Il ciclo di vita dei thread →](../C.02-ciclo_di_vita_dei_thread/README.md)
+[← Dai processi ai thread](01-dai_processi_ai_thread.md) · [Indice](README.md) · [Quiz →](quiz.md)
