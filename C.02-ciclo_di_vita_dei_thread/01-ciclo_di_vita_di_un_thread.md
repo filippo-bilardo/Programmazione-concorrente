@@ -2,7 +2,7 @@
 
 *Dalla creazione alla terminazione, un thread attraversa i sei stati di `Thread.State`. Il capitolo percorre questo ciclo di vita uno stato alla volta e mostra che i metodi per gestire un thread (`start()`, `sleep()`, `join()`, `interrupt()`) sono transizioni tra stati; chiudono il capitolo le eccezioni nei thread e i virtual thread di Java 21.*
 
-> [← Modulo 8 – I thread in Java: le basi](../C.01-java_thread/README.md) · [Indice](README.md) · [Modulo 10 – Comunicazione e sincronizzazione di base →](../C.03-comunicazione_e_sincronizzazione_tra_thread/README.md)
+> [← Modulo 8 – I thread in Java: le basi](../C.01-java_thread/README.md) · [Indice](README.md) · [Quiz →](02-quiz.md)
 
 ## Obiettivi
 
@@ -471,6 +471,8 @@ Gli esercizi di questo modulo sono nella cartella [`esercizi/`](esercizi/README.
 
 Ora conosci il ciclo di vita di un thread, dalla creazione in `NEW` alla fine in `TERMINATED`, e sai con quali metodi farlo passare da uno stato all’altro: avviarlo, metterlo in attesa, aspettarlo e fermarlo in modo pulito. Hai visto anche che i thread condividono la memoria: nel [modulo 10](../C.03-comunicazione_e_sincronizzazione_tra_thread/README.md) impareremo a proteggere i dati condivisi con `synchronized` e a far collaborare i thread con `wait()` e `notify()`.
 
+Prima di proseguire, mettiti alla prova con il [quiz del modulo](02-quiz.md): 30 domande a scelta multipla, con le soluzioni.
+
 ---
 
-[← Modulo 8 – I thread in Java: le basi](../C.01-java_thread/README.md) · [Indice](README.md) · [Modulo 10 – Comunicazione e sincronizzazione di base →](../C.03-comunicazione_e_sincronizzazione_tra_thread/README.md)
+[← Modulo 8 – I thread in Java: le basi](../C.01-java_thread/README.md) · [Indice](README.md) · [Quiz →](02-quiz.md)

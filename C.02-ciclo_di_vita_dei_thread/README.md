@@ -1,6 +1,6 @@
 # Modulo 9 – Il ciclo di vita dei thread
 
-*Guida al modulo: che cosa succede a un thread dopo `new` e dopo `start()`. I sei stati di `Thread.State`, i metodi che fanno passare un thread da uno stato all’altro (`sleep()`, `join()`, `interrupt()`), la configurazione (nomi, priorità, daemon), le eccezioni e i virtual thread di Java 21. Con esempi, best practice, esercizi e domande di verifica.*
+*Guida al modulo: che cosa succede a un thread dopo `new` e dopo `start()`. I sei stati di `Thread.State`, i metodi che fanno passare un thread da uno stato all’altro (`sleep()`, `join()`, `interrupt()`), la configurazione (nomi, priorità, daemon), le eccezioni e i virtual thread di Java 21. Con esempi, best practice, esercizi, domande di verifica e un quiz finale.*
 
 Nel [modulo 8](../C.01-java_thread/README.md) abbiamo visto che cos’è un thread e come si crea e si avvia. Ma un thread non si limita a partire: ogni tanto si ferma ad aspettare (il tempo che passa, un altro thread che finisce, un lock che si libera), può essere invitato a fermarsi e alla fine termina, per sempre. Come i processi del [modulo 2](../B.01-dal_programma_al_processo/05-ciclo_di_vita_e_stati_dei_processi.md) e i task di FreeRTOS del [modulo A.05](../A.05-rtos/01-rtos-freertos.md), anche un thread Java ha un **ciclo di vita**, descritto da sei stati. In questo modulo lo percorriamo dall’inizio alla fine.
 
@@ -37,6 +37,7 @@ Al termine del modulo saprai:
 C.02-ciclo_di_vita_dei_thread/
 ├── README.md        ← sei qui: indice del modulo
 ├── 01-…md           ← GUIDA in 1 capitolo
+├── 02-quiz.md       ← 30 domande a scelta multipla con le soluzioni
 ├── img/             ← diagramma del ciclo di vita
 ├── esempi/          ← 7 programmi Java commentati, numerati 01-…java … 07-…java
 └── esercizi/        ← 8 esercizi in tre file (base, intermedio, avanzato)
@@ -53,7 +54,7 @@ C.02-ciclo_di_vita_dei_thread/
 
 **Struttura del capitolo**: obiettivi, teoria con esempi di codice commentati, best practice, errori frequenti, elenco degli esercizi e domande di verifica con le risposte. Il testo completo degli esercizi è nella cartella `esercizi/`, diviso per livello (★ base, ★★ intermedio, ★★★ avanzato).
 
-📂 **[Esempi](esempi/README.md)** · 🛠 **[Esercizi](esercizi/README.md)**: [★ base](esercizi/01-base.md) · [★★ intermedio](esercizi/02-intermedio.md) · [★★★ avanzato](esercizi/03-avanzato.md)
+📂 **[Esempi](esempi/README.md)** · 🛠 **[Esercizi](esercizi/README.md)**: [★ base](esercizi/01-base.md) · [★★ intermedio](esercizi/02-intermedio.md) · [★★★ avanzato](esercizi/03-avanzato.md) · ❓ **[Quiz](02-quiz.md)**: 30 domande a scelta multipla in tre parti (§ 1.1–1.3, § 1.4–1.6, § 1.7–1.10)
 
 ---
 
@@ -64,7 +65,8 @@ C.02-ciclo_di_vita_dei_thread/
 3. Con l’esempio 02 studia l’interruzione; risolvi gli esercizi 02 e 05.
 4. Osserva daemon, priorità ed eccezioni con gli esempi 04, 05 e 07; risolvi l’esercizio 06.
 5. Esegui l’esempio 06 per vedere i virtual thread all’opera e, se vuoi una sfida, risolvi gli esercizi 07 e 08.
-6. Prosegui con il [modulo 10](../C.03-comunicazione_e_sincronizzazione_tra_thread/README.md), dove si impara a proteggere i dati condivisi.
+6. Verifica la preparazione con il [quiz](02-quiz.md): rispondi senza guardare il testo, poi controlla le soluzioni e ripassa i paragrafi indicati per le risposte sbagliate.
+7. Prosegui con il [modulo 10](../C.03-comunicazione_e_sincronizzazione_tra_thread/README.md), dove si impara a proteggere i dati condivisi.
 
 Le istruzioni per compilare ed eseguire gli esempi sono nel [modulo 8](../C.01-java_thread/README.md#come-compilare-ed-eseguire-gli-esempi).
 
